@@ -1,0 +1,36 @@
+{
+  "model_key": "logistic_regression",
+  "display_name": "Logistic Regression",
+  "train_rows": 456,
+  "cv_folds": 5,
+  "use_smote_in_folds": true,
+  "random_state": 42,
+  "best_params": {
+    "classifier__C": 0.5,
+    "classifier__solver": "lbfgs"
+  },
+  "training_seconds": 4.3793,
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.746,
+      "std": 0.0533
+    },
+    "accuracy": {
+      "mean": 0.6338,
+      "std": 0.0266
+    },
+    "precision": {
+      "mean": 0.8798,
+      "std": 0.05
+    },
+    "recall": {
+      "mean": 0.5662,
+      "std": 0.0265
+    },
+    "f1": {
+      "mean": 0.6878,
+      "std": 0.0215
+    }
+  },
+  "artifact_path": "ml/artifacts/models/logistic_regression_pipeline.pkl"
+}

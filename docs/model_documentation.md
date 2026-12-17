@@ -1,0 +1,21 @@
+# Model Documentation — Jaundice AI
+
+> **Scientific Scope:** Models predict experimental ILPD binary classes (`Selector 1` = Liver patient, `Selector 2` = Non-liver patient). Held-out test metrics are withheld until Phase 7 final evaluation so model selection relies strictly on 5-fold cross-validation over the 456 training rows.
+
+---
+
+## Model A — Logistic Regression (Phase 3)
+- **Pipeline:** `ColumnTransformer` (`median` impute + `StandardScaler` on 9 numeric features; `most_frequent` impute + `OneHotEncoder` on `Gender`) → `SMOTE(random_state=42)` (inside CV training folds only) → `LogisticRegression(max_iter=2000, random_state=42)`
+- **Hyperparameter Search (`GridSearchCV`, 5-fold `StratifiedKFold`, `refit="roc_auc"`):**
+  - Grid: `C ∈ {0.01, 0.1, 0.5, 1.0, 5.0, 10.0}`, `solver="lbfgs"`
+  - Best Parameters: `{"classifier__C": 0.5, "classifier__solver": "lbfgs"}`
+  - Training/Tuning Time (WSL2 Linux): `4.3793s`
+- **5-Fold Cross-Validation Metrics (Training Split `n=456`, positive class = `Selector 1`):**
+  - **ROC-AUC:** `0.7460 ± 0.0533`
+  - **Accuracy:** `0.6338 ± 0.0266`
+  - **Precision:** `0.8798 ± 0.0500`
+  - **Recall:** `0.5662 ± 0.0265`
+  - **F1-Score:** `0.6878 ± 0.0215`
+- **Artifacts:**
+  - Pipeline: [ml/artifacts/models/logistic_regression_pipeline.pkl](file:///d:/Jaundice-AI/ml/artifacts/models/logistic_regression_pipeline.pkl)
+  - CV Summary: [ml/artifacts/metrics/logistic_regression_cv.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/logistic_regression_cv.json)
