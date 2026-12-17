@@ -13,6 +13,7 @@ from typing import Any
 
 import joblib
 import numpy as np
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 
@@ -42,7 +43,18 @@ def get_model_specs(random_state: int = RANDOM_STATE) -> dict[str, dict[str, Any
                 "classifier__solver": ["lbfgs"],
             },
             "use_smote": True,
-        }
+        },
+        "random_forest": {
+            "display_name": "Random Forest",
+            "estimator": RandomForestClassifier(random_state=random_state, n_jobs=-1),
+            "param_grid": {
+                "classifier__n_estimators": [100, 200],
+                "classifier__max_depth": [None, 6, 10],
+                "classifier__min_samples_split": [2, 5, 10],
+                "classifier__min_samples_leaf": [1, 2, 4],
+            },
+            "use_smote": True,
+        },
     }
 
 

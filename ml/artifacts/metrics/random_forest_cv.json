@@ -1,0 +1,38 @@
+{
+  "model_key": "random_forest",
+  "display_name": "Random Forest",
+  "train_rows": 456,
+  "cv_folds": 5,
+  "use_smote_in_folds": true,
+  "random_state": 42,
+  "best_params": {
+    "classifier__max_depth": 10,
+    "classifier__min_samples_leaf": 2,
+    "classifier__min_samples_split": 10,
+    "classifier__n_estimators": 100
+  },
+  "training_seconds": 20.3626,
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.7384,
+      "std": 0.057
+    },
+    "accuracy": {
+      "mean": 0.6821,
+      "std": 0.0538
+    },
+    "precision": {
+      "mean": 0.8155,
+      "std": 0.0452
+    },
+    "recall": {
+      "mean": 0.7169,
+      "std": 0.0408
+    },
+    "f1": {
+      "mean": 0.7627,
+      "std": 0.0396
+    }
+  },
+  "artifact_path": "ml/artifacts/models/random_forest_pipeline.pkl"
+}

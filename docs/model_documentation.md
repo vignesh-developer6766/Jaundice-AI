@@ -19,3 +19,22 @@
 - **Artifacts:**
   - Pipeline: [ml/artifacts/models/logistic_regression_pipeline.pkl](file:///d:/Jaundice-AI/ml/artifacts/models/logistic_regression_pipeline.pkl)
   - CV Summary: [ml/artifacts/metrics/logistic_regression_cv.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/logistic_regression_cv.json)
+
+
+---
+
+## Model B — Random Forest (Phase 4)
+- **Pipeline:** `ColumnTransformer` → `SMOTE(random_state=42)` (inside CV training folds only) → `RandomForestClassifier(random_state=42)`
+- **Hyperparameter Search (`GridSearchCV`, 5-fold `StratifiedKFold`, `refit="roc_auc"`):**
+  - Grid: `n_estimators ∈ {100, 200}`, `max_depth ∈ {None, 6, 10}`, `min_samples_split ∈ {2, 5, 10}`, `min_samples_leaf ∈ {1, 2, 4}`
+  - Best Parameters: `{"classifier__max_depth": 10, "classifier__min_samples_leaf": 2, "classifier__min_samples_split": 10, "classifier__n_estimators": 100}`
+  - Training/Tuning Time (WSL2 Linux): `20.3626s`
+- **5-Fold Cross-Validation Metrics (Training Split `n=456`, positive class = `Selector 1`):**
+  - **ROC-AUC:** `0.7384 ± 0.0570`
+  - **Accuracy:** `0.6821 ± 0.0538`
+  - **Precision:** `0.8155 ± 0.0452`
+  - **Recall:** `0.7169 ± 0.0408`
+  - **F1-Score:** `0.7627 ± 0.0396`
+- **Artifacts:**
+  - Pipeline: [ml/artifacts/models/random_forest_pipeline.pkl](file:///d:/Jaundice-AI/ml/artifacts/models/random_forest_pipeline.pkl)
+  - CV Summary: [ml/artifacts/metrics/random_forest_cv.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/random_forest_cv.json)
