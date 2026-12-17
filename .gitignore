@@ -30,3 +30,7 @@ frontend/.env.*.local
 
 # Test & lint caches
 .pytest_cache/
+
+# Large raw public-health downloads
+data/public_health/raw/*.zip
+data/public_health/raw/*.gz
