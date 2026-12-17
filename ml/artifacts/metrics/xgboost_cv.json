@@ -1,0 +1,39 @@
+{
+  "model_key": "xgboost",
+  "display_name": "XGBoost",
+  "train_rows": 456,
+  "cv_folds": 5,
+  "use_smote_in_folds": true,
+  "random_state": 42,
+  "best_params": {
+    "classifier__colsample_bytree": 1.0,
+    "classifier__learning_rate": 0.03,
+    "classifier__max_depth": 3,
+    "classifier__n_estimators": 200,
+    "classifier__subsample": 0.8
+  },
+  "training_seconds": 5.9715,
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.7361,
+      "std": 0.0648
+    },
+    "accuracy": {
+      "mean": 0.6952,
+      "std": 0.0519
+    },
+    "precision": {
+      "mean": 0.8303,
+      "std": 0.0447
+    },
+    "recall": {
+      "mean": 0.72,
+      "std": 0.0382
+    },
+    "f1": {
+      "mean": 0.771,
+      "std": 0.0389
+    }
+  },
+  "artifact_path": "ml/artifacts/models/xgboost_pipeline.pkl"
+}

@@ -38,3 +38,22 @@
 - **Artifacts:**
   - Pipeline: [ml/artifacts/models/random_forest_pipeline.pkl](file:///d:/Jaundice-AI/ml/artifacts/models/random_forest_pipeline.pkl)
   - CV Summary: [ml/artifacts/metrics/random_forest_cv.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/random_forest_cv.json)
+
+
+---
+
+## Model C — XGBoost (Phase 5)
+- **Pipeline:** `ColumnTransformer` → `SMOTE(random_state=42)` (inside CV training folds only) → `XGBClassifier(eval_metric="logloss", random_state=42)`
+- **Hyperparameter Search (`GridSearchCV`, 5-fold `StratifiedKFold`, `refit="roc_auc"`):**
+  - Grid: `n_estimators ∈ {100, 200}`, `max_depth ∈ {3, 5}`, `learning_rate ∈ {0.03, 0.1}`, `subsample ∈ {0.8, 1.0}`, `colsample_bytree ∈ {0.8, 1.0}`
+  - Best Parameters: `{"classifier__colsample_bytree": 1.0, "classifier__learning_rate": 0.03, "classifier__max_depth": 3, "classifier__n_estimators": 200, "classifier__subsample": 0.8}`
+  - Training/Tuning Time (WSL2 Linux): `5.9715s`
+- **5-Fold Cross-Validation Metrics (Training Split `n=456`, positive class = `Selector 1`):**
+  - **ROC-AUC:** `0.7361 ± 0.0648`
+  - **Accuracy:** `0.6952 ± 0.0519`
+  - **Precision:** `0.8303 ± 0.0447`
+  - **Recall:** `0.7200 ± 0.0382`
+  - **F1-Score:** `0.7710 ± 0.0389`
+- **Artifacts:**
+  - Pipeline: [ml/artifacts/models/xgboost_pipeline.pkl](file:///d:/Jaundice-AI/ml/artifacts/models/xgboost_pipeline.pkl)
+  - CV Summary: [ml/artifacts/metrics/xgboost_cv.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/xgboost_cv.json)

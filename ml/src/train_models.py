@@ -16,6 +16,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from xgboost import XGBClassifier
 
 from ml.src.preprocessing import (
     RANDOM_STATE,
@@ -52,6 +53,22 @@ def get_model_specs(random_state: int = RANDOM_STATE) -> dict[str, dict[str, Any
                 "classifier__max_depth": [None, 6, 10],
                 "classifier__min_samples_split": [2, 5, 10],
                 "classifier__min_samples_leaf": [1, 2, 4],
+            },
+            "use_smote": True,
+        },
+        "xgboost": {
+            "display_name": "XGBoost",
+            "estimator": XGBClassifier(
+                eval_metric="logloss",
+                random_state=random_state,
+                n_jobs=-1,
+            ),
+            "param_grid": {
+                "classifier__n_estimators": [100, 200],
+                "classifier__max_depth": [3, 5],
+                "classifier__learning_rate": [0.03, 0.1],
+                "classifier__subsample": [0.8, 1.0],
+                "classifier__colsample_bytree": [0.8, 1.0],
             },
             "use_smote": True,
         },

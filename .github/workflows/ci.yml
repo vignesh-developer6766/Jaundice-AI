@@ -28,7 +28,7 @@ jobs:
         run: python -m unittest tests/test_contract_static.py -v
 
       - name: Run FastAPI, ML pipeline & preprocessing pytest suite
-        run: python -m pytest -v --tb=short tests/test_api_and_model.py tests/test_preprocessing.py tests/test_logistic_regression.py tests/test_random_forest.py
+        run: python -m pytest -v --tb=short tests/test_api_and_model.py tests/test_preprocessing.py tests/test_logistic_regression.py tests/test_random_forest.py tests/test_xgboost.py
 
   frontend-tests-and-build:
     name: Frontend Tests, Lint & Build
