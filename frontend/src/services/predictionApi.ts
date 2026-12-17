@@ -142,7 +142,7 @@ export async function checkBackendHealth(
   }
 
   const endpoint = `${getNormalizedBaseUrl(baseUrlOverride)}/health`;
-  const { signal, cleanup, didTimeout } = createTimeoutController(8000, externalSignal);
+  const { signal, cleanup, didTimeout } = createTimeoutController(45000, externalSignal);
 
   try {
     const response = await fetch(endpoint, {
@@ -218,7 +218,7 @@ export async function submitAssessmentPrediction(
   }
 
   const endpoint = `${getNormalizedBaseUrl(baseUrlOverride)}/predict`;
-  const { signal, cleanup, didTimeout } = createTimeoutController(15000, externalSignal);
+  const { signal, cleanup, didTimeout } = createTimeoutController(50000, externalSignal);
 
   let response: Response;
   try {
