@@ -19,3 +19,14 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Node / Frontend build & local env
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Test & lint caches
+.pytest_cache/

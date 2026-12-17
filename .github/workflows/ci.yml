@@ -1,0 +1,61 @@
+name: Jaundice AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-ml-tests:
+    name: Backend & ML Pipeline (Linux)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install backend and test dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run static contract tests
+        run: python -m unittest tests/test_contract_static.py -v
+
+      - name: Run FastAPI & ML pipeline pytest suite
+        run: pytest -v tests/test_api_and_model.py
+
+  frontend-tests-and-build:
+    name: Frontend Tests, Lint & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run frontend unit & API integration tests
+        run: npm test
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Typecheck and build production bundle
+        run: npm run build

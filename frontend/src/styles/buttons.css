@@ -1,0 +1,59 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-teal-primary);
+  color: var(--color-text-inverse);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-teal-hover);
+  color: var(--color-text-inverse);
+}
+
+.btn-secondary {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border-input);
+  color: var(--color-navy-heading);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-navy-heading);
+}
+
+.btn-subtle {
+  background-color: var(--color-bg-teal-tint);
+  border-color: var(--color-teal-border);
+  color: var(--color-teal-strong);
+}
+
+.btn-subtle:hover:not(:disabled) {
+  background-color: #dcf0ee;
+  color: var(--color-teal-strong);
+}
+
+@media (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+  }
+}

@@ -1,10 +1,35 @@
+import logging
+import os
 from pathlib import Path
 
 import joblib
 import pandas as pd
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+
+logger = logging.getLogger("jaundice_ai")
+
+DEFAULT_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+]
+
+
+def get_allowed_origins() -> list[str]:
+    """Read comma-separated CORS origins from ALLOWED_ORIGINS, or default to local Vite dev origins."""
+    raw = os.getenv("ALLOWED_ORIGINS", "").strip()
+    if not raw:
+        return DEFAULT_ALLOWED_ORIGINS
+    origins = [
+        origin.strip().rstrip("/")
+        for origin in raw.split(",")
+        if origin.strip() and origin.strip() != "*"
+    ]
+    return origins or DEFAULT_ALLOWED_ORIGINS
 
 
 # ==========================================
@@ -15,6 +40,14 @@ app = FastAPI(
     title="Jaundice AI API",
     description="Experimental ILPD Liver Disease Classification API",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_allowed_origins(),
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
 )
 
 
@@ -30,11 +63,11 @@ MODEL_PATH = (
 
 try:
     model = joblib.load(MODEL_PATH)
-    print("ML Model loaded successfully!")
+    logger.info("ML Model loaded successfully.")
 
-except Exception as error:
+except Exception:
     model = None
-    print(f"Model loading failed: {error}")
+    logger.exception("ML model loading failed.")
 
 
 # ==========================================
@@ -47,21 +80,21 @@ class PatientData(BaseModel):
 
     gender: str
 
-    total_bilirubin: float = Field(..., ge=0)
+    total_bilirubin: float = Field(..., ge=0, allow_inf_nan=False)
 
-    direct_bilirubin: float = Field(..., ge=0)
+    direct_bilirubin: float = Field(..., ge=0, allow_inf_nan=False)
 
-    alkaline_phosphotase: float = Field(..., ge=0)
+    alkaline_phosphotase: float = Field(..., ge=0, allow_inf_nan=False)
 
-    sgpt: float = Field(..., ge=0)
+    sgpt: float = Field(..., ge=0, allow_inf_nan=False)
 
-    sgot: float = Field(..., ge=0)
+    sgot: float = Field(..., ge=0, allow_inf_nan=False)
 
-    total_proteins: float = Field(..., ge=0)
+    total_proteins: float = Field(..., ge=0, allow_inf_nan=False)
 
-    albumin: float = Field(..., ge=0)
+    albumin: float = Field(..., ge=0, allow_inf_nan=False)
 
-    ag_ratio: float = Field(..., ge=0)
+    ag_ratio: float = Field(..., ge=0, allow_inf_nan=False)
 
 
 # ==========================================
@@ -87,7 +120,7 @@ def home():
 def health_check():
 
     return {
-        "status": "Healthy",
+        "status": "Healthy" if model is not None else "Degraded",
         "application": "Jaundice AI",
         "model_loaded": model is not None
     }
@@ -176,9 +209,9 @@ def predict(data: PatientData):
 
         }
 
-    except Exception as error:
-
+    except Exception:
+        logger.exception("Prediction failed during inference.")
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {str(error)}"
+            detail="An internal error occurred while generating the prediction."
         )
