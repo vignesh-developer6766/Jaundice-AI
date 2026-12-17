@@ -1,0 +1,264 @@
+{
+  "dataset": "Indian Liver Patient Dataset (UCI ID: 225)",
+  "dataset_summary": {
+    "raw_rows": 583,
+    "duplicates_removed": 13,
+    "deduplicated_rows": 570,
+    "missing_values": {
+      "Age": 0,
+      "Gender": 0,
+      "TB": 0,
+      "DB": 0,
+      "Alkphos": 0,
+      "Sgpt": 0,
+      "Sgot": 0,
+      "TP": 0,
+      "ALB": 0,
+      "A/G Ratio": 4,
+      "Selector": 0
+    },
+    "selector_counts": {
+      "1": 406,
+      "2": 164
+    }
+  },
+  "train_rows": 456,
+  "test_rows": 114,
+  "test_positive_class_1": 81,
+  "test_negative_class_0": 33,
+  "positive_label_meaning": "Selector 1 (Liver-disease class in ILPD)",
+  "models": {
+    "logistic_regression": {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "cv_roc_auc_mean": 0.746,
+      "test_accuracy": 0.6491,
+      "test_precision": 0.9184,
+      "test_recall": 0.5556,
+      "test_f1": 0.6923,
+      "test_roc_auc": 0.7871,
+      "test_pr_auc": 0.9143,
+      "TP": 45,
+      "TN": 29,
+      "FP": 4,
+      "FN": 36,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          29,
+          4
+        ],
+        [
+          36,
+          45
+        ]
+      ],
+      "classification_report": {
+        "Non-Liver (Selector 2)": {
+          "precision": 0.4461538461538462,
+          "recall": 0.8787878787878788,
+          "f1-score": 0.5918367346938775,
+          "support": 33.0
+        },
+        "Liver Disease (Selector 1)": {
+          "precision": 0.9183673469387755,
+          "recall": 0.5555555555555556,
+          "f1-score": 0.6923076923076923,
+          "support": 81.0
+        },
+        "accuracy": 0.6491228070175439,
+        "macro avg": {
+          "precision": 0.6822605965463109,
+          "recall": 0.7171717171717171,
+          "f1-score": 0.6420722135007849,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.7816739651326117,
+          "recall": 0.6491228070175439,
+          "f1-score": 0.6632239940510617,
+          "support": 114.0
+        }
+      }
+    },
+    "random_forest": {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "cv_roc_auc_mean": 0.7384,
+      "test_accuracy": 0.6754,
+      "test_precision": 0.8548,
+      "test_recall": 0.6543,
+      "test_f1": 0.7413,
+      "test_roc_auc": 0.731,
+      "test_pr_auc": 0.8947,
+      "TP": 53,
+      "TN": 24,
+      "FP": 9,
+      "FN": 28,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          24,
+          9
+        ],
+        [
+          28,
+          53
+        ]
+      ],
+      "classification_report": {
+        "Non-Liver (Selector 2)": {
+          "precision": 0.46153846153846156,
+          "recall": 0.7272727272727273,
+          "f1-score": 0.5647058823529412,
+          "support": 33.0
+        },
+        "Liver Disease (Selector 1)": {
+          "precision": 0.8548387096774194,
+          "recall": 0.654320987654321,
+          "f1-score": 0.7412587412587412,
+          "support": 81.0
+        },
+        "accuracy": 0.6754385964912281,
+        "macro avg": {
+          "precision": 0.6581885856079405,
+          "recall": 0.6907968574635241,
+          "f1-score": 0.6529823118058412,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.7409886378477211,
+          "recall": 0.6754385964912281,
+          "f1-score": 0.6901513347333781,
+          "support": 114.0
+        }
+      }
+    },
+    "xgboost": {
+      "model_key": "xgboost",
+      "model_name": "XGBoost",
+      "cv_roc_auc_mean": 0.7361,
+      "test_accuracy": 0.5877,
+      "test_precision": 0.7429,
+      "test_recall": 0.642,
+      "test_f1": 0.6887,
+      "test_roc_auc": 0.7048,
+      "test_pr_auc": 0.8825,
+      "TP": 52,
+      "TN": 15,
+      "FP": 18,
+      "FN": 29,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          15,
+          18
+        ],
+        [
+          29,
+          52
+        ]
+      ],
+      "classification_report": {
+        "Non-Liver (Selector 2)": {
+          "precision": 0.3409090909090909,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.38961038961038963,
+          "support": 33.0
+        },
+        "Liver Disease (Selector 1)": {
+          "precision": 0.7428571428571429,
+          "recall": 0.6419753086419753,
+          "f1-score": 0.6887417218543046,
+          "support": 81.0
+        },
+        "accuracy": 0.5877192982456141,
+        "macro avg": {
+          "precision": 0.5418831168831169,
+          "recall": 0.5482603815937149,
+          "f1-score": 0.5391760557323471,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.6265037593984963,
+          "recall": 0.5877192982456141,
+          "f1-score": 0.6021510730468556,
+          "support": 114.0
+        }
+      }
+    },
+    "hybrid_ensemble": {
+      "model_key": "hybrid_ensemble",
+      "model_name": "Hybrid Soft-Voting Ensemble",
+      "cv_roc_auc_mean": 0.7449,
+      "test_accuracy": 0.6491,
+      "test_precision": 0.8596,
+      "test_recall": 0.6049,
+      "test_f1": 0.7101,
+      "test_roc_auc": 0.7228,
+      "test_pr_auc": 0.892,
+      "TP": 49,
+      "TN": 25,
+      "FP": 8,
+      "FN": 32,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          25,
+          8
+        ],
+        [
+          32,
+          49
+        ]
+      ],
+      "classification_report": {
+        "Non-Liver (Selector 2)": {
+          "precision": 0.43859649122807015,
+          "recall": 0.7575757575757576,
+          "f1-score": 0.5555555555555556,
+          "support": 33.0
+        },
+        "Liver Disease (Selector 1)": {
+          "precision": 0.8596491228070176,
+          "recall": 0.6049382716049383,
+          "f1-score": 0.7101449275362319,
+          "support": 81.0
+        },
+        "accuracy": 0.6491228070175439,
+        "macro avg": {
+          "precision": 0.6491228070175439,
+          "recall": 0.6812570145903479,
+          "f1-score": 0.6328502415458938,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.7377654662973223,
+          "recall": 0.6491228070175439,
+          "f1-score": 0.6653953724891941,
+          "support": 114.0
+        }
+      }
+    }
+  },
+  "paper_confusion_matrix_audit": {
+    "stated_confusion_matrix": {
+      "TP": 64,
+      "TN": 22,
+      "FP": 11,
+      "FN": 17,
+      "total": 114
+    },
+    "paper_reported_metrics": {
+      "accuracy": 0.92,
+      "precision": 0.92,
+      "recall": 0.918,
+      "f1_score": 0.919
+    },
+    "calculated_from_confusion_matrix": {
+      "accuracy": 0.7544,
+      "precision": 0.8533,
+      "recall": 0.7901,
+      "f1_score": 0.8205
+    },
+    "discrepancy_detected": true,
+    "note": "The paper's reported metrics (92.00% acc / 92.00% prec / 91.80% rec / 91.90% F1) do not match its own confusion matrix (TP=64, TN=22, FP=11, FN=17 on n=114), which mathematically yields 75.44% accuracy, 85.33% precision, 79.01% recall, and 82.05% F1."
+  },
+  "evaluated_at_utc": "2026-12-17T15:03:07.933155+00:00"
+}

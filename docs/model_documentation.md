@@ -78,3 +78,27 @@
 - **Artifacts:**
   - Pipeline: [ml/artifacts/models/hybrid_ensemble_pipeline.pkl](file:///d:/Jaundice-AI/ml/artifacts/models/hybrid_ensemble_pipeline.pkl)
   - CV Summary: [ml/artifacts/metrics/hybrid_ensemble_cv.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/hybrid_ensemble_cv.json)
+
+
+---
+
+## Held-Out Test Set Evaluation Comparison (Phase 7, `n=114`: 81 Selector 1, 33 Selector 2)
+
+| Model | 5-Fold CV ROC-AUC | Test Acc | Test Prec | Test Rec | Test F1 | Test ROC-AUC | Test PR-AUC | TP / TN / FP / FN |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression | `0.7460` | `0.6491` | `0.9184` | `0.5556` | `0.6923` | `0.7871` | `0.9143` | `45 / 29 / 4 / 36` |
+| Random Forest | `0.7384` | `0.6754` | `0.8548` | `0.6543` | `0.7413` | `0.7310` | `0.8947` | `53 / 24 / 9 / 28` |
+| XGBoost | `0.7361` | `0.5877` | `0.7429` | `0.6420` | `0.6887` | `0.7048` | `0.8825` | `52 / 15 / 18 / 29` |
+| Hybrid Soft-Voting Ensemble | `0.7449` | `0.6491` | `0.8596` | `0.6049` | `0.7101` | `0.7228` | `0.8920` | `49 / 25 / 8 / 32` |
+
+### Research Paper Confusion Matrix Verification
+- **Paper-stated confusion matrix (`n=114`):** `TP = 64, TN = 22, FP = 11, FN = 17`
+- **Actual calculated metrics from that matrix:** Accuracy `0.7544` (`75.44%`), Precision `0.8533` (`85.33%`), Recall `0.7901` (`79.01%`), F1 `0.8205` (`82.05%`)
+- **Paper-claimed metrics:** Accuracy `92.00%`, Precision `92.00%`, Recall `91.80%`, F1 `91.90%`
+- **Audit Conclusion:** The paper's claimed `~92%` metrics are mathematically inconsistent with its own confusion matrix and are **never** copied into the application UI.
+
+### Generated Evaluation Artifacts
+- [ml/artifacts/metrics/model_comparison.csv](file:///d:/Jaundice-AI/ml/artifacts/metrics/model_comparison.csv)
+- [ml/artifacts/metrics/evaluation_results.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/evaluation_results.json)
+- [ml/artifacts/metadata/model_metadata.json](file:///d:/Jaundice-AI/ml/artifacts/metadata/model_metadata.json)
+- Plots in `ml/artifacts/plots/`: `confusion_matrices.png`, `roc_comparison.png`, `pr_comparison.png`, `feature_importance.png`

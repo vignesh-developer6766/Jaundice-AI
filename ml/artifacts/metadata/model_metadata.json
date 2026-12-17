@@ -1,0 +1,125 @@
+{
+  "project": "Jaundice AI",
+  "model_version": "2.0.0-hybrid-research",
+  "dataset": "Indian Liver Patient Dataset (UCI ID: 225)",
+  "feature_columns": [
+    "Age",
+    "Gender",
+    "TB",
+    "DB",
+    "Alkphos",
+    "Sgpt",
+    "Sgot",
+    "TP",
+    "ALB",
+    "A/G Ratio"
+  ],
+  "target_column": "Selector",
+  "class_mapping": {
+    "1": "Liver Disease Class (Selector 1)",
+    "2": "Non-Liver-Disease Class (Selector 2)"
+  },
+  "binary_encoding": {
+    "Selector 1": 1,
+    "Selector 2": 0
+  },
+  "random_state": 42,
+  "ensemble_weights": {
+    "logistic_regression": 0.336,
+    "random_forest": 0.3325,
+    "xgboost": 0.3315
+  },
+  "cv_metrics_ensemble": {
+    "roc_auc": {
+      "mean": 0.7449,
+      "std": 0.0588
+    },
+    "accuracy": {
+      "mean": 0.6777,
+      "std": 0.0483
+    },
+    "precision": {
+      "mean": 0.8461,
+      "std": 0.0478
+    },
+    "recall": {
+      "mean": 0.6708,
+      "std": 0.0331
+    },
+    "f1": {
+      "mean": 0.748,
+      "std": 0.0366
+    }
+  },
+  "test_comparison": [
+    {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "cv_roc_auc_mean": 0.746,
+      "test_accuracy": 0.6491,
+      "test_precision": 0.9184,
+      "test_recall": 0.5556,
+      "test_f1": 0.6923,
+      "test_roc_auc": 0.7871,
+      "test_pr_auc": 0.9143,
+      "TP": 45,
+      "TN": 29,
+      "FP": 4,
+      "FN": 36
+    },
+    {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "cv_roc_auc_mean": 0.7384,
+      "test_accuracy": 0.6754,
+      "test_precision": 0.8548,
+      "test_recall": 0.6543,
+      "test_f1": 0.7413,
+      "test_roc_auc": 0.731,
+      "test_pr_auc": 0.8947,
+      "TP": 53,
+      "TN": 24,
+      "FP": 9,
+      "FN": 28
+    },
+    {
+      "model_key": "xgboost",
+      "model_name": "XGBoost",
+      "cv_roc_auc_mean": 0.7361,
+      "test_accuracy": 0.5877,
+      "test_precision": 0.7429,
+      "test_recall": 0.642,
+      "test_f1": 0.6887,
+      "test_roc_auc": 0.7048,
+      "test_pr_auc": 0.8825,
+      "TP": 52,
+      "TN": 15,
+      "FP": 18,
+      "FN": 29
+    },
+    {
+      "model_key": "hybrid_ensemble",
+      "model_name": "Hybrid Soft-Voting Ensemble",
+      "cv_roc_auc_mean": 0.7449,
+      "test_accuracy": 0.6491,
+      "test_precision": 0.8596,
+      "test_recall": 0.6049,
+      "test_f1": 0.7101,
+      "test_roc_auc": 0.7228,
+      "test_pr_auc": 0.892,
+      "TP": 49,
+      "TN": 25,
+      "FP": 8,
+      "FN": 32
+    }
+  ],
+  "package_versions": {
+    "python": "3.12.16",
+    "scikit_learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "generated_at_utc": "2026-12-17T15:03:09.035664+00:00"
+}
