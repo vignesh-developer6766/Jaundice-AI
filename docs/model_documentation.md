@@ -102,3 +102,23 @@
 - [ml/artifacts/metrics/evaluation_results.json](file:///d:/Jaundice-AI/ml/artifacts/metrics/evaluation_results.json)
 - [ml/artifacts/metadata/model_metadata.json](file:///d:/Jaundice-AI/ml/artifacts/metadata/model_metadata.json)
 - Plots in `ml/artifacts/plots/`: `confusion_matrices.png`, `roc_comparison.png`, `pr_comparison.png`, `feature_importance.png`
+
+
+---
+
+## SHAP Explainability (Phase 8)
+- **Method:** `shap.ExactExplainer` explaining the complete **Hybrid Soft-Voting Ensemble** in `Selector 1` (class index `1`) probability space (`voting.predict_proba(X)[:, 1]`), using a deterministic `50`-row training background (`shap_background.npy`).
+- **One-Hot Aggregation:** Because Shapley values are additive, `Gender_Female` and `Gender_Male` Shapley values are summed into `Gender`, yielding clean 10-feature attributions while preserving exact probability additivity (`max_additivity_error = 3.66e-15` across all `114` test records).
+- **Global Mean `|SHAP|` Rankings (`n=114`, `base_value = 0.624187`):**
+  1. `DB` (`0.071084`)
+  2. `Sgpt` (`0.057634`)
+  3. `TP` (`0.049514`)
+  4. `ALB` (`0.042499`)
+  5. `Alkphos` (`0.042374`)
+  6. `Age` (`0.040521`)
+  7. `TB` (`0.031676`)
+  8. `Sgot` (`0.029081`)
+  9. `A/G Ratio` (`0.015869`)
+  10. `Gender` (`0.003228`)
+- **Scientific Caveat:** SHAP feature contributions measure model sensitivity only and never prove medical causation.
+- **Artifacts:** [ml/src/explain.py](file:///d:/Jaundice-AI/ml/src/explain.py), [shap_global_summary.json](file:///d:/Jaundice-AI/ml/artifacts/metadata/shap_global_summary.json), [shap_background.npy](file:///d:/Jaundice-AI/ml/artifacts/metadata/shap_background.npy), [shap_summary.png](file:///d:/Jaundice-AI/ml/artifacts/plots/shap_summary.png), [shap_bar.png](file:///d:/Jaundice-AI/ml/artifacts/plots/shap_bar.png), [06_shap_explainability.ipynb](file:///d:/Jaundice-AI/ml/notebooks/06_shap_explainability.ipynb).

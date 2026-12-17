@@ -4,3 +4,4 @@ httpx
 imbalanced-learn
 xgboost-cpu
 matplotlib
+shap

@@ -1,0 +1,82 @@
+{
+  "explainer_method": "ExactExplainer on Hybrid Soft-Voting Ensemble (class-1 probability)",
+  "background_samples": 50,
+  "evaluated_samples": 114,
+  "base_value": 0.624187,
+  "max_additivity_error": 3.66e-15,
+  "global_feature_importance": [
+    {
+      "feature": "DB",
+      "mean_abs_shap": 0.071084,
+      "mean_signed_shap": -0.015324,
+      "rank": 1
+    },
+    {
+      "feature": "Sgpt",
+      "mean_abs_shap": 0.057634,
+      "mean_signed_shap": 0.002222,
+      "rank": 2
+    },
+    {
+      "feature": "TP",
+      "mean_abs_shap": 0.049514,
+      "mean_signed_shap": 0.00809,
+      "rank": 3
+    },
+    {
+      "feature": "ALB",
+      "mean_abs_shap": 0.042499,
+      "mean_signed_shap": -0.013941,
+      "rank": 4
+    },
+    {
+      "feature": "Alkphos",
+      "mean_abs_shap": 0.042374,
+      "mean_signed_shap": -0.011249,
+      "rank": 5
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.040521,
+      "mean_signed_shap": -0.008423,
+      "rank": 6
+    },
+    {
+      "feature": "TB",
+      "mean_abs_shap": 0.031676,
+      "mean_signed_shap": -0.009553,
+      "rank": 7
+    },
+    {
+      "feature": "Sgot",
+      "mean_abs_shap": 0.029081,
+      "mean_signed_shap": -0.003866,
+      "rank": 8
+    },
+    {
+      "feature": "A/G Ratio",
+      "mean_abs_shap": 0.015869,
+      "mean_signed_shap": -0.000885,
+      "rank": 9
+    },
+    {
+      "feature": "Gender",
+      "mean_abs_shap": 0.003228,
+      "mean_signed_shap": 0.000303,
+      "rank": 10
+    }
+  ],
+  "transformed_feature_names": [
+    "Age",
+    "TB",
+    "DB",
+    "Alkphos",
+    "Sgpt",
+    "Sgot",
+    "TP",
+    "ALB",
+    "A/G Ratio",
+    "Gender_Female",
+    "Gender_Male"
+  ]
+}
