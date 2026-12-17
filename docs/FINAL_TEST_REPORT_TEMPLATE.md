@@ -15,7 +15,7 @@
 | Frontend TypeScript + Build | `npm run build` | Windows / CI | `[PASS / FAIL]` | |
 | Frontend Linter | `npm run lint` | Windows / CI | `[PASS / FAIL]` | |
 | Frontend Unit Tests | `npm test` | Node 24+ | `[PASS / FAIL]` | |
-| Backend & ML Pytest | `pytest -v tests/test_api_and_model.py` | Linux / Render | `[PASS / FAIL]` | |
+| Backend & ML Pytest | `python -m pytest -v tests/test_api_and_model.py` | Linux / Render | `[PASS / FAIL]` | |
 
 ---
 

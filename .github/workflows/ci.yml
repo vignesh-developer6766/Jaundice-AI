@@ -28,7 +28,7 @@ jobs:
         run: python -m unittest tests/test_contract_static.py -v
 
       - name: Run FastAPI & ML pipeline pytest suite
-        run: pytest -v tests/test_api_and_model.py
+        run: python -m pytest -v --tb=short tests/test_api_and_model.py
 
   frontend-tests-and-build:
     name: Frontend Tests, Lint & Build

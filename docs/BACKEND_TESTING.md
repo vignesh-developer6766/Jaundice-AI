@@ -21,7 +21,7 @@ From the repository root:
 python -m unittest tests/test_contract_static.py -v
 
 # Full FastAPI + scikit-learn runtime test suite (Linux / WSL2 / Render)
-pytest -v tests/test_api_and_model.py
+python -m pytest -v tests/test_api_and_model.py
 ```
 
 ---
