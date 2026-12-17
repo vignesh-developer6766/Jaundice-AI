@@ -1,10 +1,11 @@
 import { createContext, useContext } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import type { BackendHealthStatus } from '../services/predictionApi';
 import type { AssessmentRecord, PatientFormValues } from '../types/assessment';
 
 export interface AssessmentContextValue {
   formValues: PatientFormValues;
-  setFormValues: (values: PatientFormValues) => void;
+  setFormValues: Dispatch<SetStateAction<PatientFormValues>>;
   latestAssessment: AssessmentRecord | null;
   setLatestAssessment: (record: AssessmentRecord | null) => void;
   clearAllAssessmentData: () => void;

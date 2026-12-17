@@ -72,8 +72,7 @@ export function AssessmentPage() {
   const errorSummaryRef = useRef<HTMLDivElement | null>(null);
 
   const handleFieldChange = (field: PatientFieldKey, value: string) => {
-    const nextValues = { ...formValues, [field]: value };
-    setFormValues(nextValues);
+    setFormValues((prev) => ({ ...prev, [field]: value }));
     setApiFeedback(null);
 
     if (touched[field] || submitAttempted) {
@@ -192,10 +191,14 @@ export function AssessmentPage() {
     const errorId = `${fieldKey}-error`;
     const describedBy = showError ? `${hintId} ${errorId}` : hintId;
 
+    const fieldNumber = ILPD_FEATURES.findIndex((item) => item.formKey === fieldKey) + 1;
+
     return (
       <div key={fieldKey} className={styles.fieldGroup}>
         <label htmlFor={`field-${fieldKey}`} className={styles.label}>
-          <span>{spec.label}</span>
+          <span>
+            {fieldNumber}. {spec.label}
+          </span>
           <span className={styles.unitTag}>{spec.unit}</span>
         </label>
         <span id={hintId} className={styles.hint}>
@@ -238,7 +241,7 @@ export function AssessmentPage() {
         aria-describedby={showError ? `${hintId} ${errorId}` : hintId}
       >
         <legend className={styles.label}>
-          <span>Biological Sex (ILPD Gender)</span>
+          <span>2. Biological Sex (ILPD Gender)</span>
           <span className={styles.unitTag}>required</span>
         </legend>
         <span id={hintId} className={styles.hint}>

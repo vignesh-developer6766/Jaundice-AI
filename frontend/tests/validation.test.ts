@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { ILPD_FEATURES } from '../src/constants/ilpd.ts';
 import {
   validatePatientForm,
   validateSingleField,
@@ -91,5 +92,47 @@ test('validateSingleField rejects negative, non-numeric, and Infinity lab values
     assert.ok(validateSingleField(field, 'NaN'), `${field} should reject NaN`);
     assert.equal(validateSingleField(field, '0'), undefined, `${field} allows 0`);
     assert.equal(validateSingleField(field, '1.5'), undefined, `${field} allows positive float`);
+  }
+});
+
+
+test('all 10 ILPD features map distinctly without shifting SGOT, TP, ALB, or A/G Ratio', () => {
+  const userCaseValues: PatientFormValues = {
+    age: '45',
+    gender: 'Male',
+    total_bilirubin: '1.2',
+    direct_bilirubin: '0.3',
+    alkaline_phosphotase: '180',
+    sgpt: '35',
+    sgot: '40',
+    total_proteins: '6.8',
+    albumin: '3.5',
+    ag_ratio: '1.0',
+  };
+
+  const { errors, payload } = validatePatientForm(userCaseValues);
+  assert.deepEqual(errors, {});
+  assert.ok(payload);
+
+  const expectedByColumn: Record<string, number | string> = {
+    Age: 45,
+    Gender: 'Male',
+    TB: 1.2,
+    DB: 0.3,
+    Alkphos: 180,
+    Sgpt: 35,
+    Sgot: 40,
+    TP: 6.8,
+    ALB: 3.5,
+    'A/G Ratio': 1.0,
+  };
+
+  assert.equal(ILPD_FEATURES.length, 10);
+  for (const feature of ILPD_FEATURES) {
+    assert.equal(
+      payload[feature.formKey],
+      expectedByColumn[feature.datasetColumn],
+      `Mismatch for ${feature.datasetColumn} (${feature.formKey})`
+    );
   }
 });

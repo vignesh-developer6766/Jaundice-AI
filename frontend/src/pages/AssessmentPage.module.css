@@ -30,6 +30,7 @@
   display: grid;
   gap: var(--space-5);
   grid-template-columns: 1fr;
+  max-inline-size: 40rem;
 }
 
 .fieldGroup {
@@ -186,11 +187,5 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@media (min-width: 720px) {
-  .fieldsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

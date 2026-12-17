@@ -208,3 +208,54 @@ def test_saved_pipeline_matches_api_prediction():
         api_pred = client.post("/predict", json=payload).json()["prediction"]
         assert api_pred == direct_pred
         assert direct_pred in (1, 2)
+
+
+def test_predict_preserves_exact_10_feature_column_mapping(monkeypatch):
+    captured = {}
+
+    class SpyModel:
+        def predict(self, df):
+            captured["columns"] = list(df.columns)
+            captured["row"] = df.iloc[0].to_dict()
+            return [2]
+
+    monkeypatch.setattr(main_module, "model", SpyModel())
+
+    payload = {
+        "age": 45,
+        "gender": "Male",
+        "total_bilirubin": 1.2,
+        "direct_bilirubin": 0.3,
+        "alkaline_phosphotase": 180.0,
+        "sgpt": 35.0,
+        "sgot": 40.0,
+        "total_proteins": 6.8,
+        "albumin": 3.5,
+        "ag_ratio": 1.0,
+    }
+    response = client.post("/predict", json=payload)
+    assert response.status_code == 200
+    assert captured["columns"] == [
+        "Age",
+        "Gender",
+        "TB",
+        "DB",
+        "Alkphos",
+        "Sgpt",
+        "Sgot",
+        "TP",
+        "ALB",
+        "A/G Ratio",
+    ]
+    assert captured["row"] == {
+        "Age": 45,
+        "Gender": "Male",
+        "TB": 1.2,
+        "DB": 0.3,
+        "Alkphos": 180.0,
+        "Sgpt": 35.0,
+        "Sgot": 40.0,
+        "TP": 6.8,
+        "ALB": 3.5,
+        "A/G Ratio": 1.0,
+    }
