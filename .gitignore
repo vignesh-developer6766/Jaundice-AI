@@ -34,3 +34,7 @@ frontend/.env.*.local
 # Large raw public-health downloads
 data/public_health/raw/*.zip
 data/public_health/raw/*.gz
+
+# Local SQLite development databases
+*.db
+*.sqlite3

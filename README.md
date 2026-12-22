@@ -1,256 +1,149 @@
-# Jaundice AI
+# Jaundice AI — Clinical Intelligence & Research Platform
 
-> **Scientific Disclaimer:** For educational and research purposes only. This experimental ILPD prediction is not a medical diagnosis. Consult a qualified healthcare professional.
+> **Scientific Disclaimer:** For educational and research purposes only. This experimental ILPD prediction is not a medical diagnosis, does not grade clinical jaundice severity, and must not replace a qualified healthcare professional.
 
-Jaundice AI is an experimental full-stack machine learning web application built around the **Indian Liver Patient Dataset (ILPD)** to classify 10 standard laboratory parameters into `Selector 1` (Liver Disease Class) or `Selector 2` (Non-Liver-Disease Class).
+Jaundice AI is an end-to-end full-stack Machine Learning, Explainable AI (SHAP), Public-Health Mortality Analytics, Authenticated Longitudinal History, PDF Reporting, and Guarded Educational Health Information platform inspired by the research paper *"An AI-Driven Framework for Jaundice Severity and Patient Mortality Risk Estimation"*.
 
 ---
 
-## 1. Project Overview & Problem Statement
+## 1. Research Problem & Scope Honesty
 
-Standard liver function panels produce multiple biochemical markers (`TB`, `DB`, `Alkphos`, `Sgpt`, `Sgot`, `TP`, `ALB`, `A/G Ratio`) alongside demographic attributes (`Age`, `Gender`). Jaundice AI demonstrates an end-to-end research pipeline—from dataset exploration and scikit-learn preprocessing to a prediction-only FastAPI backend and an accessible React + TypeScript healthcare interface.
+Clinical liver function tests (`TB`, `DB`, `Alkphos`, `Sgpt`, `Sgot`, `TP`, `ALB`, `A/G Ratio`) alongside `Age` and `Gender` support evaluation of suspected hepatobiliary dysfunction. However, the public **Indian Liver Patient Dataset (ILPD)** provides binary group labels (`Selector 1` vs `Selector 2`) without jaundice severity grades or individual mortality outcomes.
 
-**What this project is NOT:**
-- Not a clinically validated jaundice diagnosis system.
-- Does not estimate jaundice severity, generate treatment advice, or output medical risk scores / probability percentages.
-- Does not store patient inputs in any database, browser storage, or analytics service.
+This application enforces strict scientific transparency across all implemented modules:
+1. **Patient LFT Risk Assessment (`Modules 1–3`):** Leakage-free preprocessing + fold-wise SMOTE across **Logistic Regression**, **Random Forest**, **XGBoost**, and a **CV ROC-AUC weighted Hybrid Soft-Voting Ensemble** (`hybrid_ensemble`), returning Selector class predictions alongside clearly labeled experimental non-diagnostic probability bands (`Low < 0.40`, `Moderate 0.40–0.69`, `High >= 0.70`).
+2. **Explainable AI (`Module 4`):** Exact Shapley attributions (`shap.ExactExplainer`) in Selector-1 probability space showing how each of the 10 raw markers contributes relative to the training baseline.
+3. **Global Public-Health Mortality Analytics (`Module 5`):** Population-level cirrhosis and chronic viral hepatitis analytics sourced from official **World Health Organization Global Health Observatory (WHO GHO)** datasets—completely separate from individual patient predictions.
+4. **Experimental Eye Image (Sclera) Analysis (`Module 6`):** Validates uploaded eye image format, resolution, brightness, sharpness, and bright sclera ROI exclusion of the dark iris—explicitly reporting `trained_model_available: false` with zero fabricated CV diagnoses until a licensed clinical sclera dataset is curated ([ACQUISITION_AND_ANNOTATION_PLAN.md](file:///d:/Jaundice-AI/computer_vision/datasets/ACQUISITION_AND_ANNOTATION_PLAN.md)).
+5. **Authenticated Longitudinal Patient History (`Module 7`):** Optional researcher/clinician registration & JWT-protected RBAC coded-subject persistence (`SQLAlchemy` + `Alembic` over PostgreSQL/SQLite) with longitudinal trend charts and formula-injection-safe CSV export. Anonymous memory-only assessment remains supported without sign-in.
+6. **PDF Assessment Reports (`Module 8`):** Downloadable ReportLab clinical-research PDF embedding the 10 LFT inputs, Selector classification, SHAP Matplotlib bar visualization, and mandatory non-diagnostic disclaimers.
+7. **AI Health Information Assistant & Admin RBAC Telemetry (`Module 9`):** Educational liver-biomarker/ML explainer with deterministic safety guardrails refusing diagnosis/prescriptions, rate limiting (`20 req/60s`), optional server-side LLM integration (`OpenAI`/`Gemini` or verified glossary fallback), live `/api/v1/models/status` monitoring, and `admin`-only `/api/v1/admin/overview` audit counts.
 
 ---
 
 ## 2. System Architecture
 
 ```text
-+-----------------------------------+       HTTPS (JSON / CORS)       +-----------------------------------+
-|   React + Vite + TypeScript UI    | ------------------------------> |         FastAPI Backend           |
-|   (frontend/ - Render Static)     | <------------------------------ |   (app/main.py - Render Linux)    |
-|                                   |   GET /health, POST /predict    |                                   |
-| - 7 accessible pages              |                                 | - Pydantic v2 input validation    |
-| - Client-side ILPD validation     |                                 | - Origin-restricted CORS          |
-| - In-memory state only (no DB)    |                                 | - scikit-learn Pipeline (.pkl)    |
-+-----------------------------------+                                 +-----------------------------------+
+                       JAUNDICE AI PLATFORM
+                                |
+           React 19 + TypeScript 7 + Vite 8 Clinical SaaS UI
+        (11-Item Sidebar + Top Search/Profile + Memory-Safe JWT)
+                                |
+                         HTTPS JSON / CORS
+                                |
+             Unified FastAPI Backend (app/main.py & backend/app/)
+          +---------------------+---------------------+
+          |                     |                     |
+    ML & XAI CORE        AUTH, HISTORY & CV      PUBLIC HEALTH & GENAI
+  Logistic Regression   JWT PBKDF2 + RBAC Admin  WHO GHO Processed CSVs
+  Random Forest         SQLAlchemy + Alembic DB  Cirrhosis / HBV / Trends
+  XGBoost + Ensemble    ReportLab PDF + Charts   Guarded Educational QA
+  ExactExplainer SHAP   Sclera ROI Quality Gate  (Zero PII in Logs/LLM)
 ```
 
 ---
 
 ## 3. Technology Stack
 
-| Layer | Technology |
+| Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React 19, Vite 8, TypeScript, React Router, CSS Modules, Lucide Icons |
-| **Backend** | FastAPI, Pydantic v2, Uvicorn, Pandas |
-| **Machine Learning** | scikit-learn (`1.6.1`), joblib (`1.6.0`), NumPy (`2.4.6`) |
-| **Exploration & Training** | Google Colab notebooks (`01_data_exploration.ipynb`, `02_model_training_evaluation.ipynb`), `ucimlrepo`, Matplotlib, Seaborn, SHAP |
-| **Hosting Target** | Render Static Site (Frontend) + Render Linux Web Service (Backend) |
+| **Frontend** | React `19.3`, TypeScript `~7.0`, Vite `8.4`, React Router `7`, CSS Modules, Lucide Icons, custom accessible SVG visualizations |
+| **Backend API** | FastAPI, Pydantic v2, Uvicorn, SQLAlchemy `>= 2.0`, Alembic, PyJWT (`HS256` + PBKDF2-SHA256), ReportLab, Pillow, Python `3.12` |
+| **Machine Learning** | Scikit-learn (`1.6.1`), imbalanced-learn (`0.14.2`, fold-wise SMOTE), XGBoost (`3.4.1`, `xgboost-cpu`), NumPy (`2.4.6`), Pandas (`2.2.3`), Joblib (`1.6.0`) |
+| **Explainable AI** | SHAP (`0.54.1`, `ExactExplainer`), Matplotlib (`3.11.2`) |
+| **Public Health Data** | WHO Global Health Observatory (GHO) OData API (`WHO Open Data / CC BY 4.0 IGO`) |
+| **Testing & CI** | Pytest (`90` backend/ML/SHAP/DB/Auth/PDF/CV/E2E tests), Vitest + React Testing Library (`6` component tests), Node test runner (`23` API/validation tests), `oxlint`, GitHub Actions (`ubuntu-latest`) |
+| **Deployment Target** | Render PostgreSQL + Render Linux Web Service + Render Static Site via [render.yaml](file:///d:/Jaundice-AI/render.yaml) |
 
 ---
 
-## 4. Dataset Description (ILPD)
-
-Source: **UCI Machine Learning Repository — Indian Liver Patient Dataset (ID: 225)** (`fetch_ucirepo(id=225)`).
-
-| Metric | Value |
-| :--- | :--- |
-| Raw dataset shape | `583` rows × `11` columns |
-| Exact duplicate rows removed | `13` rows |
-| Deduplicated dataset shape | `570` rows × `11` columns |
-| Missing values | `4` missing values in `A/G Ratio` only (`566` non-null after dedup) |
-| Target distribution (raw) | `Selector 1`: `416`, `Selector 2`: `167` |
-| Target distribution (deduplicated) | `Selector 1`: `406` (~71.2%), `Selector 2`: `164` (~28.8%) |
-
-### Required 10 Input Features
-
-| Dataset Column | API Field (`PatientData`) | Type / Unit | Backend Constraint |
-| :--- | :--- | :--- | :--- |
-| `Age` | `age` | `int` (years) | `1 <= age <= 120` |
-| `Gender` | `gender` | `str` | `"Male"` or `"Female"` (trimmed, title-cased) |
-| `TB` | `total_bilirubin` | `float` (mg/dL) | `>= 0`, finite |
-| `DB` | `direct_bilirubin` | `float` (mg/dL) | `>= 0`, finite |
-| `Alkphos` | `alkaline_phosphotase` | `float` (IU/L) | `>= 0`, finite |
-| `Sgpt` | `sgpt` (ALT) | `float` (IU/L) | `>= 0`, finite |
-| `Sgot` | `sgot` (AST) | `float` (IU/L) | `>= 0`, finite |
-| `TP` | `total_proteins` | `float` (g/dL) | `>= 0`, finite |
-| `ALB` | `albumin` | `float` (g/dL) | `>= 0`, finite |
-| `A/G Ratio` | `ag_ratio` | `float` (ratio) | `>= 0`, finite |
-
-> Note: Clinical reference intervals are intentionally omitted so no unverified medical ranges are presented.
-
----
-
-## 5. ML Workflow & Artifact Transparency
-
-1. **Exploration Notebook (`01_data_exploration.ipynb`):**
-   - Loads UCI ILPD (`583 × 11`), drops `13` exact duplicates (`570 × 11`), splits `80/20` stratified (`456` train / `114` test, `random_state=42`).
-   - Imputes numeric columns with `SimpleImputer(strategy="median")` and `Gender` with `SimpleImputer(strategy="most_frequent")` + `OneHotEncoder(handle_unknown="ignore", sparse_output=False)`, then scales with `StandardScaler`.
-   - Compares Logistic Regression, Decision Tree, and Random Forest on the 114-record test split:
-     - **Logistic Regression:** Accuracy `0.7544`, Precision `0.7624`, Recall `0.9506`, F1 `0.8462`
-     - **Decision Tree (`class_weight="balanced"`):** Accuracy `0.6491`, Precision `0.8060`, Recall `0.6667`, F1 `0.7297`
-     - **Random Forest (`n_estimators=100`, `class_weight="balanced"`):** Accuracy `0.6754`, Precision `0.7340`, Recall `0.8519`, F1 `0.7886`
-2. **Reproducible Training Notebook (`02_model_training_evaluation.ipynb`):**
-   - Google Colab-compatible notebook reproducing the unified `Pipeline` (`ColumnTransformer` + `RandomForestClassifier(n_estimators=100, class_weight="balanced", random_state=42)`), stratified `80/20` split, 5-fold training CV, held-out Accuracy/Precision/Recall/F1/Confusion Matrix/ROC-AUC, feature importances, and `models/model_metadata.json` generation.
-   - Saves to `models/liver_disease_pipeline_candidate.pkl` so the production `models/liver_disease_pipeline.pkl` is never overwritten until verified.
-3. **Production Artifact (`models/liver_disease_pipeline.pkl`):**
-   - Unified `sklearn.pipeline.Pipeline` (`ColumnTransformer` preprocessor + `RandomForestClassifier`) serialized with `scikit-learn==1.6.1`.
-
----
-
-## 6. Backend API Documentation (`app/main.py`)
-
-### `GET /`
-Returns API metadata (`project`, `message`, `status`, `version`).
-
-### `GET /health`
-Returns server and model status:
-```json
-{
-  "status": "Healthy",
-  "application": "Jaundice AI",
-  "model_loaded": true
-}
-```
-When `model` fails to load, `status` reports `"Degraded"` and `model_loaded` is `false`.
-
-### `POST /predict`
-Prediction-only endpoint (no `predict_proba` or confidence percentages).
-
-**Request Body (`application/json`):**
-```json
-{
-  "age": 52,
-  "gender": "Male",
-  "total_bilirubin": 3.4,
-  "direct_bilirubin": 1.6,
-  "alkaline_phosphotase": 280,
-  "sgpt": 78,
-  "sgot": 92,
-  "total_proteins": 6.2,
-  "albumin": 2.9,
-  "ag_ratio": 0.88
-}
-```
-
-**Success Response (`200 OK`):**
-```json
-{
-  "project": "Jaundice AI",
-  "prediction": 1,
-  "result": "Liver Disease Class (Selector 1)",
-  "message": "Experimental ILPD liver-disease classification. This is not a medical diagnosis."
-}
-```
-- `prediction: 1` → `"Liver Disease Class (Selector 1)"`
-- `prediction: 2` → `"Non-Liver-Disease Class (Selector 2)"` *(never proof of good health)*
-
-**Error Responses:**
-- `400 Bad Request`: Gender is not `"Male"` or `"Female"`.
-- `422 Unprocessable Entity`: Missing fields, non-numeric types, negative values, `NaN`/`Infinity`, or age outside `1..120`.
-- `500 Internal Server Error`: Generic safe error message (internal tracebacks are logged server-side only).
-- `503 Service Unavailable`: ML model is not loaded (`model is None`).
-
----
-
-## 7. Frontend Structure (`frontend/`)
+## 4. Repository Structure
 
 ```text
-frontend/
+Jaundice-AI/
+├── app/
+│   └── main.py                         # Primary FastAPI entrypoint (preserves /, /health, /predict + mounts backend app)
+├── backend/
+│   ├── alembic.ini                     # Alembic configuration & migration scripts (alembic/versions/)
+│   ├── app/
+│   │   ├── main.py                     # Modular FastAPI factory (create_app) with DB lifespan seeding
+│   │   ├── api/                        # health, auth, patients, prediction, explainability, analytics, reports, eye_analysis, assistant, admin
+│   │   ├── core/                       # config.py & security.py (PBKDF2, JWT, RBAC, sliding-window rate limiter)
+│   │   ├── database/                   # session.py & 7-table ORM wiring
+│   │   ├── models/                     # entities.py (User, Patient, Assessment, Prediction, ModelVersion, GeneratedReport, AuditLog)
+│   │   ├── schemas/                    # Strict Pydantic v2 request/response contracts
+│   │   └── services/                   # model_loader, prediction, shap, analytics, monitoring, patient_history, report, assistant
+│   ├── tests/                          # Cross-module Pytest unit & E2E integration suites
+│   └── requirements.txt
+├── computer_vision/
+│   ├── datasets/                       # ACQUISITION_AND_ANNOTATION_PLAN.md
+│   └── src/sclera_pipeline.py          # Honest sclera ROI & image quality gate (untrained classifier)
+├── ml/
+│   ├── notebooks/                      # 01_data_exploration..06_shap_explainability Colab-ready notebooks
+│   ├── src/                            # preprocessing.py, train_models.py, ensemble.py, evaluate.py, explain.py, public_health_etl.py
+│   └── artifacts/                      # models/*.pkl, metrics/*.json|csv, metadata/*.json|npy, plots/*.png
+├── data/
+│   ├── raw/ilpd.csv                    # Raw UCI ILPD (583 x 11)
+│   └── public_health/                  # Raw WHO GHO JSONs & cleaned CSVs + metadata
+├── models/
+│   └── liver_disease_pipeline.pkl      # Original baseline pipeline preserved untouched
+├── frontend/
+│   ├── src/                            # components/, constants/, context/, layouts/, pages/, services/, styles/, types/, utils/
+│   ├── tests/                          # AppUi.test.tsx (Vitest/RTL), validation.test.ts, predictionApi.test.ts, researchApi.test.ts
+│   ├── vitest.config.ts
+│   └── .env.example
+├── docs/                               # architecture.md, UI_DESIGN.md, api_documentation.md, testing_report.md, deployment_guide.md, etc.
+├── tests/                              # Legacy API, contract static, ML & ETL pytest suites
 ├── .env.example
-├── index.html
-├── package.json
-├── vite.config.ts
-└── src/
-    ├── App.tsx                       # Route map & document title updates
-    ├── main.tsx                      # Entry point (BrowserRouter + AssessmentProvider)
-    ├── components/
-    │   ├── common/                   # DisclaimerBanner, PageHeader, StatCard, StatusAlert
-    │   └── layout/                   # AppShell (responsive sidebar + mobile drawer + footer)
-    ├── constants/                    # Verified ILPD constants & navigation config
-    ├── context/                      # Ephemeral React memory state (no browser storage)
-    ├── pages/                        # Home, Dashboard, Assessment, Results, Model, Dataset, Disclaimer
-    ├── services/                     # Typed fetch client (health + predict + timeouts + error mapping)
-    ├── styles/                       # Design tokens, accessible globals, buttons
-    ├── types/                        # Strict TypeScript interfaces for FastAPI contract
-    └── utils/                        # Client-side ILPD validation
+├── render.yaml
+└── requirements.txt
 ```
 
 ---
 
-## 8. Installation & Local Run Commands
+## 5. Datasets, ML Pipeline & Paper Audit
 
-### Frontend (Windows / macOS / Linux)
-Requires Node.js `>= 20` (verified on Node `24.16.0` / npm `11.13.0`):
+- **UCI ILPD (`583 × 11`):** Dropped `13` exact duplicates → `570 × 11` (`406` Selector 1 / `164` Selector 2); `4` missing values in `A/G Ratio`. Stratified `80/20` split (`456` train / `114` untouched test, `random_state=42`) with leak-free `ColumnTransformer` + fold-wise `SMOTE`. See [`docs/dataset_documentation.md`](file:///d:/Jaundice-AI/docs/dataset_documentation.md).
+- **CV ROC-AUC Soft-Voting Ensemble (`0.3360 LR / 0.3325 RF / 0.3315 XGB`, ≈ `0.34 / 0.33 / 0.33`):**
 
-```bash
+| Model | CV ROC-AUC | Test Accuracy | Precision | Recall | F1 Score | Test ROC-AUC | Test PR-AUC | TP / TN / FP / FN |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Logistic Regression** | `0.7460` | `0.6491` | `0.9184` | `0.5556` | `0.6923` | `0.7871` | `0.9143` | `45 / 29 / 4 / 36` |
+| **Random Forest** | `0.7384` | `0.6754` | `0.8548` | `0.6543` | `0.7413` | `0.7310` | `0.8947` | `53 / 24 / 9 / 28` |
+| **XGBoost** | `0.7361` | `0.5877` | `0.7429` | `0.6420` | `0.6887` | `0.7048` | `0.8825` | `52 / 15 / 18 / 29` |
+| **Hybrid Ensemble** | `0.7449` | `0.6491` | `0.8596` | `0.6049` | `0.7101` | `0.7228` | `0.8920` | `49 / 25 / 8 / 32` |
+
+> **Research Paper Confusion-Matrix Audit:** The reference study reported `92.00%` accuracy alongside counts `TP=64, TN=22, FP=11, FN=17` (`n=114`), whereas direct calculation from those counts yields `75.44%` accuracy (`85.33%` precision, `79.01%` recall, `82.05%` F1). Only reproducible project metrics appear in the live UI. See [`docs/model_documentation.md`](file:///d:/Jaundice-AI/docs/model_documentation.md).
+
+- **WHO GHO Mortality Data (`Module 5`):** `SA_0000001457` (`180` countries, 2019), `SA_0000001457_ARCHIVED` (`107` countries, `2000–2005, 2012`), `HEPATITIS_DEATHS_RATE` (`2015–2024`), and `HEPATITIS_HBV_DEATHS_NUM` (`159` countries, `2022`). See [`docs/public_health_dataset_documentation.md`](file:///d:/Jaundice-AI/docs/public_health_dataset_documentation.md).
+
+---
+
+## 6. Local Setup & Windows Environment Policy
+
+- **Windows Restrictions:** On Windows hosts where Application Control blocks native Python `.pyd` extensions (e.g. `scikit-learn` murmurhash), **do not disable Windows security**. Edit code and run Node/React commands natively on Windows, train ML models in Google Colab (`ml/notebooks/*`), and run Python backend + `pytest` in **WSL2 Ubuntu Linux** or **Render Linux**. See [`docs/WINDOWS_ENVIRONMENT_ISSUES.md`](file:///d:/Jaundice-AI/docs/WINDOWS_ENVIRONMENT_ISSUES.md).
+- **Git TLS:** If Windows Git fails with `schannel: SEC_E_UNTRUSTED_ROOT`, use `git -c http.sslBackend=openssl ...`—never set `http.sslVerify false`.
+
+### Local Commands
+```powershell
+# Frontend (Windows PowerShell / Node 24)
 cd frontend
 npm install
-cp .env.example .env
-# Edit frontend/.env and set VITE_API_BASE_URL=http://127.0.0.1:8000
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Build and lint commands:
 ```bash
-npm run lint
-npm run build
-```
-
-### Backend (Linux / WSL / macOS / Unrestricted Python)
-> **Windows Environment Note:** On restricted Windows machines where Application Control blocks compiled `.pyd` extensions (such as `scikit-learn`'s murmurhash extension), run ML training in Google Colab and run backend inference and `pytest` inside a compatible Linux environment (Docker, WSL2, or Render). Locally on Windows you can still run static contract tests via `python -m unittest tests/test_contract_static.py -v`. Do **not** disable Windows security controls.
-
-```bash
-python -m venv venv
-source venv/bin/activate
+# Backend + Database Migrations (WSL2 Ubuntu / Linux Python 3.12)
 pip install -r requirements-dev.txt
+alembic -c backend/alembic.ini upgrade head
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### Git TLS Troubleshooting (`schannel: SEC_E_UNTRUSTED_ROOT`)
-If `git` fails on Windows with `schannel: SEC_E_UNTRUSTED_ROOT` (commonly caused when HTTPS traffic passes through a proxy whose CA file is provided via `GIT_SSL_CAINFO`, which Windows `schannel` ignores), use Git's OpenSSL backend securely without ever disabling `http.sslVerify`:
-```powershell
-git -c http.sslBackend=openssl ls-remote origin
-```
-
 ---
 
-## 9. Environment Variables
+## 7. Verification, API Reference & Deployment
 
-| Variable | Location | Purpose | Example |
-| :--- | :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | Frontend (`frontend/.env` / Render) | Base URL of the FastAPI backend | `https://jaundice-ai-api.onrender.com` |
-| `ALLOWED_ORIGINS` | Backend (Render env) | Comma-separated allowed CORS origins (no `*` wildcards) | `https://jaundice-ai.onrender.com` |
-
----
-
-## 10. Deployment Guide (Render)
-
-You can deploy manually or via [render.yaml](file:///d:/Jaundice-AI/render.yaml):
-
-1. **Backend Web Service (Linux / Python):**
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/health`
-   - **Environment Variables:** `PYTHON_VERSION=3.12.10` (compatible with `scikit-learn==1.6.1` & `numpy==2.4.6`) and `ALLOWED_ORIGINS=https://<your-frontend-subdomain>.onrender.com`
-2. **Frontend Static Site:**
-   - **Root Directory:** `frontend`
-   - **Build Command:** `npm install && npm run build`
-   - **Publish Directory:** `dist`
-   - **Rewrite Rule:** `/*` → `/index.html` (Required so React Router sub-routes like `/assessment` load on direct refresh)
-   - **Environment Variable:** `VITE_API_BASE_URL=https://<your-backend-subdomain>.onrender.com`
-3. **Post-Deploy Verification:**
-   - Confirm `GET <backend>/health` returns `"model_loaded": true`.
-   - Submit synthetic lab data from the live frontend and verify `POST <backend>/predict` succeeds without CORS errors.
-
----
-
-## 11. Testing Guide
-
-- Windows-safe static contract verification: [tests/test_contract_static.py](file:///d:/Jaundice-AI/tests/test_contract_static.py)
-- Backend & ML automated test suite (Linux): [tests/test_api_and_model.py](file:///d:/Jaundice-AI/tests/test_api_and_model.py) and [docs/BACKEND_TESTING.md](file:///d:/Jaundice-AI/docs/BACKEND_TESTING.md)
-- Frontend unit & API integration tests: [frontend/tests/validation.test.ts](file:///d:/Jaundice-AI/frontend/tests/validation.test.ts), [frontend/tests/predictionApi.test.ts](file:///d:/Jaundice-AI/frontend/tests/predictionApi.test.ts), and [docs/FRONTEND_TESTING.md](file:///d:/Jaundice-AI/docs/FRONTEND_TESTING.md)
-- QA Sign-off template: [docs/FINAL_TEST_REPORT_TEMPLATE.md](file:///d:/Jaundice-AI/docs/FINAL_TEST_REPORT_TEMPLATE.md)
-
----
-
-## 12. Scientific Limitations, Privacy & Security
-
-- **Scientific limitations:** Small historical cohort (`570` deduplicated rows), class imbalance (`406` vs `164`), no prospective clinical validation, and no severity grading. `Selector 2` is not proof of good health.
-- **Privacy:** Zero database, zero `localStorage`/`sessionStorage`, zero cookies, and zero analytics tracking. Never enter real patient PII into public demos.
-- **Security:** HTTPS in production, strict origin-based CORS, `allow_inf_nan=False` numeric guards, and no internal traceback leakage in API errors.
+- **API Documentation:** [`docs/api_documentation.md`](file:///d:/Jaundice-AI/docs/api_documentation.md)
+- **QA & Automated Test Results:** [`docs/testing_report.md`](file:///d:/Jaundice-AI/docs/testing_report.md) (`90` backend/ML/E2E pytest tests, `6` Vitest + React Testing Library tests, `23` Node API/validation tests, `0` `oxlint` warnings/errors, clean `vite build`, and live browser E2E checks across desktop & `390×844` mobile)
+- **Deployment Guide & Render Blueprint:** [`docs/deployment_guide.md`](file:///d:/Jaundice-AI/docs/deployment_guide.md) and [`render.yaml`](file:///d:/Jaundice-AI/render.yaml)

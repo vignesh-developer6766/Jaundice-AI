@@ -1,0 +1,94 @@
+{
+  "source": "World Health Organization \u2014 Global Health Observatory (GHO) OData API",
+  "api_base_url": "https://ghoapi.azureedge.net/api",
+  "license_and_terms": "WHO Open Data / CC BY 4.0 IGO (non-commercial research & educational attribution; see https://www.who.int/about/policies/publishing/data-policy)",
+  "processed_at_utc": "2026-12-17T15:09:25.084752+00:00",
+  "datasets": {
+    "cirrhosis_2019": {
+      "indicator_code": "SA_0000001457",
+      "title": "Liver cirrhosis, age-standardized death rates (15+), per 100,000 population",
+      "unit": "deaths per 100,000 population (age-standardized)",
+      "raw_rows": 1080,
+      "clean_rows": 1080,
+      "missing_numeric_values": 0,
+      "countries": 180,
+      "years": [
+        2019
+      ],
+      "sex_categories": [
+        "Both Sexes",
+        "Female",
+        "Male"
+      ],
+      "age_groups": [
+        "15+ years",
+        "All ages"
+      ]
+    },
+    "cirrhosis_historical_archive": {
+      "indicator_code": "SA_0000001457_ARCHIVED",
+      "title": "Liver cirrhosis, age-standardized death rates (15+), per 100,000 population (archived historical series)",
+      "unit": "deaths per 100,000 population (age-standardized)",
+      "raw_rows": 1106,
+      "clean_rows": 1071,
+      "missing_numeric_values": 35,
+      "countries": 107,
+      "years": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2012
+      ],
+      "sex_categories": [
+        "Both Sexes",
+        "Female",
+        "Male"
+      ]
+    },
+    "hepatitis_mortality_trends": {
+      "indicator_code": "HEPATITIS_DEATHS_RATE",
+      "title": "Hepatitis - Deaths caused by chronic hepatitis B and C (per 100,000 population)",
+      "unit": "deaths per 100,000 population",
+      "raw_rows": 252,
+      "clean_rows": 252,
+      "missing_numeric_values": 0,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "spatial_types": [
+        "COUNTRY",
+        "GLOBAL",
+        "REGION"
+      ]
+    },
+    "hbv_deaths_2022": {
+      "indicator_code": "HEPATITIS_HBV_DEATHS_NUM",
+      "title": "Deaths caused by chronic hepatitis B (HBV) infection (number)",
+      "unit": "deaths (absolute count)",
+      "raw_rows": 159,
+      "clean_rows": 159,
+      "missing_numeric_values": 0,
+      "countries": 159,
+      "years": [
+        2022
+      ]
+    }
+  },
+  "unavailable_indicators": [
+    "Granular 5-year age brackets (only '15+ years' and 'All ages' are published in SA_0000001457)",
+    "Cirrhosis absolute death counts & population denominators (not published in SA_0000001457)",
+    "Non-viral jaundice incidence / total disease cases globally (not published in selected WHO GHO endpoints)"
+  ]
+}

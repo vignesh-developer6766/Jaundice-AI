@@ -1,12 +1,14 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Activity,
-  ClipboardList,
+  BarChart3,
   ClipboardPlus,
+  Cpu,
   Database,
   FileCheck2,
   FlaskConical,
-  Layers,
+  Globe2,
   RefreshCw,
 } from 'lucide-react';
 import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
@@ -14,38 +16,97 @@ import { PageHeader } from '../components/common/PageHeader';
 import { StatCard } from '../components/common/StatCard';
 import { ILPD_DATASET_FACTS, ILPD_FEATURES } from '../constants/ilpd';
 import { useAssessment } from '../context/useAssessment';
-import { getApiBaseUrlLabel } from '../services/predictionApi';
+import { fetchAnalyticsOverview } from '../services/analyticsApi';
+import { getApiBaseUrlLabel, isApiConfigured } from '../services/predictionApi';
+import { fetchModelMetrics } from '../services/researchApi';
+import type { AnalyticsOverviewResponse, ModelMetricsResponse } from '../types/research';
 import styles from './DashboardPage.module.css';
 
 export function DashboardPage() {
-  const { latestAssessment, backendHealth, isCheckingHealth, refreshHealth } =
-    useAssessment();
+  const {
+    latestAssessment,
+    latestResearchAssessment,
+    sessionPredictionsCount,
+    backendHealth,
+    v1Health,
+    isCheckingHealth,
+    refreshHealth,
+  } = useAssessment();
+
+  const [metrics, setMetrics] = useState<ModelMetricsResponse | null>(null);
+  const [whoOverview, setWhoOverview] = useState<AnalyticsOverviewResponse | null>(null);
+  const [isLoadingExtras, setIsLoadingExtras] = useState<boolean>(isApiConfigured());
+
+  const loadResearchSummaries = useCallback(async () => {
+    if (!isApiConfigured()) return;
+    setIsLoadingExtras(true);
+    try {
+      const [m, w] = await Promise.all([
+        fetchModelMetrics().catch(() => null),
+        fetchAnalyticsOverview().catch(() => null),
+      ]);
+      setMetrics(m);
+      setWhoOverview(w);
+    } finally {
+      setIsLoadingExtras(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isApiConfigured()) return;
+    const controller = new AbortController();
+    Promise.all([
+      fetchModelMetrics(controller.signal).catch(() => null),
+      fetchAnalyticsOverview(controller.signal).catch(() => null),
+    ])
+      .then(([m, w]) => {
+        setMetrics(m);
+        setWhoOverview(w);
+        setIsLoadingExtras(false);
+      })
+      .catch(() => {
+        setIsLoadingExtras(false);
+      });
+    return () => controller.abort();
+  }, []);
+
+  const activeVersion = v1Health?.model_version ?? metrics?.model_version ?? '2.0.0-hybrid-research';
+  const loadedResearchCount = v1Health
+    ? Object.values(v1Health.research_models_loaded).filter(Boolean).length
+    : 0;
 
   const healthHeading = isCheckingHealth
     ? 'Checking FastAPI Backend...'
-    : backendHealth.state === 'healthy'
-      ? 'Healthy & Model Loaded'
-      : backendHealth.state === 'model-unavailable'
-        ? 'Backend Online — Model Unavailable'
-        : backendHealth.state === 'unreachable' || backendHealth.state === 'error'
-          ? 'Backend Unreachable'
-          : 'API URL Not Configured';
+    : v1Health?.status === 'Healthy'
+      ? `Healthy — ${loadedResearchCount}/4 Models + SHAP + WHO Ready`
+      : backendHealth.state === 'healthy'
+        ? 'Legacy Baseline API Ready'
+        : backendHealth.state === 'model-unavailable'
+          ? 'Backend Online — Model Unavailable'
+          : backendHealth.state === 'unreachable' || backendHealth.state === 'error'
+            ? 'Backend Unreachable'
+            : 'API URL Not Configured';
+
+  const latestResultLabel =
+    latestResearchAssessment?.v1Response.class_label ??
+    latestAssessment?.response.result ??
+    null;
 
   return (
     <div className={styles.page}>
       <PageHeader
-        eyebrow="Research Overview"
-        title="ILPD Classification Dashboard"
-        subtitle="Factual summary of the Indian Liver Patient Dataset, active session state, and API feature schema."
+        eyebrow="Clinical Research Overview"
+        title="Jaundice AI Research Dashboard"
+        subtitle="System readiness, verified ILPD dataset parameters, model evaluation summary, and WHO mortality analytics snapshot."
         actions={
           <>
             <Link to="/assessment" className="btn btn-primary">
               <ClipboardPlus size={18} aria-hidden="true" />
               New Assessment
             </Link>
-            <Link to="/results" className="btn btn-secondary">
-              <FileCheck2 size={18} aria-hidden="true" />
-              View Results
+            <Link to="/analytics" className="btn btn-secondary">
+              <Globe2 size={18} aria-hidden="true" />
+              Global Analytics
             </Link>
           </>
         }
@@ -54,31 +115,45 @@ export function DashboardPage() {
       <DisclaimerBanner compact />
 
       <section aria-labelledby="dataset-metrics-heading" className={styles.section}>
-        <h2 id="dataset-metrics-heading">Verified ILPD Dataset Metrics</h2>
+        <h2 id="dataset-metrics-heading">Platform &amp; Dataset Metrics</h2>
         <div className={styles.statsGrid}>
           <StatCard
-            label="Deduplicated Records"
+            label="ILPD Deduplicated Rows"
             value={`${ILPD_DATASET_FACTS.deduplicatedRows}`}
-            detail={`${ILPD_DATASET_FACTS.rawRows} raw records minus ${ILPD_DATASET_FACTS.duplicateRowsRemoved} exact duplicates`}
+            detail={`${ILPD_DATASET_FACTS.rawRows} raw minus ${ILPD_DATASET_FACTS.duplicateRowsRemoved} duplicates (${ILPD_DATASET_FACTS.selector1AfterDedup} / ${ILPD_DATASET_FACTS.selector2AfterDedup})`}
             icon={<Database size={18} />}
           />
           <StatCard
-            label="Model Input Features"
-            value={`${ILPD_FEATURES.length}`}
-            detail="Age, Gender, and 8 numeric liver-panel values"
+            label="Active Model Version"
+            value={activeVersion}
+            detail={
+              v1Health
+                ? `${loadedResearchCount} research models + SHAP ${v1Health.shap_ready ? 'ready' : 'off'}`
+                : `${ILPD_FEATURES.length} ILPD clinical inputs`
+            }
+            icon={<Cpu size={18} />}
+          />
+          <StatCard
+            label="WHO Cirrhosis Countries"
+            value={
+              whoOverview
+                ? `${whoOverview.total_cirrhosis_countries_2019}`
+                : isLoadingExtras
+                  ? '...'
+                  : '180'
+            }
+            detail={
+              whoOverview
+                ? `2019 global mean ${whoOverview.cirrhosis_global_mean_both_sexes_all_ages_2019} / 100k`
+                : 'WHO GHO SA_0000001457 public-health dataset'
+            }
+            icon={<Globe2 size={18} />}
+          />
+          <StatCard
+            label="Session Assessments"
+            value={`${sessionPredictionsCount}`}
+            detail="In-memory count only — zero persistent lab storage"
             icon={<FlaskConical size={18} />}
-          />
-          <StatCard
-            label="Class Split (Selector 1 / 2)"
-            value={`${ILPD_DATASET_FACTS.selector1AfterDedup} / ${ILPD_DATASET_FACTS.selector2AfterDedup}`}
-            detail="Selector 1 (Liver Disease) vs Selector 2 (Non-Liver-Disease)"
-            icon={<Layers size={18} />}
-          />
-          <StatCard
-            label="Missing Values Imputed"
-            value={`${ILPD_DATASET_FACTS.missingValuesCount}`}
-            detail={`Found only in ${ILPD_DATASET_FACTS.missingValuesColumn} (median-imputed)`}
-            icon={<ClipboardList size={18} />}
           />
         </div>
       </section>
@@ -87,27 +162,44 @@ export function DashboardPage() {
         <article className={`card ${styles.infoCard}`}>
           <div className={styles.cardHeader}>
             <Activity size={20} className={styles.cardIcon} aria-hidden="true" />
-            <h2 id="session-status-heading">Active Session State</h2>
+            <h2 id="session-status-heading">Active Session Prediction</h2>
           </div>
-          {latestAssessment ? (
+          {latestResultLabel ? (
             <div className={styles.statusBody}>
-              <p className={styles.statusValue}>{latestAssessment.response.result}</p>
-              <p className={styles.statusNote}>
-                Submitted in active browser memory (not saved to any database or storage).
-              </p>
-              <Link to="/results" className="btn btn-subtle">
-                Inspect Full Classification Result
-              </Link>
+              <p className={styles.statusValue}>{latestResultLabel}</p>
+              {latestResearchAssessment ? (
+                <p className={styles.statusNote}>
+                  Model: <code>{latestResearchAssessment.v1Response.model_key}</code> • Estimated
+                  Selector-1 Probability:{' '}
+                  <strong>
+                    {(latestResearchAssessment.v1Response.class_1_probability * 100).toFixed(1)}%
+                  </strong>
+                </p>
+              ) : (
+                <p className={styles.statusNote}>
+                  Submitted in active browser memory (not saved to any database).
+                </p>
+              )}
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <Link to="/results" className="btn btn-subtle">
+                  <FileCheck2 size={16} aria-hidden="true" />
+                  Inspect Full Result
+                </Link>
+                <Link to="/explainability" className="btn btn-subtle">
+                  <BarChart3 size={16} aria-hidden="true" />
+                  View SHAP Drivers
+                </Link>
+              </div>
             </div>
           ) : (
             <div className={styles.statusBody}>
-              <p className={styles.statusEmpty}>No assessment run in this session yet.</p>
+              <p className={styles.statusEmpty}>No assessment submitted in this session</p>
               <p className={styles.statusNote}>
-                Complete the 10-field assessment form to prepare a payload for the FastAPI ML
-                service.
+                Enter the 10 ILPD clinical inputs to compute an experimental classification and
+                ExactExplainer SHAP profile.
               </p>
               <Link to="/assessment" className="btn btn-subtle">
-                Go to Patient Assessment Form
+                Go to Patient Assessment
               </Link>
             </div>
           )}
@@ -115,65 +207,77 @@ export function DashboardPage() {
 
         <article className={`card ${styles.infoCard}`}>
           <div className={styles.cardHeader}>
-            <FlaskConical size={20} className={styles.cardIcon} aria-hidden="true" />
+            <RefreshCw size={20} className={styles.cardIcon} aria-hidden="true" />
             <h2>Backend Integration Status</h2>
           </div>
           <div className={styles.statusBody}>
             <p className={styles.statusValue}>{healthHeading}</p>
-            <p className={styles.statusNote}>{backendHealth.message}</p>
             <p className={styles.statusNote}>
-              API Target: <code>{getApiBaseUrlLabel()}</code>
+              Endpoint: <code>{getApiBaseUrlLabel()}</code>
+            </p>
+            <p className={styles.statusNote}>
+              {v1Health
+                ? `Analytics: ${v1Health.analytics_data_available ? 'Loaded (WHO GHO)' : 'Unavailable'} • Baseline RF: ${v1Health.baseline_model_loaded ? 'Loaded' : 'Missing'}`
+                : backendHealth.message}
             </p>
             <button
               type="button"
-              className="btn btn-subtle"
-              onClick={() => void refreshHealth()}
-              disabled={isCheckingHealth}
+              className="btn btn-secondary"
+              onClick={() => {
+                void refreshHealth();
+                void loadResearchSummaries();
+              }}
+              disabled={isCheckingHealth || isLoadingExtras}
             >
               <RefreshCw size={16} aria-hidden="true" />
-              {isCheckingHealth ? 'Checking Health...' : 'Check API Health'}
+              {isCheckingHealth ? 'Checking...' : 'Refresh System Status'}
             </button>
           </div>
         </article>
       </section>
 
-      <section aria-labelledby="schema-table-heading" className={styles.section}>
-        <h2 id="schema-table-heading">ILPD Input Feature Contract</h2>
-        <div
-          tabIndex={0}
-          role="region"
-          aria-labelledby="ilpd-contract-caption"
-          className="table-wrapper"
-        >
-          <table className="data-table">
-            <caption id="ilpd-contract-caption">
-              Required 10 ILPD parameters mapped to FastAPI PatientData schema
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Laboratory Parameter</th>
-                <th scope="col">Dataset Column</th>
-                <th scope="col">FastAPI Field</th>
-                <th scope="col">Unit / Type</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ILPD_FEATURES.map((feature) => (
-                <tr key={feature.formKey}>
-                  <th scope="row">{feature.label}</th>
-                  <td>
-                    <code>{feature.datasetColumn}</code>
-                  </td>
-                  <td>
-                    <code>{feature.formKey}</code>
-                  </td>
-                  <td>{feature.unit}</td>
+      {metrics ? (
+        <section aria-labelledby="dash-eval-heading" className={styles.section}>
+          <h2 id="dash-eval-heading">Held-Out Test Benchmark Snapshot (n = 114)</h2>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="dash-eval-caption"
+            className="table-wrapper"
+          >
+            <table className="data-table">
+              <caption id="dash-eval-caption">
+                Verified Phase 7 test evaluation across Logistic Regression, Random Forest, XGBoost,
+                and Hybrid Soft-Voting Ensemble
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">CV ROC-AUC</th>
+                  <th scope="col">Test Accuracy</th>
+                  <th scope="col">Precision</th>
+                  <th scope="col">Recall</th>
+                  <th scope="col">F1 Score</th>
+                  <th scope="col">Test ROC-AUC</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {metrics.test_comparison.map((row) => (
+                  <tr key={row.model_key}>
+                    <th scope="row">{row.model_name}</th>
+                    <td>{row.cv_roc_auc_mean.toFixed(4)}</td>
+                    <td>{row.test_accuracy.toFixed(4)}</td>
+                    <td>{row.test_precision.toFixed(4)}</td>
+                    <td>{row.test_recall.toFixed(4)}</td>
+                    <td>{row.test_f1.toFixed(4)}</td>
+                    <td>{row.test_roc_auc.toFixed(4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -1,16 +1,38 @@
+import { useEffect, useState } from 'react';
 import { Cpu, GitBranch, Layers, ShieldAlert } from 'lucide-react';
+import { HorizontalBarChart } from '../components/analytics/HorizontalBarChart';
 import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 import { PageHeader } from '../components/common/PageHeader';
 import { StatusAlert } from '../components/common/StatusAlert';
+import { isApiConfigured } from '../services/predictionApi';
+import { fetchModelMetrics } from '../services/researchApi';
+import type { ModelMetricsResponse } from '../types/research';
 import styles from './InfoPage.module.css';
 
 export function ModelPage() {
+  const [metrics, setMetrics] = useState<ModelMetricsResponse | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isApiConfigured()) {
+      return;
+    }
+    const controller = new AbortController();
+    fetchModelMetrics(controller.signal)
+      .then((res) => setMetrics(res))
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setLoadError('Live Phase 7 model metrics could not be fetched from FastAPI.');
+      });
+    return () => controller.abort();
+  }, []);
+
   return (
     <div className={styles.page}>
       <PageHeader
-        eyebrow="Model Architecture"
-        title="About the Machine Learning Model"
-        subtitle="Technical summary of the scikit-learn classification pipeline and verified exploration notebook metrics."
+        eyebrow="Model Architecture &amp; Benchmarks"
+        title="Model Performance &amp; Hybrid Ensemble"
+        subtitle="Leakage-free fold-wise SMOTE training across Logistic Regression, Random Forest, XGBoost, and a CV ROC-AUC weighted Soft-Voting Ensemble."
       />
 
       <DisclaimerBanner compact />
@@ -19,25 +41,27 @@ export function ModelPage() {
         <article className={`card ${styles.cardBlock}`}>
           <div className={styles.cardTitleRow}>
             <Layers size={20} className={styles.icon} aria-hidden="true" />
-            <h2>Preprocessing Pipeline</h2>
+            <h2>Preprocessing &amp; Leak-Free Training</h2>
           </div>
           <p className={styles.bodyText}>
-            The deployed model artifact (<code>models/liver_disease_pipeline.pkl</code>) is a
-            unified scikit-learn <code>Pipeline</code> built with <code>ColumnTransformer</code>{' '}
-            (serialized with scikit-learn <code>1.6.1</code>):
+            Every pipeline shares a reproducible <code>ColumnTransformer</code> fit exclusively on
+            the stratified 80% training split (<code>456</code> rows), with SMOTE applied inside
+            each CV training fold via <code>imblearn.pipeline.Pipeline</code>:
           </p>
           <ul className={styles.list}>
             <li>
-              <strong>Numeric branch (9 features):</strong> <code>SimpleImputer(strategy=&quot;median&quot;)</code>{' '}
-              followed by <code>StandardScaler()</code> for <code>Age</code>, <code>TB</code>,{' '}
-              <code>DB</code>, <code>Alkphos</code>, <code>Sgpt</code>, <code>Sgot</code>,{' '}
-              <code>TP</code>, <code>ALB</code>, and <code>A/G Ratio</code>.
+              <strong>Numeric branch (9 features):</strong>{' '}
+              <code>SimpleImputer(strategy=&quot;median&quot;)</code> →{' '}
+              <code>StandardScaler()</code>.
             </li>
             <li>
-              <strong>Categorical branch (1 feature):</strong>{' '}
-              <code>SimpleImputer(strategy=&quot;most_frequent&quot;)</code> followed by{' '}
-              <code>OneHotEncoder(handle_unknown=&quot;ignore&quot;, sparse_output=False)</code> for{' '}
-              <code>Gender</code> (<code>Male</code> / <code>Female</code>).
+              <strong>Categorical branch (Gender):</strong>{' '}
+              <code>SimpleImputer(strategy=&quot;most_frequent&quot;)</code> →{' '}
+              <code>OneHotEncoder(handle_unknown=&quot;ignore&quot;, sparse_output=False)</code>.
+            </li>
+            <li>
+              <strong>No test leakage:</strong> The <code>114</code> held-out test records remain
+              untouched until final one-time evaluation.
             </li>
           </ul>
         </article>
@@ -45,91 +69,131 @@ export function ModelPage() {
         <article className={`card ${styles.cardBlock}`}>
           <div className={styles.cardTitleRow}>
             <Cpu size={20} className={styles.icon} aria-hidden="true" />
-            <h2>Classifier &amp; Inference Contract</h2>
+            <h2>Hybrid Soft-Voting Weights</h2>
           </div>
+          <p className={styles.bodyText}>
+            Weights are computed directly from 5-fold stratified cross-validation ROC-AUC on{' '}
+            <code>X_train</code> rather than blindly copied from paper tables:
+          </p>
           <ul className={styles.list}>
             <li>
-              <strong>Estimator:</strong> <code>RandomForestClassifier</code> predicting ILPD{' '}
-              <code>Selector</code> classes <code>1</code> and <code>2</code>.
+              <strong>Logistic Regression:</strong>{' '}
+              <code>{metrics ? metrics.ensemble_weights.logistic_regression.toFixed(4) : '0.3360'}</code>{' '}
+              (rounds to 0.34)
             </li>
             <li>
-              <strong>API behavior:</strong> <code>POST /predict</code> returns only the integer
-              class (<code>1</code> or <code>2</code>), its ILPD label string, and the research
-              disclaimer message.
+              <strong>Random Forest:</strong>{' '}
+              <code>{metrics ? metrics.ensemble_weights.random_forest.toFixed(4) : '0.3325'}</code>{' '}
+              (rounds to 0.33)
             </li>
             <li>
-              <strong>No probabilities or SHAP in production:</strong> Probability outputs (
-              <code>predict_proba</code>), risk percentages, and live SHAP explanations are
-              intentionally excluded.
+              <strong>XGBoost:</strong>{' '}
+              <code>{metrics ? metrics.ensemble_weights.xgboost.toFixed(4) : '0.3315'}</code>{' '}
+              (rounds to 0.33)
             </li>
           </ul>
         </article>
       </div>
 
-      <section aria-labelledby="notebook-metrics-heading" className={styles.section}>
-        <h2 id="notebook-metrics-heading">Exploration Notebook Comparison (80/20 Stratified Split)</h2>
-        <div
-          tabIndex={0}
-          role="region"
-          aria-labelledby="metrics-table-caption"
-          className="table-wrapper"
-        >
-          <table className="data-table">
-            <caption id="metrics-table-caption">
-              Verified test-split metrics recorded in 01_data_exploration.ipynb (114 test records,
-              random_state=42, pos_label=1)
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Model (Notebook Cell 47)</th>
-                <th scope="col">Accuracy</th>
-                <th scope="col">Precision (Class 1)</th>
-                <th scope="col">Recall (Class 1)</th>
-                <th scope="col">F1 Score (Class 1)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Logistic Regression</th>
-                <td>0.7544</td>
-                <td>0.7624</td>
-                <td>0.9506</td>
-                <td>0.8462</td>
-              </tr>
-              <tr>
-                <th scope="row">Decision Tree (balanced)</th>
-                <td>0.6491</td>
-                <td>0.8060</td>
-                <td>0.6667</td>
-                <td>0.7297</td>
-              </tr>
-              <tr>
-                <th scope="row">Random Forest (100 trees, balanced)</th>
-                <td>0.6754</td>
-                <td>0.7340</td>
-                <td>0.8519</td>
-                <td>0.7886</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      {loadError ? (
+        <StatusAlert variant="info" title="Live Metrics Endpoint Unavailable">
+          <p>{loadError}</p>
+        </StatusAlert>
+      ) : null}
+
+      {metrics ? (
+        <>
+          <section aria-labelledby="roc-chart-heading" className="card">
+            <h2 id="roc-chart-heading" style={{ marginBottom: '0.75rem' }}>
+              Held-Out Test ROC-AUC Comparison (n = 114)
+            </h2>
+            <HorizontalBarChart
+              title="Test ROC-AUC Across All Four Trained Pipelines"
+              caption={`Model Version ${metrics.model_version} • Positive class: Selector 1 (81 positive / 33 negative)`}
+              items={metrics.test_comparison.map((row, idx) => ({
+                label: row.model_name,
+                value: row.test_roc_auc,
+                sublabel: `Accuracy ${row.test_accuracy.toFixed(4)} • F1 ${row.test_f1.toFixed(4)} • CV ROC-AUC ${row.cv_roc_auc_mean.toFixed(4)}`,
+                accent: idx === 3 ? 'navy' : 'teal',
+              }))}
+              maxOverride={1}
+              decimals={4}
+            />
+          </section>
+
+          <section aria-labelledby="live-metrics-heading" className={styles.section}>
+            <h2 id="live-metrics-heading">Verified Evaluation Matrix (n = 114 Test Rows)</h2>
+            <div
+              tabIndex={0}
+              role="region"
+              aria-labelledby="live-metrics-caption"
+              className="table-wrapper"
+            >
+              <table className="data-table">
+                <caption id="live-metrics-caption">
+                  Live metrics loaded from model_metadata.json via GET /api/v1/models/metrics
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">CV ROC-AUC</th>
+                    <th scope="col">Accuracy</th>
+                    <th scope="col">Precision</th>
+                    <th scope="col">Recall</th>
+                    <th scope="col">F1</th>
+                    <th scope="col">ROC-AUC</th>
+                    <th scope="col">Confusion (TP/TN/FP/FN)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {metrics.test_comparison.map((row) => (
+                    <tr key={row.model_key}>
+                      <th scope="row">{row.model_name}</th>
+                      <td>{row.cv_roc_auc_mean.toFixed(4)}</td>
+                      <td>{row.test_accuracy.toFixed(4)}</td>
+                      <td>{row.test_precision.toFixed(4)}</td>
+                      <td>{row.test_recall.toFixed(4)}</td>
+                      <td>{row.test_f1.toFixed(4)}</td>
+                      <td>{row.test_roc_auc.toFixed(4)}</td>
+                      <td>
+                        <code>
+                          {row.TP}/{row.TN}/{row.FP}/{row.FN}
+                        </code>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
+      ) : null}
+
+      <section aria-labelledby="discrepancy-heading" className={styles.section}>
+        <h2 id="discrepancy-heading">Scientific Integrity: Paper Confusion-Matrix Audit</h2>
+        <StatusAlert variant="info" title="Why Our App Does Not Copy 92.00% Paper Figures">
+          <p>
+            <GitBranch
+              size={16}
+              style={{ verticalAlign: 'text-bottom', marginRight: '0.35rem' }}
+              aria-hidden="true"
+            />
+            {metrics?.paper_discrepancy_audit?.note ??
+              'The reference paper reported 92.00% accuracy, 92.00% precision, 91.80% recall, and 91.90% F1 alongside confusion matrix counts TP=64, TN=22, FP=11, FN=17 (n=114). Computing those formulas directly on those confusion-matrix counts yields 75.44% accuracy, 85.33% precision, 79.01% recall, and 82.05% F1. We display only our reproduced metrics.'}
+          </p>
+        </StatusAlert>
       </section>
 
-      <StatusAlert variant="info" title="Artifact &amp; Evaluation Transparency Note">
-        <div className={styles.alertStack}>
-          <p>
-            <GitBranch size={16} className={styles.inlineIcon} aria-hidden="true" />{' '}
-            <code>01_data_exploration.ipynb</code> exported separate preprocessing and model
-            objects, whereas <code>models/liver_disease_pipeline.pkl</code> is a combined{' '}
-            <code>Pipeline</code> artifact whose standalone training notebook is not stored in this
-            repository.
-          </p>
-          <p>
-            <ShieldAlert size={16} className={styles.inlineIcon} aria-hidden="true" /> ROC-AUC,
-            cross-validation scores, and a Random Forest confusion matrix were not recorded in the
-            exported exploration notebook and are therefore not claimed here.
-          </p>
-        </div>
+      <StatusAlert variant="info" title="Preserved Legacy Baseline">
+        <p>
+          <ShieldAlert
+            size={16}
+            style={{ verticalAlign: 'text-bottom', marginRight: '0.35rem' }}
+            aria-hidden="true"
+          />
+          The original baseline artifact <code>models/liver_disease_pipeline.pkl</code> and legacy{' '}
+          <code>POST /predict</code> route remain preserved untouched for backward compatibility.
+        </p>
       </StatusAlert>
     </div>
   );

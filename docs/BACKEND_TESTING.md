@@ -20,8 +20,8 @@ From the repository root:
 # Windows-safe static contract & pickle header verification (stdlib Python only)
 python -m unittest tests/test_contract_static.py -v
 
-# Full FastAPI + scikit-learn runtime test suite (Linux / WSL2 / Render)
-python -m pytest -v tests/test_api_and_model.py
+# Full FastAPI, ML, SHAP, WHO Analytics, DB, Auth, PDF, CV, Assistant & E2E test suite (Linux / WSL2 / Render)
+python -m pytest -v tests/ backend/tests/
 ```
 
 ---

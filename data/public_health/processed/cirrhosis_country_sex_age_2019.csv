@@ -1,0 +1,1081 @@
+indicator_code,country_code,country_name,region,year,sex,age_group,rate_per_100k
+SA_0000001457,UKR,Ukraine,Europe,2019,Female,15+ years,18.31082785
+SA_0000001457,HND,Honduras,Americas,2019,Male,15+ years,55.148768582
+SA_0000001457,UGA,Uganda,Africa,2019,Male,All ages,47.891980822
+SA_0000001457,COM,Comoros,Africa,2019,Male,15+ years,61.811092752
+SA_0000001457,LTU,Lithuania,Europe,2019,Female,15+ years,14.548073665
+SA_0000001457,LTU,Lithuania,Europe,2019,Female,All ages,10.760432155
+SA_0000001457,COD,Democratic Republic of the Congo,Africa,2019,Male,All ages,58.76591053
+SA_0000001457,BEN,Benin,Africa,2019,Male,All ages,52.334885682
+SA_0000001457,VNM,Viet Nam,Western Pacific,2019,Both Sexes,15+ years,31.474486444
+SA_0000001457,KGZ,Kyrgyzstan,Europe,2019,Both Sexes,15+ years,45.847257752
+SA_0000001457,TTO,Trinidad and Tobago,Americas,2019,Both Sexes,All ages,7.751506648
+SA_0000001457,MRT,Mauritania,Africa,2019,Both Sexes,15+ years,34.453292709
+SA_0000001457,BIH,Bosnia and Herzegovina,Europe,2019,Female,All ages,5.72624924
+SA_0000001457,ISL,Iceland,Europe,2019,Both Sexes,All ages,1.722197985
+SA_0000001457,ESP,Spain,Europe,2019,Both Sexes,15+ years,6.472496381
+SA_0000001457,SLE,Sierra Leone,Africa,2019,Female,All ages,26.81744995
+SA_0000001457,GNQ,Equatorial Guinea,Africa,2019,Male,All ages,36.51730818
+SA_0000001457,PHL,Philippines,Western Pacific,2019,Male,15+ years,18.181422675
+SA_0000001457,PRK,Democratic People's Republic of Korea,South-East Asia,2019,Female,All ages,9.100790001
+SA_0000001457,VUT,Vanuatu,Western Pacific,2019,Female,15+ years,20.902488605
+SA_0000001457,KWT,Kuwait,Eastern Mediterranean,2019,Both Sexes,All ages,6.901462076
+SA_0000001457,SUR,Suriname,Americas,2019,Female,All ages,15.072052143
+SA_0000001457,BGD,Bangladesh,South-East Asia,2019,Both Sexes,15+ years,22.028329718
+SA_0000001457,HTI,Haiti,Americas,2019,Female,All ages,21.996041455
+SA_0000001457,GNQ,Equatorial Guinea,Africa,2019,Female,All ages,26.872068927
+SA_0000001457,CHL,Chile,Americas,2019,Female,15+ years,6.298207298
+SA_0000001457,BTN,Bhutan,South-East Asia,2019,Both Sexes,All ages,26.653542104
+SA_0000001457,GBR,United Kingdom of Great Britain and Northern Ireland,Europe,2019,Both Sexes,All ages,7.899619641
+SA_0000001457,SEN,Senegal,Africa,2019,Female,15+ years,26.866910065
+SA_0000001457,AUT,Austria,Europe,2019,Male,All ages,12.771472401
+SA_0000001457,ALB,Albania,Europe,2019,Female,All ages,5.87807701
+SA_0000001457,PAN,Panama,Americas,2019,Male,15+ years,12.900366049
+SA_0000001457,MAR,Morocco,Eastern Mediterranean,2019,Both Sexes,All ages,14.621396622
+SA_0000001457,NPL,Nepal,South-East Asia,2019,Both Sexes,15+ years,40.183096833
+SA_0000001457,PRK,Democratic People's Republic of Korea,South-East Asia,2019,Both Sexes,All ages,14.329183068
+SA_0000001457,POL,Poland,Europe,2019,Both Sexes,All ages,14.345687603
+SA_0000001457,USA,United States of America,Americas,2019,Female,15+ years,8.717750135
+SA_0000001457,MNG,Mongolia,Western Pacific,2019,Male,15+ years,118.299913719
+SA_0000001457,KEN,Kenya,Africa,2019,Male,15+ years,99.138191628
+SA_0000001457,BDI,Burundi,Africa,2019,Male,15+ years,69.274632818
+SA_0000001457,ISR,Israel,Europe,2019,Male,All ages,3.29850802
+SA_0000001457,TLS,Timor-Leste,South-East Asia,2019,Both Sexes,All ages,21.154816035
+SA_0000001457,BRA,Brazil,Americas,2019,Both Sexes,15+ years,12.169880114
+SA_0000001457,SLE,Sierra Leone,Africa,2019,Both Sexes,15+ years,44.322058319
+SA_0000001457,MDV,Maldives,South-East Asia,2019,Male,15+ years,12.080191662
+SA_0000001457,ZMB,Zambia,Africa,2019,Both Sexes,15+ years,85.818471195
+SA_0000001457,MWI,Malawi,Africa,2019,Male,All ages,67.709413558
+SA_0000001457,SLV,El Salvador,Americas,2019,Male,15+ years,27.066214566
+SA_0000001457,WSM,Samoa,Western Pacific,2019,Female,15+ years,16.405531895
+SA_0000001457,BHS,Bahamas,Americas,2019,Male,All ages,23.582558467
+SA_0000001457,MDV,Maldives,South-East Asia,2019,Female,15+ years,8.588250413
+SA_0000001457,ETH,Ethiopia,Africa,2019,Both Sexes,15+ years,67.49002985
+SA_0000001457,ECU,Ecuador,Americas,2019,Both Sexes,15+ years,27.954778352
+SA_0000001457,SVK,Slovakia,Europe,2019,Female,All ages,8.796468164
+SA_0000001457,PER,Peru,Americas,2019,Both Sexes,15+ years,25.869686395
+SA_0000001457,ARG,Argentina,Americas,2019,Both Sexes,15+ years,10.551538782
+SA_0000001457,DZA,Algeria,Africa,2019,Female,15+ years,9.979236953
+SA_0000001457,COL,Colombia,Americas,2019,Both Sexes,15+ years,6.063077271
+SA_0000001457,HUN,Hungary,Europe,2019,Both Sexes,15+ years,25.732255479
+SA_0000001457,TJK,Tajikistan,Europe,2019,Male,15+ years,57.387474684
+SA_0000001457,MRT,Mauritania,Africa,2019,Male,15+ years,40.061453089
+SA_0000001457,BGR,Bulgaria,Europe,2019,Both Sexes,All ages,15.436213467
+SA_0000001457,JOR,Jordan,Eastern Mediterranean,2019,Both Sexes,15+ years,12.252307208
+SA_0000001457,KOR,Republic of Korea,Western Pacific,2019,Female,15+ years,4.432695108
+SA_0000001457,NPL,Nepal,South-East Asia,2019,Female,15+ years,28.970535759
+SA_0000001457,CHN,China,Western Pacific,2019,Both Sexes,15+ years,10.227491421
+SA_0000001457,IRL,Ireland,Europe,2019,Male,All ages,5.670513406
+SA_0000001457,OMN,Oman,Eastern Mediterranean,2019,Male,15+ years,28.742880872
+SA_0000001457,TUR,Türkiye,Europe,2019,Both Sexes,All ages,7.141771307
+SA_0000001457,LBN,Lebanon,Eastern Mediterranean,2019,Female,15+ years,10.506493227
+SA_0000001457,OMN,Oman,Eastern Mediterranean,2019,Both Sexes,15+ years,23.738613679
+SA_0000001457,CHN,China,Western Pacific,2019,Female,15+ years,5.264779546
+SA_0000001457,IDN,Indonesia,Western Pacific,2019,Female,All ages,32.874816384
+SA_0000001457,UKR,Ukraine,Europe,2019,Both Sexes,15+ years,33.948642746
+SA_0000001457,QAT,Qatar,Eastern Mediterranean,2019,Male,15+ years,34.406647198
+SA_0000001457,HTI,Haiti,Americas,2019,Male,15+ years,55.412809088
+SA_0000001457,RUS,Russian Federation,Europe,2019,Male,15+ years,42.08272182
+SA_0000001457,CMR,Cameroon,Africa,2019,Both Sexes,15+ years,48.403928577
+SA_0000001457,LBN,Lebanon,Eastern Mediterranean,2019,Male,15+ years,17.444516082
+SA_0000001457,BRB,Barbados,Americas,2019,Both Sexes,All ages,4.940009333
+SA_0000001457,PRT,Portugal,Europe,2019,Male,All ages,10.469229793
+SA_0000001457,LVA,Latvia,Europe,2019,Both Sexes,15+ years,17.630639817
+SA_0000001457,GNQ,Equatorial Guinea,Africa,2019,Both Sexes,15+ years,41.103085263
+SA_0000001457,KOR,Republic of Korea,Western Pacific,2019,Male,15+ years,16.118541145
+SA_0000001457,IND,India,South-East Asia,2019,Both Sexes,All ages,22.239204652
+SA_0000001457,DOM,Dominican Republic,Americas,2019,Female,15+ years,25.63598307
+SA_0000001457,BDI,Burundi,Africa,2019,Both Sexes,All ages,37.930853344
+SA_0000001457,CAN,Canada,Americas,2019,Male,15+ years,10.450484779
+SA_0000001457,LBR,Liberia,Africa,2019,Both Sexes,15+ years,45.780210451
+SA_0000001457,LBR,Liberia,Africa,2019,Male,15+ years,54.68283307
+SA_0000001457,JOR,Jordan,Eastern Mediterranean,2019,Both Sexes,All ages,9.15514937
+SA_0000001457,COL,Colombia,Americas,2019,Male,15+ years,7.87366612
+SA_0000001457,URY,Uruguay,Americas,2019,Both Sexes,All ages,4.173777752
+SA_0000001457,BTN,Bhutan,South-East Asia,2019,Female,All ages,15.209884202
+SA_0000001457,SOM,Somalia,Eastern Mediterranean,2019,Male,15+ years,109.546051255
+SA_0000001457,IRQ,Iraq,Eastern Mediterranean,2019,Female,All ages,8.267845139
+SA_0000001457,ERI,Eritrea,Africa,2019,Male,All ages,81.106549131
+SA_0000001457,IRL,Ireland,Europe,2019,Female,All ages,2.673485164
+SA_0000001457,ITA,Italy,Europe,2019,Female,All ages,2.378967024
+SA_0000001457,TZA,United Republic of Tanzania,Africa,2019,Female,All ages,19.023521213
+SA_0000001457,PRK,Democratic People's Republic of Korea,South-East Asia,2019,Male,15+ years,28.440707765
+SA_0000001457,NIC,Nicaragua,Americas,2019,Both Sexes,All ages,24.520587426
+SA_0000001457,PRY,Paraguay,Americas,2019,Male,15+ years,21.724283429
+SA_0000001457,NGA,Nigeria,Africa,2019,Female,15+ years,39.35679117
+SA_0000001457,SOM,Somalia,Eastern Mediterranean,2019,Male,All ages,81.681025762
+SA_0000001457,THA,Thailand,South-East Asia,2019,Female,15+ years,12.417149218
+SA_0000001457,MOZ,Mozambique,Africa,2019,Female,All ages,20.584167908
+SA_0000001457,MLI,Mali,Africa,2019,Both Sexes,15+ years,43.577600114
+SA_0000001457,IND,India,South-East Asia,2019,Female,15+ years,17.591911811
+SA_0000001457,RUS,Russian Federation,Europe,2019,Female,All ages,15.724099047
+SA_0000001457,SVK,Slovakia,Europe,2019,Both Sexes,All ages,17.161906915
+SA_0000001457,GNB,Guinea-Bissau,Africa,2019,Female,15+ years,43.116795818
+SA_0000001457,UZB,Uzbekistan,Europe,2019,Female,15+ years,40.015377344
+SA_0000001457,PAK,Pakistan,Eastern Mediterranean,2019,Male,All ages,31.102626186
+SA_0000001457,JAM,Jamaica,Americas,2019,Male,15+ years,8.364772044
+SA_0000001457,GNQ,Equatorial Guinea,Africa,2019,Male,15+ years,48.609530844
+SA_0000001457,IND,India,South-East Asia,2019,Female,All ages,13.264382855
+SA_0000001457,MRT,Mauritania,Africa,2019,Male,All ages,30.10896286
+SA_0000001457,CUB,Cuba,Americas,2019,Both Sexes,15+ years,13.896357313
+SA_0000001457,BEL,Belgium,Europe,2019,Male,15+ years,13.87815822
+SA_0000001457,SEN,Senegal,Africa,2019,Male,15+ years,49.640606097
+SA_0000001457,IRL,Ireland,Europe,2019,Male,15+ years,7.67009594
+SA_0000001457,BEN,Benin,Africa,2019,Female,All ages,27.762652674
+SA_0000001457,AZE,Azerbaijan,Europe,2019,Male,15+ years,62.774230336
+SA_0000001457,LUX,Luxembourg,Europe,2019,Both Sexes,15+ years,10.923412604
+SA_0000001457,QAT,Qatar,Eastern Mediterranean,2019,Both Sexes,15+ years,36.911452222
+SA_0000001457,YEM,Yemen,Eastern Mediterranean,2019,Male,All ages,25.346296784
+SA_0000001457,EST,Estonia,Europe,2019,Male,All ages,26.19693059
+SA_0000001457,GNQ,Equatorial Guinea,Africa,2019,Both Sexes,All ages,30.926925347
+SA_0000001457,TUR,Türkiye,Europe,2019,Male,All ages,8.27492621
+SA_0000001457,CHE,Switzerland,Europe,2019,Female,All ages,2.670077871
+SA_0000001457,DJI,Djibouti,Eastern Mediterranean,2019,Both Sexes,All ages,42.549166484
+SA_0000001457,RWA,Rwanda,Africa,2019,Female,All ages,27.045398129
+SA_0000001457,KEN,Kenya,Africa,2019,Male,All ages,73.514319452
+SA_0000001457,SLB,Solomon Islands,Western Pacific,2019,Both Sexes,15+ years,27.853493258
+SA_0000001457,LUX,Luxembourg,Europe,2019,Male,15+ years,15.672444432
+SA_0000001457,POL,Poland,Europe,2019,Male,15+ years,29.720647945
+SA_0000001457,URY,Uruguay,Americas,2019,Female,15+ years,1.726278844
+SA_0000001457,VCT,Saint Vincent and the Grenadines,Americas,2019,Female,15+ years,2.678529917
+SA_0000001457,ARG,Argentina,Americas,2019,Female,15+ years,3.938709941
+SA_0000001457,GHA,Ghana,Africa,2019,Both Sexes,15+ years,49.33626797
+SA_0000001457,BHR,Bahrain,Eastern Mediterranean,2019,Both Sexes,All ages,19.845196145
+SA_0000001457,ARG,Argentina,Americas,2019,Both Sexes,All ages,7.812094801
+SA_0000001457,GBR,United Kingdom of Great Britain and Northern Ireland,Europe,2019,Male,15+ years,13.8786771
+SA_0000001457,ROU,Romania,Europe,2019,Male,All ages,39.768495295
+SA_0000001457,FRA,France,Europe,2019,Female,15+ years,4.316864164
+SA_0000001457,ZMB,Zambia,Africa,2019,Male,15+ years,129.858389271
+SA_0000001457,BGD,Bangladesh,South-East Asia,2019,Male,15+ years,29.633121304
+SA_0000001457,LTU,Lithuania,Europe,2019,Both Sexes,All ages,16.325589885
+SA_0000001457,KAZ,Kazakhstan,Europe,2019,Both Sexes,All ages,29.464029318
+SA_0000001457,MDA,Republic of Moldova,Europe,2019,Both Sexes,15+ years,68.400492728
+SA_0000001457,OMN,Oman,Eastern Mediterranean,2019,Male,All ages,21.388926501
+SA_0000001457,MAR,Morocco,Eastern Mediterranean,2019,Male,15+ years,22.866719858
+SA_0000001457,BTN,Bhutan,South-East Asia,2019,Male,15+ years,48.549453683
+SA_0000001457,TON,Tonga,Western Pacific,2019,Male,15+ years,40.584804852
+SA_0000001457,JOR,Jordan,Eastern Mediterranean,2019,Female,All ages,8.310662177
+SA_0000001457,TJK,Tajikistan,Europe,2019,Male,All ages,42.649126304
+SA_0000001457,SGP,Singapore,Western Pacific,2019,Female,15+ years,1.980607737
+SA_0000001457,ROU,Romania,Europe,2019,Both Sexes,15+ years,36.960498854
+SA_0000001457,GHA,Ghana,Africa,2019,Male,15+ years,71.028714226
+SA_0000001457,SYC,Seychelles,Africa,2019,Female,All ages,14.56625019
+SA_0000001457,BGD,Bangladesh,South-East Asia,2019,Female,15+ years,14.862566501
+SA_0000001457,DOM,Dominican Republic,Americas,2019,Female,All ages,19.162626612
+SA_0000001457,ECU,Ecuador,Americas,2019,Female,15+ years,20.521970828
+SA_0000001457,PHL,Philippines,Western Pacific,2019,Both Sexes,All ages,8.646047925
+SA_0000001457,PRT,Portugal,Europe,2019,Both Sexes,All ages,6.02846397
+SA_0000001457,IRN,Iran (Islamic Republic of),Eastern Mediterranean,2019,Both Sexes,All ages,9.404060882
+SA_0000001457,TCD,Chad,Africa,2019,Male,All ages,60.466205998
+SA_0000001457,LAO,Lao People's Democratic Republic,Western Pacific,2019,Female,All ages,16.351611426
+SA_0000001457,MYS,Malaysia,Western Pacific,2019,Female,All ages,12.250494845
+SA_0000001457,UKR,Ukraine,Europe,2019,Female,All ages,13.563496807
+SA_0000001457,DOM,Dominican Republic,Americas,2019,Male,15+ years,46.298538615
+SA_0000001457,ISR,Israel,Europe,2019,Female,All ages,2.072125151
+SA_0000001457,LBN,Lebanon,Eastern Mediterranean,2019,Both Sexes,15+ years,13.966206225
+SA_0000001457,NZL,New Zealand,Western Pacific,2019,Both Sexes,All ages,2.072485563
+SA_0000001457,JAM,Jamaica,Americas,2019,Female,All ages,3.50118684
+SA_0000001457,SOM,Somalia,Eastern Mediterranean,2019,Both Sexes,15+ years,76.464394089
+SA_0000001457,PNG,Papua New Guinea,Western Pacific,2019,Both Sexes,All ages,10.094699981
+SA_0000001457,ESP,Spain,Europe,2019,Female,15+ years,2.90203365
+SA_0000001457,UGA,Uganda,Africa,2019,Female,15+ years,29.862084396
+SA_0000001457,SVN,Slovenia,Europe,2019,Both Sexes,All ages,10.898177021
+SA_0000001457,USA,United States of America,Americas,2019,Male,15+ years,15.798110735
+SA_0000001457,BLR,Belarus,Europe,2019,Both Sexes,All ages,14.655809895
+SA_0000001457,COL,Colombia,Americas,2019,Male,All ages,5.848548236
+SA_0000001457,NIC,Nicaragua,Americas,2019,Female,All ages,10.526067294
+SA_0000001457,SUR,Suriname,Americas,2019,Both Sexes,All ages,24.315544271
+SA_0000001457,ARE,United Arab Emirates,Eastern Mediterranean,2019,Male,15+ years,16.672924217
+SA_0000001457,TGO,Togo,Africa,2019,Female,15+ years,34.707174963
+SA_0000001457,KIR,Kiribati,Western Pacific,2019,Male,15+ years,66.460486002
+SA_0000001457,DZA,Algeria,Africa,2019,Male,15+ years,15.134648754
+SA_0000001457,TLS,Timor-Leste,South-East Asia,2019,Male,All ages,27.586742258
+SA_0000001457,ALB,Albania,Europe,2019,Both Sexes,All ages,8.29968671
+SA_0000001457,URY,Uruguay,Americas,2019,Female,All ages,1.287845467
+SA_0000001457,TON,Tonga,Western Pacific,2019,Both Sexes,All ages,21.17409018
+SA_0000001457,SLV,El Salvador,Americas,2019,Both Sexes,15+ years,17.379262483
+SA_0000001457,NER,Niger,Africa,2019,Both Sexes,15+ years,53.773595754
+SA_0000001457,AUS,Australia,Western Pacific,2019,Both Sexes,All ages,3.894324077
+SA_0000001457,ZMB,Zambia,Africa,2019,Male,All ages,96.534445639
+SA_0000001457,MNG,Mongolia,Western Pacific,2019,Female,All ages,63.892558391
+SA_0000001457,KWT,Kuwait,Eastern Mediterranean,2019,Male,All ages,8.959318961
+SA_0000001457,FJI,Fiji,Western Pacific,2019,Both Sexes,15+ years,14.532933836
+SA_0000001457,COL,Colombia,Americas,2019,Both Sexes,All ages,4.517865664
+SA_0000001457,ARM,Armenia,Europe,2019,Male,15+ years,30.386007703
+SA_0000001457,MMR,Myanmar,South-East Asia,2019,Female,All ages,16.09129573
+SA_0000001457,BTN,Bhutan,South-East Asia,2019,Both Sexes,15+ years,35.472723897
+SA_0000001457,DNK,Denmark,Europe,2019,Both Sexes,All ages,6.981866492
+SA_0000001457,VCT,Saint Vincent and the Grenadines,Americas,2019,Male,All ages,7.263227901
+SA_0000001457,COG,Congo,Africa,2019,Female,All ages,25.821020386
+SA_0000001457,BRB,Barbados,Americas,2019,Female,15+ years,1.863081172
+SA_0000001457,CIV,Cote d'Ivoire,Africa,2019,Male,All ages,50.844366006
+SA_0000001457,ROU,Romania,Europe,2019,Both Sexes,All ages,27.334441449
+SA_0000001457,ARM,Armenia,Europe,2019,Female,All ages,9.497253844
+SA_0000001457,STP,Sao Tome and Principe,Africa,2019,Both Sexes,15+ years,51.919731451
+SA_0000001457,SLB,Solomon Islands,Western Pacific,2019,Female,15+ years,16.145364004
+SA_0000001457,TLS,Timor-Leste,South-East Asia,2019,Male,15+ years,37.097159546
+SA_0000001457,HTI,Haiti,Americas,2019,Female,15+ years,29.272707252
+SA_0000001457,NLD,Netherlands (Kingdom of the),Europe,2019,Male,15+ years,5.606556503
+SA_0000001457,PNG,Papua New Guinea,Western Pacific,2019,Both Sexes,15+ years,13.508973779
+SA_0000001457,PRY,Paraguay,Americas,2019,Both Sexes,All ages,9.158149812
+SA_0000001457,JPN,Japan,Western Pacific,2019,Male,All ages,7.316536642
+SA_0000001457,GMB,Gambia,Africa,2019,Both Sexes,15+ years,44.963934456
+SA_0000001457,MWI,Malawi,Africa,2019,Female,15+ years,32.054868203
+SA_0000001457,CRI,Costa Rica,Americas,2019,Male,All ages,9.010634586
+SA_0000001457,SUR,Suriname,Americas,2019,Both Sexes,15+ years,32.786085221
+SA_0000001457,AUS,Australia,Western Pacific,2019,Female,All ages,2.302397844
+SA_0000001457,LAO,Lao People's Democratic Republic,Western Pacific,2019,Both Sexes,15+ years,33.076884061
+SA_0000001457,VUT,Vanuatu,Western Pacific,2019,Male,All ages,38.884806623
+SA_0000001457,THA,Thailand,South-East Asia,2019,Female,All ages,9.232209288
+SA_0000001457,TUR,Türkiye,Europe,2019,Female,15+ years,8.192063717
+SA_0000001457,IRQ,Iraq,Eastern Mediterranean,2019,Male,All ages,14.134729278
+SA_0000001457,BFA,Burkina Faso,Africa,2019,Male,15+ years,56.581978342
+SA_0000001457,PAK,Pakistan,Eastern Mediterranean,2019,Male,15+ years,41.646469379
+SA_0000001457,BWA,Botswana,Africa,2019,Female,15+ years,24.966152084
+SA_0000001457,SUR,Suriname,Americas,2019,Female,15+ years,20.275626585
+SA_0000001457,CHL,Chile,Americas,2019,Female,All ages,4.664727717
+SA_0000001457,COG,Congo,Africa,2019,Both Sexes,15+ years,48.847397045
+SA_0000001457,VEN,Venezuela (Bolivarian Republic of),Americas,2019,Both Sexes,All ages,8.359637844
+SA_0000001457,IRQ,Iraq,Eastern Mediterranean,2019,Both Sexes,15+ years,14.549620576
+SA_0000001457,BRA,Brazil,Americas,2019,Both Sexes,All ages,9.021801763
+SA_0000001457,VCT,Saint Vincent and the Grenadines,Americas,2019,Male,15+ years,9.793967384
+SA_0000001457,LBR,Liberia,Africa,2019,Both Sexes,All ages,34.31616107
+SA_0000001457,MEX,Mexico,Americas,2019,Female,All ages,10.992706124
+SA_0000001457,EGY,Egypt,Eastern Mediterranean,2019,Female,All ages,75.871582063
+SA_0000001457,PHL,Philippines,Western Pacific,2019,Female,15+ years,6.096372297
+SA_0000001457,RUS,Russian Federation,Europe,2019,Male,All ages,31.120465336
+SA_0000001457,GRD,Grenada,Americas,2019,Female,15+ years,3.654608073
+SA_0000001457,LCA,Saint Lucia,Americas,2019,Male,15+ years,28.610185404
+SA_0000001457,FSM,Micronesia (Federated States of),Western Pacific,2019,Female,All ages,16.655017279
+SA_0000001457,IRN,Iran (Islamic Republic of),Eastern Mediterranean,2019,Male,15+ years,15.259163402
+SA_0000001457,BEL,Belgium,Europe,2019,Both Sexes,All ages,7.380829479
+SA_0000001457,KWT,Kuwait,Eastern Mediterranean,2019,Female,All ages,3.545453876
+SA_0000001457,TUR,Türkiye,Europe,2019,Female,All ages,6.122035822
+SA_0000001457,IDN,Indonesia,Western Pacific,2019,Male,All ages,47.923699309
+SA_0000001457,MKD,North Macedonia,Europe,2019,Both Sexes,All ages,6.930301914
+SA_0000001457,AUT,Austria,Europe,2019,Both Sexes,All ages,8.556311279
+SA_0000001457,IRL,Ireland,Europe,2019,Female,15+ years,3.616000865
+SA_0000001457,GAB,Gabon,Africa,2019,Female,All ages,17.86897771
+SA_0000001457,KIR,Kiribati,Western Pacific,2019,Male,All ages,49.64511525
+SA_0000001457,BLZ,Belize,Americas,2019,Both Sexes,All ages,20.202994915
+SA_0000001457,SEN,Senegal,Africa,2019,Female,All ages,20.112096505
+SA_0000001457,HUN,Hungary,Europe,2019,Male,All ages,30.704667594
+SA_0000001457,BWA,Botswana,Africa,2019,Both Sexes,All ages,30.380018805
+SA_0000001457,HUN,Hungary,Europe,2019,Female,All ages,9.279102528
+SA_0000001457,RWA,Rwanda,Africa,2019,Both Sexes,15+ years,55.28987611
+SA_0000001457,DNK,Denmark,Europe,2019,Both Sexes,15+ years,9.445770515
+SA_0000001457,CYP,Cyprus,Europe,2019,Both Sexes,All ages,2.796605817
+SA_0000001457,LUX,Luxembourg,Europe,2019,Female,15+ years,6.290057725
+SA_0000001457,ARE,United Arab Emirates,Eastern Mediterranean,2019,Female,All ages,7.559300461
+SA_0000001457,TZA,United Republic of Tanzania,Africa,2019,Female,15+ years,25.493673225
+SA_0000001457,GUY,Guyana,Americas,2019,Female,All ages,13.37274209
+SA_0000001457,TCD,Chad,Africa,2019,Both Sexes,15+ years,60.886273929
+SA_0000001457,MEX,Mexico,Americas,2019,Both Sexes,All ages,24.615489401
+SA_0000001457,BDI,Burundi,Africa,2019,Male,All ages,51.70937124
+SA_0000001457,POL,Poland,Europe,2019,Female,All ages,7.244437679
+SA_0000001457,CMR,Cameroon,Africa,2019,Male,All ages,48.476757661
+SA_0000001457,GNQ,Equatorial Guinea,Africa,2019,Female,15+ years,35.676491638
+SA_0000001457,KOR,Republic of Korea,Western Pacific,2019,Both Sexes,15+ years,10.144277506
+SA_0000001457,MDV,Maldives,South-East Asia,2019,Both Sexes,15+ years,10.516101242
+SA_0000001457,SYC,Seychelles,Africa,2019,Both Sexes,15+ years,37.904488427
+SA_0000001457,VNM,Viet Nam,Western Pacific,2019,Both Sexes,All ages,23.338035811
+SA_0000001457,CMR,Cameroon,Africa,2019,Both Sexes,All ages,36.466347262
+SA_0000001457,GEO,Georgia,Europe,2019,Male,All ages,58.809046556
+SA_0000001457,TON,Tonga,Western Pacific,2019,Female,All ages,13.047692918
+SA_0000001457,TCD,Chad,Africa,2019,Female,15+ years,43.065952642
+SA_0000001457,LUX,Luxembourg,Europe,2019,Both Sexes,All ages,8.07418247
+SA_0000001457,PER,Peru,Americas,2019,Both Sexes,All ages,19.248795817
+SA_0000001457,BFA,Burkina Faso,Africa,2019,Both Sexes,15+ years,43.07173182
+SA_0000001457,ATG,Antigua and Barbuda,Americas,2019,Male,15+ years,6.80661441
+SA_0000001457,SGP,Singapore,Western Pacific,2019,Male,All ages,3.278090084
+SA_0000001457,NZL,New Zealand,Western Pacific,2019,Female,15+ years,1.911594462
+SA_0000001457,WSM,Samoa,Western Pacific,2019,Both Sexes,15+ years,25.556555382
+SA_0000001457,KWT,Kuwait,Eastern Mediterranean,2019,Female,15+ years,4.771944723
+SA_0000001457,MOZ,Mozambique,Africa,2019,Female,15+ years,27.511891402
+SA_0000001457,NLD,Netherlands (Kingdom of the),Europe,2019,Female,15+ years,2.615761962
+SA_0000001457,YEM,Yemen,Eastern Mediterranean,2019,Male,15+ years,33.174182088
+SA_0000001457,GTM,Guatemala,Americas,2019,Female,All ages,30.528336112
+SA_0000001457,SGP,Singapore,Western Pacific,2019,Both Sexes,15+ years,3.239163172
+SA_0000001457,BRA,Brazil,Americas,2019,Female,15+ years,4.298061748
+SA_0000001457,MOZ,Mozambique,Africa,2019,Both Sexes,15+ years,37.178563544
+SA_0000001457,JAM,Jamaica,Americas,2019,Both Sexes,15+ years,6.426368715
+SA_0000001457,SLV,El Salvador,Americas,2019,Male,All ages,20.064258568
+SA_0000001457,FSM,Micronesia (Federated States of),Western Pacific,2019,Male,All ages,39.868260795
+SA_0000001457,CHE,Switzerland,Europe,2019,Both Sexes,All ages,4.369533524
+SA_0000001457,BHR,Bahrain,Eastern Mediterranean,2019,Female,15+ years,19.24238899
+SA_0000001457,BWA,Botswana,Africa,2019,Both Sexes,15+ years,40.879415876
+SA_0000001457,COL,Colombia,Americas,2019,Female,15+ years,4.560332772
+SA_0000001457,PAN,Panama,Americas,2019,Female,15+ years,7.573973816
+SA_0000001457,GHA,Ghana,Africa,2019,Female,15+ years,29.156372011
+SA_0000001457,VEN,Venezuela (Bolivarian Republic of),Americas,2019,Male,15+ years,19.784122982
+SA_0000001457,LSO,Lesotho,Africa,2019,Both Sexes,All ages,51.322051688
+SA_0000001457,GEO,Georgia,Europe,2019,Both Sexes,15+ years,44.127910701
+SA_0000001457,PAK,Pakistan,Eastern Mediterranean,2019,Both Sexes,All ages,38.051075036
+SA_0000001457,CAF,Central African Republic,Africa,2019,Female,All ages,33.619428996
+SA_0000001457,NAM,Namibia,Africa,2019,Both Sexes,15+ years,31.476605617
+SA_0000001457,SAU,Saudi Arabia,Eastern Mediterranean,2019,Male,15+ years,40.332275625
+SA_0000001457,TTO,Trinidad and Tobago,Americas,2019,Female,15+ years,5.736320925
+SA_0000001457,NIC,Nicaragua,Americas,2019,Female,15+ years,14.119468382
+SA_0000001457,MNG,Mongolia,Western Pacific,2019,Male,All ages,87.776885409
+SA_0000001457,LBR,Liberia,Africa,2019,Male,All ages,40.983155306
+SA_0000001457,GNB,Guinea-Bissau,Africa,2019,Male,All ages,62.405197614
+SA_0000001457,MNG,Mongolia,Western Pacific,2019,Female,15+ years,86.185424713
+SA_0000001457,EST,Estonia,Europe,2019,Female,15+ years,12.647539672
+SA_0000001457,MLI,Mali,Africa,2019,Male,15+ years,55.025547492
+SA_0000001457,MMR,Myanmar,South-East Asia,2019,Male,All ages,54.023051395
+SA_0000001457,SVN,Slovenia,Europe,2019,Female,15+ years,7.842363706
+SA_0000001457,FRA,France,Europe,2019,Male,All ages,10.279072089
+SA_0000001457,FIN,Finland,Europe,2019,Both Sexes,15+ years,15.57659175
+SA_0000001457,SWZ,Eswatini,Africa,2019,Female,15+ years,22.949873176
+SA_0000001457,GTM,Guatemala,Americas,2019,Male,15+ years,94.880826681
+SA_0000001457,TUN,Tunisia,Eastern Mediterranean,2019,Male,15+ years,17.30305797
+SA_0000001457,SYR,Syrian Arab Republic,Eastern Mediterranean,2019,Both Sexes,All ages,15.656807773
+SA_0000001457,NER,Niger,Africa,2019,Female,15+ years,39.968545993
+SA_0000001457,LSO,Lesotho,Africa,2019,Female,15+ years,48.547161493
+SA_0000001457,IND,India,South-East Asia,2019,Male,All ages,31.050638255
+SA_0000001457,FSM,Micronesia (Federated States of),Western Pacific,2019,Male,15+ years,53.516226672
+SA_0000001457,CHL,Chile,Americas,2019,Both Sexes,15+ years,14.614282322
+SA_0000001457,FSM,Micronesia (Federated States of),Western Pacific,2019,Female,15+ years,22.309716525
+SA_0000001457,BLZ,Belize,Americas,2019,Female,15+ years,17.508955927
+SA_0000001457,ERI,Eritrea,Africa,2019,Both Sexes,All ages,61.759736805
+SA_0000001457,TGO,Togo,Africa,2019,Both Sexes,All ages,37.09705134
+SA_0000001457,BRB,Barbados,Americas,2019,Both Sexes,15+ years,6.676752148
+SA_0000001457,GBR,United Kingdom of Great Britain and Northern Ireland,Europe,2019,Female,15+ years,7.627618823
+SA_0000001457,PER,Peru,Americas,2019,Male,15+ years,33.819448849
+SA_0000001457,NGA,Nigeria,Africa,2019,Male,All ages,54.911528832
+SA_0000001457,SDN,Sudan,Eastern Mediterranean,2019,Female,15+ years,20.304613397
+SA_0000001457,LUX,Luxembourg,Europe,2019,Female,All ages,4.651754504
+SA_0000001457,FJI,Fiji,Western Pacific,2019,Male,15+ years,19.125561572
+SA_0000001457,WSM,Samoa,Western Pacific,2019,Male,15+ years,34.688934712
+SA_0000001457,CHN,China,Western Pacific,2019,Male,All ages,11.426414856
+SA_0000001457,THA,Thailand,South-East Asia,2019,Both Sexes,15+ years,24.182538925
+SA_0000001457,JAM,Jamaica,Americas,2019,Both Sexes,All ages,4.803213868
+SA_0000001457,FSM,Micronesia (Federated States of),Western Pacific,2019,Both Sexes,15+ years,37.397379638
+SA_0000001457,TKM,Turkmenistan,Europe,2019,Female,All ages,28.961473641
+SA_0000001457,EGY,Egypt,Eastern Mediterranean,2019,Both Sexes,All ages,93.367238034
+SA_0000001457,SAU,Saudi Arabia,Eastern Mediterranean,2019,Male,All ages,29.843464808
+SA_0000001457,LVA,Latvia,Europe,2019,Both Sexes,All ages,13.029120662
+SA_0000001457,UKR,Ukraine,Europe,2019,Male,15+ years,52.834536706
+SA_0000001457,KOR,Republic of Korea,Western Pacific,2019,Female,All ages,3.280632453
+SA_0000001457,KEN,Kenya,Africa,2019,Female,All ages,43.795693148
+SA_0000001457,MDV,Maldives,South-East Asia,2019,Both Sexes,All ages,7.829637444
+SA_0000001457,IRQ,Iraq,Eastern Mediterranean,2019,Female,15+ years,10.931510215
+SA_0000001457,TKM,Turkmenistan,Europe,2019,Both Sexes,15+ years,56.197483276
+SA_0000001457,LUX,Luxembourg,Europe,2019,Male,All ages,11.58213259
+SA_0000001457,STP,Sao Tome and Principe,Africa,2019,Female,All ages,23.717740242
+SA_0000001457,PER,Peru,Americas,2019,Female,15+ years,18.224205967
+SA_0000001457,SWZ,Eswatini,Africa,2019,Both Sexes,15+ years,57.342462389
+SA_0000001457,ZWE,Zimbabwe,Africa,2019,Male,All ages,44.152093779
+SA_0000001457,HTI,Haiti,Americas,2019,Male,All ages,41.226802121
+SA_0000001457,COG,Congo,Africa,2019,Male,15+ years,65.977988328
+SA_0000001457,LSO,Lesotho,Africa,2019,Both Sexes,15+ years,69.059373369
+SA_0000001457,SYR,Syrian Arab Republic,Eastern Mediterranean,2019,Male,All ages,17.12199362
+SA_0000001457,BTN,Bhutan,South-East Asia,2019,Female,15+ years,20.068188737
+SA_0000001457,CYP,Cyprus,Europe,2019,Both Sexes,15+ years,3.773034228
+SA_0000001457,ISR,Israel,Europe,2019,Both Sexes,15+ years,3.585644533
+SA_0000001457,AGO,Angola,Africa,2019,Male,All ages,70.562768228
+SA_0000001457,GRC,Greece,Europe,2019,Male,15+ years,8.64098709
+SA_0000001457,OMN,Oman,Eastern Mediterranean,2019,Female,All ages,13.45164143
+SA_0000001457,TGO,Togo,Africa,2019,Male,All ages,49.468695424
+SA_0000001457,YEM,Yemen,Eastern Mediterranean,2019,Female,All ages,17.698040872
+SA_0000001457,BHR,Bahrain,Eastern Mediterranean,2019,Both Sexes,15+ years,26.675282397
+SA_0000001457,GRD,Grenada,Americas,2019,Both Sexes,All ages,8.193445176
+SA_0000001457,LKA,Sri Lanka,South-East Asia,2019,Female,All ages,2.164103062
+SA_0000001457,HTI,Haiti,Americas,2019,Both Sexes,All ages,30.973373958
+SA_0000001457,GHA,Ghana,Africa,2019,Female,All ages,21.791519301
+SA_0000001457,PAK,Pakistan,Eastern Mediterranean,2019,Female,15+ years,60.572952994
+SA_0000001457,KOR,Republic of Korea,Western Pacific,2019,Male,All ages,11.914348222
+SA_0000001457,SAU,Saudi Arabia,Eastern Mediterranean,2019,Female,All ages,23.13455304
+SA_0000001457,ESP,Spain,Europe,2019,Both Sexes,All ages,4.789575301
+SA_0000001457,NAM,Namibia,Africa,2019,Female,All ages,13.39871827
+SA_0000001457,ESP,Spain,Europe,2019,Female,All ages,2.153457984
+SA_0000001457,MKD,North Macedonia,Europe,2019,Female,All ages,3.18700755
+SA_0000001457,SWE,Sweden,Europe,2019,Both Sexes,15+ years,5.391146552
+SA_0000001457,CHE,Switzerland,Europe,2019,Both Sexes,15+ years,5.911169959
+SA_0000001457,AZE,Azerbaijan,Europe,2019,Both Sexes,15+ years,50.441125329
+SA_0000001457,SYC,Seychelles,Africa,2019,Female,15+ years,19.538823892
+SA_0000001457,FJI,Fiji,Western Pacific,2019,Female,15+ years,10.148829265
+SA_0000001457,ITA,Italy,Europe,2019,Male,15+ years,7.640720272
+SA_0000001457,GNB,Guinea-Bissau,Africa,2019,Both Sexes,15+ years,60.681458368
+SA_0000001457,GEO,Georgia,Europe,2019,Female,All ages,11.184561308
+SA_0000001457,BGD,Bangladesh,South-East Asia,2019,Male,All ages,22.397565579
+SA_0000001457,ESP,Spain,Europe,2019,Male,15+ years,10.360879806
+SA_0000001457,BHS,Bahamas,Americas,2019,Male,15+ years,31.894202802
+SA_0000001457,GUY,Guyana,Americas,2019,Female,15+ years,17.791088959
+SA_0000001457,KEN,Kenya,Africa,2019,Female,15+ years,59.053758482
+SA_0000001457,COD,Democratic Republic of the Congo,Africa,2019,Female,15+ years,21.036184391
+SA_0000001457,DEU,Germany,Europe,2019,Female,All ages,5.449907402
+SA_0000001457,FIN,Finland,Europe,2019,Male,15+ years,22.700722659
+SA_0000001457,TUN,Tunisia,Eastern Mediterranean,2019,Female,All ages,8.269806649
+SA_0000001457,NZL,New Zealand,Western Pacific,2019,Both Sexes,15+ years,2.802574138
+SA_0000001457,LKA,Sri Lanka,South-East Asia,2019,Female,15+ years,2.876426697
+SA_0000001457,RUS,Russian Federation,Europe,2019,Both Sexes,All ages,22.500966937
+SA_0000001457,ZAF,South Africa,Africa,2019,Male,15+ years,34.849867471
+SA_0000001457,GRC,Greece,Europe,2019,Both Sexes,15+ years,5.223636025
+SA_0000001457,MDG,Madagascar,Africa,2019,Both Sexes,15+ years,48.684709197
+SA_0000001457,ZMB,Zambia,Africa,2019,Female,15+ years,49.867701409
+SA_0000001457,MUS,Mauritius,Africa,2019,Male,All ages,15.187279483
+SA_0000001457,LCA,Saint Lucia,Americas,2019,Both Sexes,15+ years,20.972593121
+SA_0000001457,NGA,Nigeria,Africa,2019,Male,15+ years,72.447527293
+SA_0000001457,LTU,Lithuania,Europe,2019,Both Sexes,15+ years,22.082925568
+SA_0000001457,COD,Democratic Republic of the Congo,Africa,2019,Female,All ages,16.228156951
+SA_0000001457,BHS,Bahamas,Americas,2019,Both Sexes,All ages,16.198848453
+SA_0000001457,BHR,Bahrain,Eastern Mediterranean,2019,Male,All ages,23.695477949
+SA_0000001457,TJK,Tajikistan,Europe,2019,Female,15+ years,44.804877027
+SA_0000001457,DNK,Denmark,Europe,2019,Female,All ages,4.43381763
+SA_0000001457,GAB,Gabon,Africa,2019,Male,All ages,54.789796419
+SA_0000001457,CAN,Canada,Americas,2019,Female,15+ years,5.190417559
+SA_0000001457,PHL,Philippines,Western Pacific,2019,Female,All ages,4.536987354
+SA_0000001457,LBY,Libya,Eastern Mediterranean,2019,Male,15+ years,21.939137997
+SA_0000001457,TON,Tonga,Western Pacific,2019,Both Sexes,15+ years,28.523765257
+SA_0000001457,ITA,Italy,Europe,2019,Female,15+ years,3.213304888
+SA_0000001457,CMR,Cameroon,Africa,2019,Male,15+ years,64.411584401
+SA_0000001457,NOR,Norway,Europe,2019,Male,15+ years,4.444074539
+SA_0000001457,EST,Estonia,Europe,2019,Both Sexes,15+ years,23.382059352
+SA_0000001457,LBY,Libya,Eastern Mediterranean,2019,Both Sexes,All ages,13.948416383
+SA_0000001457,SVK,Slovakia,Europe,2019,Male,All ages,26.681547205
+SA_0000001457,SVN,Slovenia,Europe,2019,Female,All ages,5.796596492
+SA_0000001457,FRA,France,Europe,2019,Female,All ages,3.192713816
+SA_0000001457,AGO,Angola,Africa,2019,Both Sexes,All ages,46.614409145
+SA_0000001457,SLB,Solomon Islands,Western Pacific,2019,Male,All ages,29.449119991
+SA_0000001457,CAF,Central African Republic,Africa,2019,Both Sexes,All ages,52.826075103
+SA_0000001457,CZE,Czechia,Europe,2019,Female,15+ years,10.876617422
+SA_0000001457,NIC,Nicaragua,Americas,2019,Male,15+ years,56.387662156
+SA_0000001457,ECU,Ecuador,Americas,2019,Female,All ages,15.275924334
+SA_0000001457,BOL,Bolivia (Plurinational State of),Americas,2019,Male,15+ years,67.50207664
+SA_0000001457,JAM,Jamaica,Americas,2019,Male,All ages,6.218032521
+SA_0000001457,PAN,Panama,Americas,2019,Female,All ages,5.637856712
+SA_0000001457,MUS,Mauritius,Africa,2019,Female,All ages,2.563125234
+SA_0000001457,VUT,Vanuatu,Western Pacific,2019,Female,All ages,15.592780605
+SA_0000001457,IRL,Ireland,Europe,2019,Both Sexes,15+ years,5.586720383
+SA_0000001457,USA,United States of America,Americas,2019,Both Sexes,All ages,8.977104003
+SA_0000001457,JPN,Japan,Western Pacific,2019,Male,15+ years,9.892857491
+SA_0000001457,KAZ,Kazakhstan,Europe,2019,Female,15+ years,27.688520892
+SA_0000001457,UKR,Ukraine,Europe,2019,Male,All ages,39.077245811
+SA_0000001457,COM,Comoros,Africa,2019,Female,All ages,27.503619183
+SA_0000001457,KHM,Cambodia,Western Pacific,2019,Male,15+ years,117.969539577
+SA_0000001457,SLB,Solomon Islands,Western Pacific,2019,Female,All ages,12.000239135
+SA_0000001457,TJK,Tajikistan,Europe,2019,Female,All ages,33.299809208
+SA_0000001457,GRC,Greece,Europe,2019,Female,15+ years,2.11950892
+SA_0000001457,PRK,Democratic People's Republic of Korea,South-East Asia,2019,Female,15+ years,12.280244457
+SA_0000001457,TGO,Togo,Africa,2019,Female,All ages,25.861274093
+SA_0000001457,KIR,Kiribati,Western Pacific,2019,Female,All ages,24.78589354
+SA_0000001457,DJI,Djibouti,Eastern Mediterranean,2019,Both Sexes,15+ years,57.145436719
+SA_0000001457,GIN,Guinea,Africa,2019,Female,All ages,31.471484425
+SA_0000001457,ROU,Romania,Europe,2019,Male,15+ years,53.785765427
+SA_0000001457,FJI,Fiji,Western Pacific,2019,Male,All ages,14.326931277
+SA_0000001457,GMB,Gambia,Africa,2019,Male,All ages,41.773271093
+SA_0000001457,COD,Democratic Republic of the Congo,Africa,2019,Both Sexes,15+ years,48.049569403
+SA_0000001457,SDN,Sudan,Eastern Mediterranean,2019,Both Sexes,15+ years,24.732819534
+SA_0000001457,ZWE,Zimbabwe,Africa,2019,Male,15+ years,59.395696086
+SA_0000001457,PAK,Pakistan,Eastern Mediterranean,2019,Female,All ages,45.398650563
+SA_0000001457,GTM,Guatemala,Americas,2019,Male,All ages,70.332512566
+SA_0000001457,VUT,Vanuatu,Western Pacific,2019,Male,15+ years,52.294624915
+SA_0000001457,RUS,Russian Federation,Europe,2019,Both Sexes,15+ years,30.417194765
+SA_0000001457,MLT,Malta,Europe,2019,Female,15+ years,1.594420971
+SA_0000001457,SVK,Slovakia,Europe,2019,Female,15+ years,11.867274112
+SA_0000001457,CIV,Cote d'Ivoire,Africa,2019,Female,All ages,21.793344473
+SA_0000001457,MAR,Morocco,Eastern Mediterranean,2019,Female,All ages,12.360830438
+SA_0000001457,GTM,Guatemala,Americas,2019,Female,15+ years,41.022545142
+SA_0000001457,GMB,Gambia,Africa,2019,Male,15+ years,56.102687758
+SA_0000001457,TUR,Türkiye,Europe,2019,Male,15+ years,11.105093298
+SA_0000001457,ARE,United Arab Emirates,Eastern Mediterranean,2019,Male,All ages,12.322611981
+SA_0000001457,TUR,Türkiye,Europe,2019,Both Sexes,15+ years,9.571814814
+SA_0000001457,MAR,Morocco,Eastern Mediterranean,2019,Male,All ages,17.192064744
+SA_0000001457,LBY,Libya,Eastern Mediterranean,2019,Female,All ages,11.797206718
+SA_0000001457,BWA,Botswana,Africa,2019,Female,All ages,18.614582359
+SA_0000001457,GIN,Guinea,Africa,2019,Male,15+ years,77.449328447
+SA_0000001457,IDN,Indonesia,Western Pacific,2019,Male,15+ years,64.533066529
+SA_0000001457,MDA,Republic of Moldova,Europe,2019,Female,All ages,40.671506959
+SA_0000001457,VNM,Viet Nam,Western Pacific,2019,Male,15+ years,52.639500397
+SA_0000001457,QAT,Qatar,Eastern Mediterranean,2019,Male,All ages,25.539567178
+SA_0000001457,LKA,Sri Lanka,South-East Asia,2019,Both Sexes,15+ years,6.65963191
+SA_0000001457,KEN,Kenya,Africa,2019,Both Sexes,All ages,57.434963734
+SA_0000001457,LCA,Saint Lucia,Americas,2019,Female,15+ years,13.840942183
+SA_0000001457,ATG,Antigua and Barbuda,Americas,2019,Both Sexes,15+ years,3.997728226
+SA_0000001457,AZE,Azerbaijan,Europe,2019,Male,All ages,46.509911967
+SA_0000001457,MAR,Morocco,Eastern Mediterranean,2019,Female,15+ years,16.377105657
+SA_0000001457,SDN,Sudan,Eastern Mediterranean,2019,Female,All ages,15.832208372
+SA_0000001457,ROU,Romania,Europe,2019,Female,All ages,16.277543718
+SA_0000001457,BGR,Bulgaria,Europe,2019,Female,15+ years,7.857135639
+SA_0000001457,ISR,Israel,Europe,2019,Male,15+ years,4.449277222
+SA_0000001457,MDG,Madagascar,Africa,2019,Male,All ages,44.523678544
+SA_0000001457,CRI,Costa Rica,Americas,2019,Male,15+ years,12.154116399
+SA_0000001457,ETH,Ethiopia,Africa,2019,Male,15+ years,91.746842772
+SA_0000001457,NOR,Norway,Europe,2019,Male,All ages,3.286269478
+SA_0000001457,BLR,Belarus,Europe,2019,Both Sexes,15+ years,19.793041548
+SA_0000001457,LSO,Lesotho,Africa,2019,Male,15+ years,97.233926619
+SA_0000001457,ITA,Italy,Europe,2019,Both Sexes,15+ years,5.301993994
+SA_0000001457,TKM,Turkmenistan,Europe,2019,Female,15+ years,38.732142313
+SA_0000001457,TUN,Tunisia,Eastern Mediterranean,2019,Both Sexes,All ages,10.457658418
+SA_0000001457,MRT,Mauritania,Africa,2019,Female,15+ years,29.199208326
+SA_0000001457,CAF,Central African Republic,Africa,2019,Both Sexes,15+ years,71.113916704
+SA_0000001457,BRN,Brunei Darussalam,Western Pacific,2019,Male,All ages,3.089207777
+SA_0000001457,CUB,Cuba,Americas,2019,Female,All ages,3.369050033
+SA_0000001457,SWZ,Eswatini,Africa,2019,Male,15+ years,96.677606143
+SA_0000001457,SVK,Slovakia,Europe,2019,Male,15+ years,36.082128786
+SA_0000001457,KHM,Cambodia,Western Pacific,2019,Both Sexes,15+ years,92.807113808
+SA_0000001457,ZWE,Zimbabwe,Africa,2019,Both Sexes,All ages,28.407703807
+SA_0000001457,LAO,Lao People's Democratic Republic,Western Pacific,2019,Male,15+ years,45.076757328
+SA_0000001457,LVA,Latvia,Europe,2019,Male,All ages,18.583326147
+SA_0000001457,KHM,Cambodia,Western Pacific,2019,Male,All ages,87.550132273
+SA_0000001457,IDN,Indonesia,Western Pacific,2019,Female,15+ years,44.140028827
+SA_0000001457,LTU,Lithuania,Europe,2019,Male,15+ years,31.043693892
+SA_0000001457,TTO,Trinidad and Tobago,Americas,2019,Male,All ages,11.627561367
+SA_0000001457,VNM,Viet Nam,Western Pacific,2019,Male,All ages,39.003166526
+SA_0000001457,CUB,Cuba,Americas,2019,Both Sexes,All ages,10.304242642
+SA_0000001457,MUS,Mauritius,Africa,2019,Female,15+ years,3.447557571
+SA_0000001457,LCA,Saint Lucia,Americas,2019,Both Sexes,All ages,15.587801447
+SA_0000001457,CRI,Costa Rica,Americas,2019,Both Sexes,All ages,6.23520868
+SA_0000001457,GMB,Gambia,Africa,2019,Female,All ages,25.528946335
+SA_0000001457,SDN,Sudan,Eastern Mediterranean,2019,Both Sexes,All ages,19.104377735
+SA_0000001457,ARE,United Arab Emirates,Eastern Mediterranean,2019,Both Sexes,15+ years,14.724709267
+SA_0000001457,ZWE,Zimbabwe,Africa,2019,Female,15+ years,23.771531527
+SA_0000001457,SWE,Sweden,Europe,2019,Female,All ages,2.617251768
+SA_0000001457,KHM,Cambodia,Western Pacific,2019,Female,All ages,54.215010062
+SA_0000001457,MNG,Mongolia,Western Pacific,2019,Both Sexes,15+ years,101.368452298
+SA_0000001457,LBY,Libya,Eastern Mediterranean,2019,Male,All ages,16.328411637
+SA_0000001457,MKD,North Macedonia,Europe,2019,Both Sexes,15+ years,9.334429536
+SA_0000001457,UGA,Uganda,Africa,2019,Male,15+ years,64.332230415
+SA_0000001457,YEM,Yemen,Eastern Mediterranean,2019,Female,15+ years,22.739043982
+SA_0000001457,LBY,Libya,Eastern Mediterranean,2019,Both Sexes,15+ years,18.715729174
+SA_0000001457,COD,Democratic Republic of the Congo,Africa,2019,Male,15+ years,78.449602549
+SA_0000001457,TCD,Chad,Africa,2019,Female,All ages,32.541598812
+SA_0000001457,HTI,Haiti,Americas,2019,Both Sexes,15+ years,41.480104068
+SA_0000001457,NER,Niger,Africa,2019,Male,15+ years,67.559579633
+SA_0000001457,BGD,Bangladesh,South-East Asia,2019,Both Sexes,All ages,16.637413221
+SA_0000001457,TLS,Timor-Leste,South-East Asia,2019,Female,All ages,14.775544201
+SA_0000001457,MWI,Malawi,Africa,2019,Both Sexes,All ages,43.201502425
+SA_0000001457,COG,Congo,Africa,2019,Female,15+ years,34.69397115
+SA_0000001457,NAM,Namibia,Africa,2019,Female,15+ years,17.828738614
+SA_0000001457,DJI,Djibouti,Eastern Mediterranean,2019,Female,All ages,28.883490521
+SA_0000001457,BHR,Bahrain,Eastern Mediterranean,2019,Male,15+ years,31.811184662
+SA_0000001457,BEN,Benin,Africa,2019,Female,15+ years,36.812120358
+SA_0000001457,FIN,Finland,Europe,2019,Female,15+ years,8.709732826
+SA_0000001457,HRV,Croatia,Europe,2019,Female,All ages,4.887031298
+SA_0000001457,MYS,Malaysia,Western Pacific,2019,Both Sexes,15+ years,24.167510681
+SA_0000001457,NIC,Nicaragua,Americas,2019,Male,All ages,41.763545504
+SA_0000001457,PRT,Portugal,Europe,2019,Male,15+ years,14.162455482
+SA_0000001457,DZA,Algeria,Africa,2019,Male,All ages,11.455268977
+SA_0000001457,GEO,Georgia,Europe,2019,Female,15+ years,15.084493716
+SA_0000001457,MLI,Mali,Africa,2019,Both Sexes,All ages,32.843179417
+SA_0000001457,CHN,China,Western Pacific,2019,Female,All ages,3.901973842
+SA_0000001457,MYS,Malaysia,Western Pacific,2019,Both Sexes,All ages,17.910639225
+SA_0000001457,KGZ,Kyrgyzstan,Europe,2019,Both Sexes,All ages,34.052185836
+SA_0000001457,GRD,Grenada,Americas,2019,Female,All ages,2.714542351
+SA_0000001457,FIN,Finland,Europe,2019,Female,All ages,6.437192908
+SA_0000001457,NAM,Namibia,Africa,2019,Male,15+ years,50.492815025
+SA_0000001457,PNG,Papua New Guinea,Western Pacific,2019,Female,All ages,3.001901669
+SA_0000001457,URY,Uruguay,Americas,2019,Both Sexes,15+ years,5.62785397
+SA_0000001457,GHA,Ghana,Africa,2019,Male,All ages,52.807612039
+SA_0000001457,TTO,Trinidad and Tobago,Americas,2019,Female,All ages,4.33982326
+SA_0000001457,AFG,Afghanistan,Eastern Mediterranean,2019,Both Sexes,All ages,27.184596372
+SA_0000001457,KIR,Kiribati,Western Pacific,2019,Both Sexes,All ages,36.410604508
+SA_0000001457,UGA,Uganda,Africa,2019,Both Sexes,15+ years,45.18985895
+SA_0000001457,AZE,Azerbaijan,Europe,2019,Both Sexes,All ages,37.381711361
+SA_0000001457,CIV,Cote d'Ivoire,Africa,2019,Both Sexes,All ages,37.048116243
+SA_0000001457,PHL,Philippines,Western Pacific,2019,Both Sexes,15+ years,11.653089775
+SA_0000001457,AUS,Australia,Western Pacific,2019,Both Sexes,15+ years,5.267669777
+SA_0000001457,UZB,Uzbekistan,Europe,2019,Both Sexes,15+ years,48.129740112
+SA_0000001457,ECU,Ecuador,Americas,2019,Male,15+ years,36.080373404
+SA_0000001457,PRT,Portugal,Europe,2019,Female,All ages,2.235608913
+SA_0000001457,PRT,Portugal,Europe,2019,Both Sexes,15+ years,8.152746086
+SA_0000001457,GUY,Guyana,Americas,2019,Both Sexes,15+ years,36.2324976
+SA_0000001457,BLZ,Belize,Americas,2019,Male,15+ years,37.158405558
+SA_0000001457,GRD,Grenada,Americas,2019,Male,15+ years,18.658919233
+SA_0000001457,EGY,Egypt,Eastern Mediterranean,2019,Female,15+ years,102.396904812
+SA_0000001457,CYP,Cyprus,Europe,2019,Female,All ages,1.381849577
+SA_0000001457,MDG,Madagascar,Africa,2019,Female,15+ years,38.554929799
+SA_0000001457,UZB,Uzbekistan,Europe,2019,Male,15+ years,57.184389399
+SA_0000001457,MWI,Malawi,Africa,2019,Male,15+ years,91.170939942
+SA_0000001457,DJI,Djibouti,Eastern Mediterranean,2019,Male,15+ years,75.167364053
+SA_0000001457,MRT,Mauritania,Africa,2019,Both Sexes,All ages,25.872257142
+SA_0000001457,MOZ,Mozambique,Africa,2019,Male,15+ years,50.150373885
+SA_0000001457,URY,Uruguay,Americas,2019,Male,15+ years,10.375770282
+SA_0000001457,ITA,Italy,Europe,2019,Male,All ages,5.651450263
+SA_0000001457,SYC,Seychelles,Africa,2019,Male,15+ years,55.413159777
+SA_0000001457,JAM,Jamaica,Americas,2019,Female,15+ years,4.639823926
+SA_0000001457,AUT,Austria,Europe,2019,Male,15+ years,17.27923528
+SA_0000001457,ZMB,Zambia,Africa,2019,Female,All ages,37.153481168
+SA_0000001457,MAR,Morocco,Eastern Mediterranean,2019,Both Sexes,15+ years,19.411415945
+SA_0000001457,CYP,Cyprus,Europe,2019,Female,15+ years,1.850444828
+SA_0000001457,CPV,Cabo Verde,Africa,2019,Male,15+ years,52.352906886
+SA_0000001457,CHL,Chile,Americas,2019,Male,15+ years,23.905162969
+SA_0000001457,GUY,Guyana,Americas,2019,Male,15+ years,55.64308915
+SA_0000001457,CMR,Cameroon,Africa,2019,Female,All ages,25.427869532
+SA_0000001457,MUS,Mauritius,Africa,2019,Male,15+ years,20.519516
+SA_0000001457,ROU,Romania,Europe,2019,Female,15+ years,21.999358752
+SA_0000001457,IRN,Iran (Islamic Republic of),Eastern Mediterranean,2019,Both Sexes,15+ years,12.44143413
+SA_0000001457,BWA,Botswana,Africa,2019,Male,All ages,46.397625659
+SA_0000001457,CRI,Costa Rica,Americas,2019,Female,15+ years,4.867843148
+SA_0000001457,ALB,Albania,Europe,2019,Male,15+ years,14.389621612
+SA_0000001457,VNM,Viet Nam,Western Pacific,2019,Female,15+ years,14.159184371
+SA_0000001457,MMR,Myanmar,South-East Asia,2019,Both Sexes,15+ years,44.978191279
+SA_0000001457,URY,Uruguay,Americas,2019,Male,All ages,7.684889069
+SA_0000001457,TGO,Togo,Africa,2019,Both Sexes,15+ years,49.793098437
+SA_0000001457,SLE,Sierra Leone,Africa,2019,Male,15+ years,54.029845256
+SA_0000001457,BFA,Burkina Faso,Africa,2019,Female,All ages,24.725170066
+SA_0000001457,AZE,Azerbaijan,Europe,2019,Female,15+ years,39.589820696
+SA_0000001457,BGD,Bangladesh,South-East Asia,2019,Female,All ages,11.195464385
+SA_0000001457,ISL,Iceland,Europe,2019,Male,15+ years,3.131557991
+SA_0000001457,NOR,Norway,Europe,2019,Both Sexes,All ages,2.407175431
+SA_0000001457,THA,Thailand,South-East Asia,2019,Male,All ages,27.503358898
+SA_0000001457,SYR,Syrian Arab Republic,Eastern Mediterranean,2019,Female,All ages,14.149581324
+SA_0000001457,USA,United States of America,Americas,2019,Both Sexes,15+ years,12.140306584
+SA_0000001457,KIR,Kiribati,Western Pacific,2019,Female,15+ years,33.175147616
+SA_0000001457,LVA,Latvia,Europe,2019,Female,15+ years,11.472650345
+SA_0000001457,ALB,Albania,Europe,2019,Male,All ages,10.706393701
+SA_0000001457,STP,Sao Tome and Principe,Africa,2019,Male,All ages,56.636223743
+SA_0000001457,COM,Comoros,Africa,2019,Both Sexes,All ages,36.50120778
+SA_0000001457,KGZ,Kyrgyzstan,Europe,2019,Male,15+ years,64.840273865
+SA_0000001457,TKM,Turkmenistan,Europe,2019,Male,15+ years,75.985422109
+SA_0000001457,GBR,United Kingdom of Great Britain and Northern Ireland,Europe,2019,Male,All ages,10.262128957
+SA_0000001457,EGY,Egypt,Eastern Mediterranean,2019,Male,All ages,113.262755783
+SA_0000001457,MUS,Mauritius,Africa,2019,Both Sexes,All ages,8.612080251
+SA_0000001457,SWE,Sweden,Europe,2019,Female,15+ years,3.532992259
+SA_0000001457,GAB,Gabon,Africa,2019,Both Sexes,All ages,35.25822792
+SA_0000001457,PNG,Papua New Guinea,Western Pacific,2019,Male,15+ years,23.261680086
+SA_0000001457,CRI,Costa Rica,Americas,2019,Both Sexes,15+ years,8.399721751
+SA_0000001457,BIH,Bosnia and Herzegovina,Europe,2019,Female,15+ years,7.692978545
+SA_0000001457,ARG,Argentina,Americas,2019,Male,All ages,13.646179523
+SA_0000001457,SEN,Senegal,Africa,2019,Both Sexes,All ages,27.503399438
+SA_0000001457,AGO,Angola,Africa,2019,Both Sexes,15+ years,61.983547305
+SA_0000001457,DEU,Germany,Europe,2019,Male,15+ years,19.267314628
+SA_0000001457,BHR,Bahrain,Eastern Mediterranean,2019,Female,All ages,14.29548986
+SA_0000001457,ISL,Iceland,Europe,2019,Both Sexes,15+ years,2.328515416
+SA_0000001457,ARM,Armenia,Europe,2019,Female,15+ years,12.815862265
+SA_0000001457,CHN,China,Western Pacific,2019,Both Sexes,All ages,7.570265037
+SA_0000001457,SOM,Somalia,Eastern Mediterranean,2019,Female,All ages,33.900840409
+SA_0000001457,SAU,Saudi Arabia,Eastern Mediterranean,2019,Both Sexes,All ages,26.883690318
+SA_0000001457,TZA,United Republic of Tanzania,Africa,2019,Male,All ages,34.954190436
+SA_0000001457,ETH,Ethiopia,Africa,2019,Female,All ages,34.139982579
+SA_0000001457,DOM,Dominican Republic,Americas,2019,Male,All ages,34.459507672
+SA_0000001457,USA,United States of America,Americas,2019,Male,All ages,11.680067994
+SA_0000001457,RUS,Russian Federation,Europe,2019,Female,15+ years,21.245626313
+SA_0000001457,MLT,Malta,Europe,2019,Male,All ages,4.210771622
+SA_0000001457,CUB,Cuba,Americas,2019,Male,15+ years,23.874759301
+SA_0000001457,GRC,Greece,Europe,2019,Female,All ages,1.572855842
+SA_0000001457,TJK,Tajikistan,Europe,2019,Both Sexes,15+ years,50.927188304
+SA_0000001457,DJI,Djibouti,Eastern Mediterranean,2019,Female,15+ years,38.782037036
+SA_0000001457,SWE,Sweden,Europe,2019,Male,15+ years,7.30740318
+SA_0000001457,ERI,Eritrea,Africa,2019,Male,15+ years,109.341574989
+SA_0000001457,IRN,Iran (Islamic Republic of),Eastern Mediterranean,2019,Female,15+ years,9.582121303
+SA_0000001457,MDA,Republic of Moldova,Europe,2019,Female,15+ years,55.027726602
+SA_0000001457,UZB,Uzbekistan,Europe,2019,Female,All ages,29.841920019
+SA_0000001457,PRY,Paraguay,Americas,2019,Male,All ages,16.110356945
+SA_0000001457,NGA,Nigeria,Africa,2019,Both Sexes,15+ years,55.375818591
+SA_0000001457,LBR,Liberia,Africa,2019,Female,All ages,28.22394694
+SA_0000001457,GAB,Gabon,Africa,2019,Both Sexes,15+ years,47.214014119
+SA_0000001457,LAO,Lao People's Democratic Republic,Western Pacific,2019,Male,All ages,33.602998372
+SA_0000001457,TUN,Tunisia,Eastern Mediterranean,2019,Both Sexes,15+ years,13.842801875
+SA_0000001457,MLT,Malta,Europe,2019,Both Sexes,All ages,2.670723429
+SA_0000001457,CYP,Cyprus,Europe,2019,Male,All ages,4.398696658
+SA_0000001457,ARG,Argentina,Americas,2019,Male,15+ years,18.446004769
+SA_0000001457,FIN,Finland,Europe,2019,Male,All ages,16.775634487
+SA_0000001457,GBR,United Kingdom of Great Britain and Northern Ireland,Europe,2019,Both Sexes,15+ years,10.681839975
+SA_0000001457,PRK,Democratic People's Republic of Korea,South-East Asia,2019,Both Sexes,15+ years,19.348451588
+SA_0000001457,AUS,Australia,Western Pacific,2019,Female,15+ years,3.113353953
+SA_0000001457,GAB,Gabon,Africa,2019,Male,15+ years,73.500860361
+SA_0000001457,CAN,Canada,Americas,2019,Female,All ages,3.841238119
+SA_0000001457,EST,Estonia,Europe,2019,Both Sexes,All ages,17.289796122
+SA_0000001457,SLB,Solomon Islands,Western Pacific,2019,Both Sexes,All ages,20.650838527
+SA_0000001457,NZL,New Zealand,Western Pacific,2019,Female,All ages,1.413834098
+SA_0000001457,DOM,Dominican Republic,Americas,2019,Both Sexes,15+ years,35.557241616
+SA_0000001457,MDG,Madagascar,Africa,2019,Both Sexes,All ages,36.320900339
+SA_0000001457,BEN,Benin,Africa,2019,Male,15+ years,69.588969187
+SA_0000001457,GIN,Guinea,Africa,2019,Both Sexes,15+ years,56.203872437
+SA_0000001457,NLD,Netherlands (Kingdom of the),Europe,2019,Both Sexes,15+ years,4.08747935
+SA_0000001457,AFG,Afghanistan,Eastern Mediterranean,2019,Male,15+ years,38.255633877
+SA_0000001457,LCA,Saint Lucia,Americas,2019,Male,All ages,21.237362463
+SA_0000001457,VCT,Saint Vincent and the Grenadines,Americas,2019,Both Sexes,15+ years,6.347535731
+SA_0000001457,DZA,Algeria,Africa,2019,Female,All ages,7.637051252
+SA_0000001457,GMB,Gambia,Africa,2019,Both Sexes,All ages,33.477243159
+SA_0000001457,AGO,Angola,Africa,2019,Female,All ages,26.196892623
+SA_0000001457,TJK,Tajikistan,Europe,2019,Both Sexes,All ages,37.850350459
+SA_0000001457,FJI,Fiji,Western Pacific,2019,Both Sexes,All ages,10.895064638
+SA_0000001457,JOR,Jordan,Eastern Mediterranean,2019,Female,15+ years,11.094702284
+SA_0000001457,KHM,Cambodia,Western Pacific,2019,Both Sexes,All ages,69.031599804
+SA_0000001457,KWT,Kuwait,Eastern Mediterranean,2019,Male,15+ years,12.085552451
+SA_0000001457,ERI,Eritrea,Africa,2019,Both Sexes,15+ years,83.216307597
+SA_0000001457,CPV,Cabo Verde,Africa,2019,Both Sexes,All ages,24.371468169
+SA_0000001457,MYS,Malaysia,Western Pacific,2019,Male,All ages,23.412887343
+SA_0000001457,CZE,Czechia,Europe,2019,Female,All ages,8.045094316
+SA_0000001457,MOZ,Mozambique,Africa,2019,Male,All ages,37.449442468
+SA_0000001457,BHS,Bahamas,Americas,2019,Female,All ages,9.810818498
+SA_0000001457,NAM,Namibia,Africa,2019,Male,All ages,37.56626933
+SA_0000001457,CHL,Chile,Americas,2019,Male,All ages,17.673686033
+SA_0000001457,MLI,Mali,Africa,2019,Female,15+ years,33.618186896
+SA_0000001457,TLS,Timor-Leste,South-East Asia,2019,Both Sexes,15+ years,28.367300264
+SA_0000001457,DOM,Dominican Republic,Americas,2019,Both Sexes,All ages,26.508455483
+SA_0000001457,ETH,Ethiopia,Africa,2019,Male,All ages,68.319841963
+SA_0000001457,DZA,Algeria,Africa,2019,Both Sexes,All ages,9.513558632
+SA_0000001457,BLR,Belarus,Europe,2019,Female,All ages,9.807451471
+SA_0000001457,KGZ,Kyrgyzstan,Europe,2019,Female,15+ years,29.886762807
+SA_0000001457,LSO,Lesotho,Africa,2019,Female,All ages,36.165593354
+SA_0000001457,LBN,Lebanon,Eastern Mediterranean,2019,Both Sexes,All ages,10.400010691
+SA_0000001457,BIH,Bosnia and Herzegovina,Europe,2019,Both Sexes,All ages,10.42573278
+SA_0000001457,JPN,Japan,Western Pacific,2019,Female,15+ years,3.168335687
+SA_0000001457,CIV,Cote d'Ivoire,Africa,2019,Female,15+ years,28.68267886
+SA_0000001457,MEX,Mexico,Americas,2019,Both Sexes,15+ years,33.236011096
+SA_0000001457,CMR,Cameroon,Africa,2019,Female,15+ years,33.716026017
+SA_0000001457,COM,Comoros,Africa,2019,Both Sexes,15+ years,48.906717242
+SA_0000001457,KAZ,Kazakhstan,Europe,2019,Both Sexes,15+ years,39.743831161
+SA_0000001457,AFG,Afghanistan,Eastern Mediterranean,2019,Both Sexes,15+ years,35.383230014
+SA_0000001457,LBN,Lebanon,Eastern Mediterranean,2019,Female,All ages,7.834985053
+SA_0000001457,BRN,Brunei Darussalam,Western Pacific,2019,Female,15+ years,0.810261367
+SA_0000001457,PER,Peru,Americas,2019,Male,All ages,25.138170923
+SA_0000001457,CAF,Central African Republic,Africa,2019,Female,15+ years,45.12417911
+SA_0000001457,BFA,Burkina Faso,Africa,2019,Male,All ages,42.299054159
+SA_0000001457,POL,Poland,Europe,2019,Male,All ages,21.965812832
+SA_0000001457,ECU,Ecuador,Americas,2019,Male,All ages,26.763243038
+SA_0000001457,NPL,Nepal,South-East Asia,2019,Female,All ages,21.706904139
+SA_0000001457,BLR,Belarus,Europe,2019,Female,15+ years,13.232312684
+SA_0000001457,BEL,Belgium,Europe,2019,Male,All ages,10.260230704
+SA_0000001457,CPV,Cabo Verde,Africa,2019,Male,All ages,38.798831856
+SA_0000001457,TZA,United Republic of Tanzania,Africa,2019,Both Sexes,All ages,26.475650711
+SA_0000001457,SDN,Sudan,Eastern Mediterranean,2019,Male,All ages,22.809493149
+SA_0000001457,KGZ,Kyrgyzstan,Europe,2019,Male,All ages,48.093367075
+SA_0000001457,NGA,Nigeria,Africa,2019,Female,All ages,29.821197634
+SA_0000001457,TON,Tonga,Western Pacific,2019,Female,15+ years,17.508546372
+SA_0000001457,EGY,Egypt,Eastern Mediterranean,2019,Male,15+ years,152.960077802
+SA_0000001457,TZA,United Republic of Tanzania,Africa,2019,Both Sexes,15+ years,35.513656001
+SA_0000001457,SLE,Sierra Leone,Africa,2019,Both Sexes,All ages,33.294132731
+SA_0000001457,SLV,El Salvador,Americas,2019,Female,All ages,7.494725844
+SA_0000001457,OMN,Oman,Eastern Mediterranean,2019,Both Sexes,All ages,17.696725499
+SA_0000001457,HRV,Croatia,Europe,2019,Male,All ages,20.317789577
+SA_0000001457,VCT,Saint Vincent and the Grenadines,Americas,2019,Both Sexes,All ages,4.707022294
+SA_0000001457,GEO,Georgia,Europe,2019,Both Sexes,All ages,32.661897935
+SA_0000001457,RWA,Rwanda,Africa,2019,Male,15+ years,77.738002245
+SA_0000001457,JPN,Japan,Western Pacific,2019,Female,All ages,2.349671269
+SA_0000001457,GIN,Guinea,Africa,2019,Both Sexes,All ages,42.027289341
+SA_0000001457,SAU,Saudi Arabia,Eastern Mediterranean,2019,Female,15+ years,31.260978478
+SA_0000001457,BRN,Brunei Darussalam,Western Pacific,2019,Both Sexes,15+ years,2.5550407
+SA_0000001457,AZE,Azerbaijan,Europe,2019,Female,All ages,29.346039299
+SA_0000001457,AUS,Australia,Western Pacific,2019,Male,All ages,5.56421062
+SA_0000001457,GRC,Greece,Europe,2019,Male,All ages,6.390542809
+SA_0000001457,TTO,Trinidad and Tobago,Americas,2019,Male,15+ years,15.633081483
+SA_0000001457,SUR,Suriname,Americas,2019,Male,All ages,35.274838504
+SA_0000001457,COG,Congo,Africa,2019,Male,All ages,48.98612521
+SA_0000001457,SUR,Suriname,Americas,2019,Male,15+ years,47.618832647
+SA_0000001457,COL,Colombia,Americas,2019,Female,All ages,3.41496348
+SA_0000001457,HND,Honduras,Americas,2019,Female,15+ years,60.161241429
+SA_0000001457,SEN,Senegal,Africa,2019,Both Sexes,15+ years,36.749037756
+SA_0000001457,BRN,Brunei Darussalam,Western Pacific,2019,Male,15+ years,4.175573344
+SA_0000001457,POL,Poland,Europe,2019,Both Sexes,15+ years,19.408972071
+SA_0000001457,TUN,Tunisia,Eastern Mediterranean,2019,Male,All ages,13.020701289
+SA_0000001457,FRA,France,Europe,2019,Both Sexes,15+ years,8.851828668
+SA_0000001457,PNG,Papua New Guinea,Western Pacific,2019,Female,15+ years,4.016462364
+SA_0000001457,BRB,Barbados,Americas,2019,Male,15+ years,12.260013292
+SA_0000001457,MDA,Republic of Moldova,Europe,2019,Both Sexes,All ages,50.572614859
+SA_0000001457,MKD,North Macedonia,Europe,2019,Male,15+ years,14.850956205
+SA_0000001457,BRN,Brunei Darussalam,Western Pacific,2019,Both Sexes,All ages,1.896111064
+SA_0000001457,SDN,Sudan,Eastern Mediterranean,2019,Male,15+ years,29.747085137
+SA_0000001457,HUN,Hungary,Europe,2019,Both Sexes,All ages,19.029394129
+SA_0000001457,MKD,North Macedonia,Europe,2019,Male,All ages,10.994831709
+SA_0000001457,ATG,Antigua and Barbuda,Americas,2019,Both Sexes,All ages,2.978362432
+SA_0000001457,NOR,Norway,Europe,2019,Female,All ages,1.531540907
+SA_0000001457,OMN,Oman,Eastern Mediterranean,2019,Female,15+ years,17.985591311
+SA_0000001457,NPL,Nepal,South-East Asia,2019,Both Sexes,All ages,30.017109541
+SA_0000001457,BFA,Burkina Faso,Africa,2019,Female,15+ years,32.756304342
+SA_0000001457,ITA,Italy,Europe,2019,Both Sexes,All ages,3.922858042
+SA_0000001457,ZAF,South Africa,Africa,2019,Both Sexes,All ages,18.411787475
+SA_0000001457,BLZ,Belize,Americas,2019,Male,All ages,27.518814051
+SA_0000001457,BDI,Burundi,Africa,2019,Female,All ages,25.928159851
+SA_0000001457,ETH,Ethiopia,Africa,2019,Both Sexes,All ages,50.304040316
+SA_0000001457,BRB,Barbados,Americas,2019,Male,All ages,9.069201053
+SA_0000001457,GNB,Guinea-Bissau,Africa,2019,Male,15+ years,83.695405818
+SA_0000001457,SWE,Sweden,Europe,2019,Both Sexes,All ages,3.993989941
+SA_0000001457,PAN,Panama,Americas,2019,Both Sexes,All ages,7.568723709
+SA_0000001457,QAT,Qatar,Eastern Mediterranean,2019,Female,All ages,28.063807789
+SA_0000001457,CZE,Czechia,Europe,2019,Male,15+ years,24.258590023
+SA_0000001457,TZA,United Republic of Tanzania,Africa,2019,Male,15+ years,46.924297736
+SA_0000001457,PAN,Panama,Americas,2019,Both Sexes,15+ years,10.181536685
+SA_0000001457,GMB,Gambia,Africa,2019,Female,15+ years,34.297477279
+SA_0000001457,TKM,Turkmenistan,Europe,2019,Both Sexes,All ages,41.989703336
+SA_0000001457,CHE,Switzerland,Europe,2019,Male,All ages,6.172101848
+SA_0000001457,BGR,Bulgaria,Europe,2019,Male,15+ years,35.159494697
+SA_0000001457,ERI,Eritrea,Africa,2019,Female,15+ years,59.449419036
+SA_0000001457,ZAF,South Africa,Africa,2019,Both Sexes,15+ years,24.765753362
+SA_0000001457,VEN,Venezuela (Bolivarian Republic of),Americas,2019,Female,All ages,2.93998544
+SA_0000001457,BRA,Brazil,Americas,2019,Male,15+ years,21.122469265
+SA_0000001457,TKM,Turkmenistan,Europe,2019,Male,All ages,56.730594678
+SA_0000001457,COM,Comoros,Africa,2019,Male,All ages,46.090948243
+SA_0000001457,QAT,Qatar,Eastern Mediterranean,2019,Both Sexes,All ages,27.385041557
+SA_0000001457,AUS,Australia,Western Pacific,2019,Male,15+ years,7.52751624
+SA_0000001457,NIC,Nicaragua,Americas,2019,Both Sexes,15+ years,33.05523395
+SA_0000001457,SAU,Saudi Arabia,Eastern Mediterranean,2019,Both Sexes,15+ years,36.330739504
+SA_0000001457,MYS,Malaysia,Western Pacific,2019,Male,15+ years,31.615665126
+SA_0000001457,EGY,Egypt,Eastern Mediterranean,2019,Both Sexes,15+ years,126.053782052
+SA_0000001457,GNB,Guinea-Bissau,Africa,2019,Both Sexes,All ages,45.281360315
+SA_0000001457,SWZ,Eswatini,Africa,2019,Female,All ages,17.293122733
+SA_0000001457,UGA,Uganda,Africa,2019,Female,All ages,22.314944612
+SA_0000001457,UZB,Uzbekistan,Europe,2019,Male,All ages,42.598759164
+SA_0000001457,BHS,Bahamas,Americas,2019,Female,15+ years,13.249033214
+SA_0000001457,MKD,North Macedonia,Europe,2019,Female,15+ years,4.251653098
+SA_0000001457,LKA,Sri Lanka,South-East Asia,2019,Both Sexes,All ages,4.960032993
+SA_0000001457,YEM,Yemen,Eastern Mediterranean,2019,Both Sexes,15+ years,27.551601721
+SA_0000001457,MOZ,Mozambique,Africa,2019,Both Sexes,All ages,27.795783875
+SA_0000001457,LKA,Sri Lanka,South-East Asia,2019,Male,All ages,8.2740729
+SA_0000001457,EST,Estonia,Europe,2019,Female,All ages,9.364870169
+SA_0000001457,DNK,Denmark,Europe,2019,Male,15+ years,13.019980595
+SA_0000001457,DEU,Germany,Europe,2019,Both Sexes,All ages,9.692389912
+SA_0000001457,BLR,Belarus,Europe,2019,Male,15+ years,28.536751818
+SA_0000001457,THA,Thailand,South-East Asia,2019,Both Sexes,All ages,17.927656404
+SA_0000001457,UGA,Uganda,Africa,2019,Both Sexes,All ages,33.694721505
+SA_0000001457,YEM,Yemen,Eastern Mediterranean,2019,Both Sexes,All ages,21.222326581
+SA_0000001457,BRN,Brunei Darussalam,Western Pacific,2019,Female,All ages,0.611455811
+SA_0000001457,DNK,Denmark,Europe,2019,Male,All ages,9.624048643
+SA_0000001457,MDA,Republic of Moldova,Europe,2019,Male,All ages,62.49796569
+SA_0000001457,MLT,Malta,Europe,2019,Both Sexes,15+ years,3.602171173
+SA_0000001457,CIV,Cote d'Ivoire,Africa,2019,Both Sexes,15+ years,48.966073265
+SA_0000001457,SGP,Singapore,Western Pacific,2019,Male,15+ years,4.430950592
+SA_0000001457,ISL,Iceland,Europe,2019,Female,All ages,1.163577338
+SA_0000001457,SGP,Singapore,Western Pacific,2019,Female,All ages,1.470057922
+SA_0000001457,ISR,Israel,Europe,2019,Both Sexes,All ages,2.662053252
+SA_0000001457,BEL,Belgium,Europe,2019,Female,All ages,4.645481878
+SA_0000001457,RWA,Rwanda,Africa,2019,Both Sexes,All ages,41.221403361
+SA_0000001457,LTU,Lithuania,Europe,2019,Male,All ages,22.944400881
+SA_0000001457,TCD,Chad,Africa,2019,Both Sexes,All ages,45.912540163
+SA_0000001457,BRB,Barbados,Americas,2019,Female,All ages,1.379289936
+SA_0000001457,PER,Peru,Americas,2019,Female,All ages,13.583638175
+SA_0000001457,IND,India,South-East Asia,2019,Male,15+ years,41.749668709
+SA_0000001457,BOL,Bolivia (Plurinational State of),Americas,2019,Both Sexes,All ages,40.112364006
+SA_0000001457,BTN,Bhutan,South-East Asia,2019,Male,All ages,36.37537988
+SA_0000001457,COG,Congo,Africa,2019,Both Sexes,All ages,36.303967791
+SA_0000001457,NZL,New Zealand,Western Pacific,2019,Male,All ages,2.808722385
+SA_0000001457,DNK,Denmark,Europe,2019,Female,15+ years,5.999064454
+SA_0000001457,KIR,Kiribati,Western Pacific,2019,Both Sexes,15+ years,48.724953376
+SA_0000001457,ZWE,Zimbabwe,Africa,2019,Both Sexes,15+ years,38.16835177
+SA_0000001457,FSM,Micronesia (Federated States of),Western Pacific,2019,Both Sexes,All ages,27.882285001
+SA_0000001457,NGA,Nigeria,Africa,2019,Both Sexes,All ages,41.984345527
+SA_0000001457,AUT,Austria,Europe,2019,Female,15+ years,6.324472173
+SA_0000001457,AGO,Angola,Africa,2019,Female,15+ years,34.529731622
+SA_0000001457,ISL,Iceland,Europe,2019,Male,All ages,2.315368263
+SA_0000001457,BEL,Belgium,Europe,2019,Both Sexes,15+ years,9.981322155
+SA_0000001457,MEX,Mexico,Americas,2019,Male,All ages,40.277886485
+SA_0000001457,GAB,Gabon,Africa,2019,Female,15+ years,23.829178516
+SA_0000001457,MMR,Myanmar,South-East Asia,2019,Male,15+ years,73.041531074
+SA_0000001457,SYC,Seychelles,Africa,2019,Both Sexes,All ages,28.119268399
+SA_0000001457,USA,United States of America,Americas,2019,Female,All ages,6.44793472
+SA_0000001457,DJI,Djibouti,Eastern Mediterranean,2019,Male,All ages,55.951374227
+SA_0000001457,VUT,Vanuatu,Western Pacific,2019,Both Sexes,All ages,27.403591941
+SA_0000001457,ALB,Albania,Europe,2019,Female,15+ years,7.869797571
+SA_0000001457,JOR,Jordan,Eastern Mediterranean,2019,Male,15+ years,13.365679413
+SA_0000001457,NLD,Netherlands (Kingdom of the),Europe,2019,Female,All ages,1.934458527
+SA_0000001457,CPV,Cabo Verde,Africa,2019,Female,All ages,13.314285472
+SA_0000001457,SLE,Sierra Leone,Africa,2019,Male,All ages,40.592745023
+SA_0000001457,TON,Tonga,Western Pacific,2019,Male,All ages,30.07375768
+SA_0000001457,DEU,Germany,Europe,2019,Both Sexes,15+ years,13.109382977
+SA_0000001457,COD,Democratic Republic of the Congo,Africa,2019,Both Sexes,All ages,36.246367303
+SA_0000001457,IDN,Indonesia,Western Pacific,2019,Both Sexes,All ages,40.200277816
+SA_0000001457,BOL,Bolivia (Plurinational State of),Americas,2019,Male,All ages,50.081887982
+SA_0000001457,BOL,Bolivia (Plurinational State of),Americas,2019,Both Sexes,15+ years,54.0181043
+SA_0000001457,MMR,Myanmar,South-East Asia,2019,Both Sexes,All ages,33.287021721
+SA_0000001457,AUT,Austria,Europe,2019,Female,All ages,4.676252278
+SA_0000001457,CZE,Czechia,Europe,2019,Both Sexes,15+ years,17.357517502
+SA_0000001457,VUT,Vanuatu,Western Pacific,2019,Both Sexes,15+ years,36.819101479
+SA_0000001457,MMR,Myanmar,South-East Asia,2019,Female,15+ years,21.706542386
+SA_0000001457,SVK,Slovakia,Europe,2019,Both Sexes,15+ years,23.193718199
+SA_0000001457,CHE,Switzerland,Europe,2019,Male,15+ years,8.351186658
+SA_0000001457,FJI,Fiji,Western Pacific,2019,Female,All ages,7.615494986
+SA_0000001457,IRQ,Iraq,Eastern Mediterranean,2019,Male,15+ years,18.875379144
+SA_0000001457,SVN,Slovenia,Europe,2019,Male,15+ years,22.217015961
+SA_0000001457,MWI,Malawi,Africa,2019,Both Sexes,15+ years,58.084588682
+SA_0000001457,POL,Poland,Europe,2019,Female,15+ years,9.79966503
+SA_0000001457,HRV,Croatia,Europe,2019,Both Sexes,All ages,11.97284183
+SA_0000001457,HUN,Hungary,Europe,2019,Female,15+ years,12.515355625
+SA_0000001457,MRT,Mauritania,Africa,2019,Female,All ages,21.89393129
+SA_0000001457,LBN,Lebanon,Eastern Mediterranean,2019,Male,All ages,12.978153592
+SA_0000001457,BGR,Bulgaria,Europe,2019,Female,All ages,5.828521735
+SA_0000001457,LBR,Liberia,Africa,2019,Female,15+ years,37.660494388
+SA_0000001457,BLZ,Belize,Americas,2019,Female,All ages,12.992268399
+SA_0000001457,IRQ,Iraq,Eastern Mediterranean,2019,Both Sexes,All ages,10.939842871
+SA_0000001457,ESP,Spain,Europe,2019,Male,All ages,7.660705901
+SA_0000001457,NOR,Norway,Europe,2019,Female,15+ years,2.068085157
+SA_0000001457,BIH,Bosnia and Herzegovina,Europe,2019,Male,All ages,15.775327239
+SA_0000001457,UZB,Uzbekistan,Europe,2019,Both Sexes,All ages,35.873931114
+SA_0000001457,ZMB,Zambia,Africa,2019,Both Sexes,All ages,63.856833038
+SA_0000001457,SLB,Solomon Islands,Western Pacific,2019,Male,15+ years,39.761517638
+SA_0000001457,KAZ,Kazakhstan,Europe,2019,Female,All ages,20.564429781
+SA_0000001457,AFG,Afghanistan,Eastern Mediterranean,2019,Male,All ages,29.253042277
+SA_0000001457,KOR,Republic of Korea,Western Pacific,2019,Both Sexes,All ages,7.500444305
+SA_0000001457,AGO,Angola,Africa,2019,Male,15+ years,94.216850119
+SA_0000001457,JPN,Japan,Western Pacific,2019,Both Sexes,All ages,4.779635059
+SA_0000001457,NER,Niger,Africa,2019,Male,All ages,51.205341744
+SA_0000001457,DEU,Germany,Europe,2019,Female,15+ years,7.361792406
+SA_0000001457,PRY,Paraguay,Americas,2019,Female,15+ years,2.977926747
+SA_0000001457,HUN,Hungary,Europe,2019,Male,15+ years,41.553520012
+SA_0000001457,BLR,Belarus,Europe,2019,Male,All ages,21.117096632
+SA_0000001457,RWA,Rwanda,Africa,2019,Male,All ages,57.884769623
+SA_0000001457,MDA,Republic of Moldova,Europe,2019,Male,15+ years,84.514508016
+SA_0000001457,PAN,Panama,Americas,2019,Male,All ages,9.58163762
+SA_0000001457,MLT,Malta,Europe,2019,Male,15+ years,5.685605349
+SA_0000001457,VCT,Saint Vincent and the Grenadines,Americas,2019,Female,All ages,1.986144535
+SA_0000001457,SGP,Singapore,Western Pacific,2019,Both Sexes,All ages,2.398695636
+SA_0000001457,LVA,Latvia,Europe,2019,Female,All ages,8.477723282
+SA_0000001457,BRA,Brazil,Americas,2019,Female,All ages,3.203847483
+SA_0000001457,FIN,Finland,Europe,2019,Both Sexes,All ages,11.511385434
+SA_0000001457,MDV,Maldives,South-East Asia,2019,Female,All ages,6.417661247
+SA_0000001457,STP,Sao Tome and Principe,Africa,2019,Both Sexes,All ages,38.720894651
+SA_0000001457,MLI,Mali,Africa,2019,Female,All ages,25.35940781
+SA_0000001457,ZWE,Zimbabwe,Africa,2019,Female,All ages,17.70950545
+SA_0000001457,BGR,Bulgaria,Europe,2019,Male,All ages,26.009164001
+SA_0000001457,LCA,Saint Lucia,Americas,2019,Female,All ages,10.311886951
+SA_0000001457,GIN,Guinea,Africa,2019,Female,15+ years,42.116410601
+SA_0000001457,BDI,Burundi,Africa,2019,Both Sexes,15+ years,50.693418823
+SA_0000001457,QAT,Qatar,Eastern Mediterranean,2019,Female,15+ years,37.837531629
+SA_0000001457,GUY,Guyana,Americas,2019,Male,All ages,41.206369912
+SA_0000001457,ZAF,South Africa,Africa,2019,Female,All ages,12.383125032
+SA_0000001457,EST,Estonia,Europe,2019,Male,15+ years,35.445387808
+SA_0000001457,GUY,Guyana,Americas,2019,Both Sexes,All ages,26.930935922
+SA_0000001457,LKA,Sri Lanka,South-East Asia,2019,Male,15+ years,11.144139919
+SA_0000001457,HRV,Croatia,Europe,2019,Male,15+ years,27.491474631
+SA_0000001457,WSM,Samoa,Western Pacific,2019,Female,All ages,12.182130111
+SA_0000001457,KHM,Cambodia,Western Pacific,2019,Female,15+ years,72.65086726
+SA_0000001457,CHN,China,Western Pacific,2019,Male,15+ years,15.444750679
+SA_0000001457,CYP,Cyprus,Europe,2019,Male,15+ years,5.948717115
+SA_0000001457,CAN,Canada,Americas,2019,Male,All ages,7.727575667
+SA_0000001457,WSM,Samoa,Western Pacific,2019,Both Sexes,All ages,18.980121435
+SA_0000001457,DEU,Germany,Europe,2019,Male,All ages,14.238311861
+SA_0000001457,HND,Honduras,Americas,2019,Female,All ages,44.5366044
+SA_0000001457,CUB,Cuba,Americas,2019,Male,All ages,17.69777854
+SA_0000001457,CAN,Canada,Americas,2019,Both Sexes,15+ years,7.74830068
+SA_0000001457,HND,Honduras,Americas,2019,Both Sexes,All ages,42.986257249
+SA_0000001457,GHA,Ghana,Africa,2019,Both Sexes,All ages,36.74162116
+SA_0000001457,ARE,United Arab Emirates,Eastern Mediterranean,2019,Female,15+ years,10.223788282
+SA_0000001457,LAO,Lao People's Democratic Republic,Western Pacific,2019,Both Sexes,All ages,24.751563119
+SA_0000001457,GTM,Guatemala,Americas,2019,Both Sexes,15+ years,65.604155776
+SA_0000001457,NAM,Namibia,Africa,2019,Both Sexes,All ages,23.499273357
+SA_0000001457,ARM,Armenia,Europe,2019,Male,All ages,22.502790834
+SA_0000001457,BEN,Benin,Africa,2019,Both Sexes,15+ years,52.268928721
+SA_0000001457,KAZ,Kazakhstan,Europe,2019,Male,15+ years,55.924276984
+SA_0000001457,CHE,Switzerland,Europe,2019,Female,15+ years,3.610695442
+SA_0000001457,CRI,Costa Rica,Americas,2019,Female,All ages,3.624116885
+SA_0000001457,HND,Honduras,Americas,2019,Both Sexes,15+ years,57.960315113
+SA_0000001457,CZE,Czechia,Europe,2019,Male,All ages,17.933568523
+SA_0000001457,NER,Niger,Africa,2019,Female,All ages,30.324040647
+SA_0000001457,MYS,Malaysia,Western Pacific,2019,Female,15+ years,16.505585171
+SA_0000001457,CPV,Cabo Verde,Africa,2019,Female,15+ years,17.931920422
+SA_0000001457,IRN,Iran (Islamic Republic of),Eastern Mediterranean,2019,Male,All ages,11.481200097
+SA_0000001457,COM,Comoros,Africa,2019,Female,15+ years,36.806588774
+SA_0000001457,SYR,Syrian Arab Republic,Eastern Mediterranean,2019,Female,15+ years,18.46939376
+SA_0000001457,WSM,Samoa,Western Pacific,2019,Male,All ages,25.761693547
+SA_0000001457,AFG,Afghanistan,Eastern Mediterranean,2019,Female,All ages,25.095616838
+SA_0000001457,BGR,Bulgaria,Europe,2019,Both Sexes,15+ years,20.854939549
+SA_0000001457,ECU,Ecuador,Americas,2019,Both Sexes,All ages,20.76356691
+SA_0000001457,SYR,Syrian Arab Republic,Eastern Mediterranean,2019,Both Sexes,15+ years,20.447963439
+SA_0000001457,LAO,Lao People's Democratic Republic,Western Pacific,2019,Female,15+ years,21.687359693
+SA_0000001457,ARM,Armenia,Europe,2019,Both Sexes,15+ years,20.282561249
+SA_0000001457,PHL,Philippines,Western Pacific,2019,Male,All ages,13.472801827
+SA_0000001457,HND,Honduras,Americas,2019,Male,All ages,40.981570178
+SA_0000001457,KEN,Kenya,Africa,2019,Both Sexes,15+ years,77.444105319
+SA_0000001457,SVN,Slovenia,Europe,2019,Both Sexes,15+ years,14.747706059
+SA_0000001457,JOR,Jordan,Eastern Mediterranean,2019,Male,All ages,9.967364345
+SA_0000001457,IRN,Iran (Islamic Republic of),Eastern Mediterranean,2019,Female,All ages,7.296467949
+SA_0000001457,STP,Sao Tome and Principe,Africa,2019,Female,15+ years,31.880252045
+SA_0000001457,BEN,Benin,Africa,2019,Both Sexes,All ages,39.362983407
+SA_0000001457,MNG,Mongolia,Western Pacific,2019,Both Sexes,All ages,75.189756338
+SA_0000001457,ISL,Iceland,Europe,2019,Female,15+ years,1.572224764
+SA_0000001457,FRA,France,Europe,2019,Male,15+ years,13.907092884
+SA_0000001457,TGO,Togo,Africa,2019,Male,15+ years,66.417112158
+SA_0000001457,ZAF,South Africa,Africa,2019,Female,15+ years,16.61429194
+SA_0000001457,ISR,Israel,Europe,2019,Female,15+ years,2.784866927
+SA_0000001457,GRC,Greece,Europe,2019,Both Sexes,All ages,3.865975411
+SA_0000001457,RWA,Rwanda,Africa,2019,Female,15+ years,36.208750601
+SA_0000001457,PAK,Pakistan,Eastern Mediterranean,2019,Both Sexes,15+ years,50.847509732
+SA_0000001457,AFG,Afghanistan,Eastern Mediterranean,2019,Female,15+ years,32.479291702
+SA_0000001457,DZA,Algeria,Africa,2019,Both Sexes,15+ years,12.512686975
+SA_0000001457,NER,Niger,Africa,2019,Both Sexes,All ages,40.775898788
+SA_0000001457,KGZ,Kyrgyzstan,Europe,2019,Female,All ages,22.251176621
+SA_0000001457,IND,India,South-East Asia,2019,Both Sexes,15+ years,29.783438084
+SA_0000001457,ATG,Antigua and Barbuda,Americas,2019,Male,All ages,5.057783608
+SA_0000001457,TCD,Chad,Africa,2019,Male,15+ years,80.309199785
+SA_0000001457,MDG,Madagascar,Africa,2019,Female,All ages,28.804642582
+SA_0000001457,ARG,Argentina,Americas,2019,Female,All ages,2.924900785
+SA_0000001457,STP,Sao Tome and Principe,Africa,2019,Male,15+ years,75.906378321
+SA_0000001457,SYC,Seychelles,Africa,2019,Male,All ages,41.040000511
+SA_0000001457,GBR,United Kingdom of Great Britain and Northern Ireland,Europe,2019,Female,All ages,5.642456215
+SA_0000001457,CHL,Chile,Americas,2019,Both Sexes,All ages,10.809089855
+SA_0000001457,ETH,Ethiopia,Africa,2019,Female,15+ years,45.742560716
+SA_0000001457,VEN,Venezuela (Bolivarian Republic of),Americas,2019,Both Sexes,15+ years,11.271652748
+SA_0000001457,HRV,Croatia,Europe,2019,Both Sexes,15+ years,16.199327462
+SA_0000001457,LVA,Latvia,Europe,2019,Male,15+ years,25.146056435
+SA_0000001457,ARM,Armenia,Europe,2019,Both Sexes,All ages,15.026596521
+SA_0000001457,BOL,Bolivia (Plurinational State of),Americas,2019,Female,15+ years,41.471290626
+SA_0000001457,VNM,Viet Nam,Western Pacific,2019,Female,All ages,10.514062529
+SA_0000001457,SOM,Somalia,Eastern Mediterranean,2019,Both Sexes,All ages,57.140228934
+SA_0000001457,MWI,Malawi,Africa,2019,Female,All ages,23.906507876
+SA_0000001457,CAF,Central African Republic,Africa,2019,Male,15+ years,104.628903715
+SA_0000001457,GRD,Grenada,Americas,2019,Male,All ages,13.820706316
+SA_0000001457,GEO,Georgia,Europe,2019,Male,15+ years,79.494105847
+SA_0000001457,PNG,Papua New Guinea,Western Pacific,2019,Male,All ages,17.374681106
+SA_0000001457,PRY,Paraguay,Americas,2019,Female,All ages,2.230455959
+SA_0000001457,NZL,New Zealand,Western Pacific,2019,Male,15+ years,3.798586479
+SA_0000001457,IRL,Ireland,Europe,2019,Both Sexes,All ages,4.130406088
+SA_0000001457,MUS,Mauritius,Africa,2019,Both Sexes,15+ years,11.627272695
+SA_0000001457,BRA,Brazil,Americas,2019,Male,All ages,15.638193407
+SA_0000001457,SWE,Sweden,Europe,2019,Male,All ages,5.413452801
+SA_0000001457,BIH,Bosnia and Herzegovina,Europe,2019,Male,15+ years,21.304509026
+SA_0000001457,MDG,Madagascar,Africa,2019,Male,15+ years,59.744416264
+SA_0000001457,GNB,Guinea-Bissau,Africa,2019,Female,All ages,32.182303993
+SA_0000001457,JPN,Japan,Western Pacific,2019,Both Sexes,15+ years,6.458256924
+SA_0000001457,PRY,Paraguay,Americas,2019,Both Sexes,15+ years,12.334059543
+SA_0000001457,CZE,Czechia,Europe,2019,Both Sexes,All ages,12.834125924
+SA_0000001457,SOM,Somalia,Eastern Mediterranean,2019,Female,15+ years,45.145724483
+SA_0000001457,SLV,El Salvador,Americas,2019,Both Sexes,All ages,12.894010865
+SA_0000001457,NLD,Netherlands (Kingdom of the),Europe,2019,Male,All ages,4.14515694
+SA_0000001457,ERI,Eritrea,Africa,2019,Female,All ages,44.153494807
+SA_0000001457,CPV,Cabo Verde,Africa,2019,Both Sexes,15+ years,32.861292904
+SA_0000001457,BIH,Bosnia and Herzegovina,Europe,2019,Both Sexes,15+ years,14.058917664
+SA_0000001457,PRT,Portugal,Europe,2019,Female,15+ years,3.019996492
+SA_0000001457,IDN,Indonesia,Western Pacific,2019,Both Sexes,15+ years,54.067592765
+SA_0000001457,VEN,Venezuela (Bolivarian Republic of),Americas,2019,Female,15+ years,3.935861384
+SA_0000001457,BHS,Bahamas,Americas,2019,Both Sexes,15+ years,21.897854276
+SA_0000001457,ATG,Antigua and Barbuda,Americas,2019,Female,15+ years,1.643067395
+SA_0000001457,SYR,Syrian Arab Republic,Eastern Mediterranean,2019,Male,15+ years,22.371981789
+SA_0000001457,SVN,Slovenia,Europe,2019,Male,All ages,16.416468234
+SA_0000001457,ATG,Antigua and Barbuda,Americas,2019,Female,All ages,1.234424604
+SA_0000001457,BFA,Burkina Faso,Africa,2019,Both Sexes,All ages,32.33160986
+SA_0000001457,BEL,Belgium,Europe,2019,Female,15+ years,6.279474636
+SA_0000001457,HRV,Croatia,Europe,2019,Female,15+ years,6.611515512
+SA_0000001457,TLS,Timor-Leste,South-East Asia,2019,Female,15+ years,19.70785502
+SA_0000001457,SLE,Sierra Leone,Africa,2019,Female,15+ years,35.727250811
+SA_0000001457,BLZ,Belize,Americas,2019,Both Sexes,15+ years,27.262451663
+SA_0000001457,NPL,Nepal,South-East Asia,2019,Male,All ages,40.398377279
+SA_0000001457,GIN,Guinea,Africa,2019,Male,All ages,57.86979936
+SA_0000001457,CAN,Canada,Americas,2019,Both Sexes,All ages,5.731097741
+SA_0000001457,ARE,United Arab Emirates,Eastern Mediterranean,2019,Both Sexes,All ages,10.883983738
+SA_0000001457,MLT,Malta,Europe,2019,Female,All ages,1.186550981
+SA_0000001457,SWZ,Eswatini,Africa,2019,Male,All ages,71.762907674
+SA_0000001457,BWA,Botswana,Africa,2019,Male,15+ years,62.548038831
+SA_0000001457,SEN,Senegal,Africa,2019,Male,All ages,37.115895165
+SA_0000001457,TUN,Tunisia,Eastern Mediterranean,2019,Female,15+ years,10.890814915
+SA_0000001457,CUB,Cuba,Americas,2019,Female,15+ years,4.539941055
+SA_0000001457,GRD,Grenada,Americas,2019,Both Sexes,15+ years,11.056054405
+SA_0000001457,GTM,Guatemala,Americas,2019,Both Sexes,All ages,48.696072865
+SA_0000001457,MLI,Mali,Africa,2019,Male,All ages,41.422632004
+SA_0000001457,VEN,Venezuela (Bolivarian Republic of),Americas,2019,Male,All ages,14.648692653
+SA_0000001457,CAF,Central African Republic,Africa,2019,Male,All ages,77.592887154
+SA_0000001457,THA,Thailand,South-East Asia,2019,Male,15+ years,37.139511034
+SA_0000001457,MEX,Mexico,Americas,2019,Female,15+ years,14.798627421
+SA_0000001457,UKR,Ukraine,Europe,2019,Both Sexes,All ages,25.120537719
+SA_0000001457,LSO,Lesotho,Africa,2019,Male,All ages,72.13991895
+SA_0000001457,MDV,Maldives,South-East Asia,2019,Male,All ages,8.973808372
+SA_0000001457,PRK,Democratic People's Republic of Korea,South-East Asia,2019,Male,All ages,21.052779536
+SA_0000001457,KAZ,Kazakhstan,Europe,2019,Male,All ages,41.411885365
+SA_0000001457,CIV,Cote d'Ivoire,Africa,2019,Male,15+ years,67.278512941
+SA_0000001457,SLV,El Salvador,Americas,2019,Female,15+ years,10.090068884
+SA_0000001457,FRA,France,Europe,2019,Both Sexes,All ages,6.543688096
+SA_0000001457,ZAF,South Africa,Africa,2019,Male,All ages,25.86826341
+SA_0000001457,NOR,Norway,Europe,2019,Both Sexes,15+ years,3.253753771
+SA_0000001457,NLD,Netherlands (Kingdom of the),Europe,2019,Both Sexes,All ages,3.022324075
+SA_0000001457,BDI,Burundi,Africa,2019,Female,15+ years,34.516539432
+SA_0000001457,BOL,Bolivia (Plurinational State of),Americas,2019,Female,All ages,30.834942083
+SA_0000001457,TTO,Trinidad and Tobago,Americas,2019,Both Sexes,15+ years,10.370689191
+SA_0000001457,MEX,Mexico,Americas,2019,Male,15+ years,54.433943881
+SA_0000001457,ALB,Albania,Europe,2019,Both Sexes,15+ years,11.139335028
+SA_0000001457,KWT,Kuwait,Eastern Mediterranean,2019,Both Sexes,15+ years,9.306382392
+SA_0000001457,NPL,Nepal,South-East Asia,2019,Male,15+ years,54.199492506
+SA_0000001457,SWZ,Eswatini,Africa,2019,Both Sexes,All ages,42.702024409
+SA_0000001457,LBY,Libya,Eastern Mediterranean,2019,Female,15+ years,15.801883495
+SA_0000001457,AUT,Austria,Europe,2019,Both Sexes,15+ years,11.575055839

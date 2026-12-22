@@ -1,0 +1,151 @@
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.figureTitle {
+  color: var(--color-navy-heading);
+  font-size: 1rem;
+}
+
+.figureCaption {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.emptyChart {
+  padding: var(--space-6);
+  border: 1px dashed var(--color-border-soft);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-page);
+}
+
+.barList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13.5rem) 1fr 5.75rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.barLabelCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.barLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-navy-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barSublabel {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.barTrack {
+  block-size: 0.75rem;
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.barFill {
+  block-size: 100%;
+  border-radius: var(--radius-pill);
+  min-inline-size: 3px;
+}
+
+.barTeal {
+  background-color: var(--color-teal-primary);
+}
+
+.barNavy {
+  background-color: var(--color-navy-heading);
+}
+
+.barAmber {
+  background-color: #b45309;
+}
+
+.barCoral {
+  background-color: #b42318;
+}
+
+.barValue {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.legendPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-subtle);
+  font-size: 0.8125rem;
+  color: var(--color-navy-heading);
+  font-weight: 500;
+}
+
+.legendSwatch {
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  border-radius: 999px;
+}
+
+.svgWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-page);
+  padding: var(--space-3);
+}
+
+.svgChart {
+  width: 100%;
+  min-width: 30rem;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .barRow {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+
+  .barTrack {
+    grid-column: 1 / -1;
+  }
+}

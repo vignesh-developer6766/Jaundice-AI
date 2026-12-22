@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -18,8 +18,11 @@ import {
 } from '../constants/ilpd';
 import type { IlpdFeatureSpec } from '../constants/ilpd';
 import { useAssessment } from '../context/useAssessment';
-import { submitAssessmentPrediction } from '../services/predictionApi';
-import type { PredictionRequestError } from '../services/predictionApi';
+import type { ApiClientError } from '../services/api';
+import { listPatients, recordPatientAssessment } from '../services/patientsApi';
+import { submitShapExplanation, submitV1Prediction } from '../services/researchApi';
+import { MODEL_OPTIONS } from '../types/research';
+import type { ModelKey, PatientSummary } from '../types/research';
 import type {
   FormValidationErrors,
   GenderOption,
@@ -51,12 +54,28 @@ export function AssessmentPage() {
   const {
     formValues,
     setFormValues,
+    selectedModelKey,
+    setSelectedModelKey,
     setLatestAssessment,
+    setLatestResearchAssessment,
     clearAllAssessmentData,
     backendHealth,
     isCheckingHealth,
     refreshHealth,
+    authToken,
   } = useAssessment();
+
+  const [patientsList, setPatientsList] = useState<PatientSummary[]>([]);
+  const [selectedPatientId, setSelectedPatientId] = useState<string>('');
+
+  useEffect(() => {
+    if (!authToken) return;
+    const controller = new AbortController();
+    listPatients(authToken, undefined, controller.signal)
+      .then((list) => setPatientsList(list))
+      .catch(() => setPatientsList([]));
+    return () => controller.abort();
+  }, [authToken]);
 
   const [touched, setTouched] = useState<Partial<Record<PatientFieldKey, boolean>>>({});
   const [errors, setErrors] = useState<FormValidationErrors>({});
@@ -147,15 +166,50 @@ export function AssessmentPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await submitAssessmentPrediction(payload);
+      const [v1Response, shapOutcome] = await Promise.all([
+        submitV1Prediction(payload, selectedModelKey),
+        submitShapExplanation(payload)
+          .then((data) => ({ data, error: null as string | null }))
+          .catch((err: unknown) => ({
+            data: null,
+            error:
+              typeof err === 'object' && err !== null && 'message' in err
+                ? String((err as { message: unknown }).message)
+                : 'SHAP attribution could not be computed for this request.',
+          })),
+      ]);
+
+      if (authToken && selectedPatientId) {
+        await recordPatientAssessment(
+          authToken,
+          Number(selectedPatientId),
+          payload,
+          selectedModelKey
+        );
+      }
+
+      const submittedAtIso = v1Response.prediction_timestamp || new Date().toISOString();
       setLatestAssessment({
         payload,
-        response,
-        submittedAtIso: new Date().toISOString(),
+        response: {
+          project: v1Response.project,
+          prediction: v1Response.predicted_class,
+          result: v1Response.class_label,
+          message: v1Response.disclaimer,
+        },
+        submittedAtIso,
+      });
+      setLatestResearchAssessment({
+        payload,
+        modelKey: selectedModelKey,
+        v1Response,
+        shapResponse: shapOutcome.data,
+        shapErrorMessage: shapOutcome.error,
+        submittedAtIso,
       });
       navigate('/results');
     } catch (err) {
-      const requestError = err as PredictionRequestError;
+      const requestError = err as ApiClientError;
       if (requestError?.kind === 'not-configured') {
         setApiFeedback({
           variant: 'info',
@@ -392,6 +446,31 @@ export function AssessmentPage() {
         className={styles.formLayout}
       >
         <fieldset className={`card ${styles.sectionFieldset}`}>
+          <legend className={styles.sectionLegend}>0. Select Trained Pipeline</legend>
+          <div className={styles.modelRadioRow}>
+            {MODEL_OPTIONS.map((option) => (
+              <label key={option.key} htmlFor={`model-${option.key}`} className={styles.radioCard}>
+                <input
+                  id={`model-${option.key}`}
+                  type="radio"
+                  name="model_key"
+                  value={option.key}
+                  checked={selectedModelKey === option.key}
+                  onChange={() => setSelectedModelKey(option.key as ModelKey)}
+                  className={styles.radioInput}
+                />
+                <span>
+                  <strong>{option.label}</strong>
+                  <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                    {option.subtitle}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className={`card ${styles.sectionFieldset}`}>
           <legend className={styles.sectionLegend}>1. Patient Demographics</legend>
           <div className={styles.fieldsGrid}>
             {DEMOGRAPHIC_KEYS.map((key) =>
@@ -413,6 +492,37 @@ export function AssessmentPage() {
             {PROTEIN_KEYS.map((key) => renderNumericField(key))}
           </div>
         </fieldset>
+
+        {authToken && patientsList.length > 0 ? (
+          <fieldset className={`card ${styles.sectionFieldset}`}>
+            <legend className={styles.sectionLegend}>
+              4. Optional: Save Assessment to Coded Patient History
+            </legend>
+            <div className={styles.fieldGroup}>
+              <label htmlFor="save-patient-select" className={styles.label}>
+                <span>Coded Patient Profile</span>
+                <span className={styles.unitTag}>optional</span>
+              </label>
+              <span id="save-patient-hint" className={styles.hint}>
+                Leave unselected to keep inputs in anonymous browser memory only.
+              </span>
+              <select
+                id="save-patient-select"
+                aria-describedby="save-patient-hint"
+                className={styles.input}
+                value={selectedPatientId}
+                onChange={(e) => setSelectedPatientId(e.target.value)}
+              >
+                <option value="">Anonymous memory-only session (do not save)</option>
+                {patientsList.map((pat) => (
+                  <option key={pat.id} value={String(pat.id)}>
+                    {pat.patient_code} — {pat.display_label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </fieldset>
+        ) : null}
 
         <div className={`card ${styles.submitBar}`}>
           <p className={styles.privacyReminder}>

@@ -15,8 +15,11 @@ npm run build
 # Static linter (oxlint)
 npm run lint
 
-# Automated unit tests for ILPD validation & API error handling
+# Automated unit tests for ILPD validation & API error handling (Node test runner)
 npm test
+
+# React component & routing UI tests (Vitest + React Testing Library + jsdom)
+npm run test:ui
 ```
 
 ---

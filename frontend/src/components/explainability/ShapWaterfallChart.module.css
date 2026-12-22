@@ -1,0 +1,157 @@
+.wrapper {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.caption {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+.caption code {
+  font-family: var(--font-mono);
+  background: var(--color-bg-subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: var(--color-navy-heading);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.swatch {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 2px;
+}
+
+.posSwatch {
+  background-color: #b42318;
+}
+
+.negSwatch {
+  background-color: var(--color-teal-primary);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 12rem) 1fr 5.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border-soft);
+}
+
+.featureMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.rankBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.75rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-navy-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.featureName {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-navy-heading);
+}
+
+.featureVal {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.divergingTrack {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  align-items: center;
+  block-size: 1.25rem;
+}
+
+.negHalf {
+  display: flex;
+  justify-content: flex-end;
+  block-size: 0.85rem;
+}
+
+.posHalf {
+  display: flex;
+  justify-content: flex-start;
+  block-size: 0.85rem;
+}
+
+.centerLine {
+  block-size: 1.35rem;
+  background-color: var(--color-border-input);
+}
+
+.negBar {
+  background-color: var(--color-teal-primary);
+  border-radius: 3px 0 0 3px;
+  min-inline-size: 2px;
+}
+
+.posBar {
+  background-color: #b42318;
+  border-radius: 0 3px 3px 0;
+  min-inline-size: 2px;
+}
+
+.valueLabel {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.posText {
+  color: #b42318;
+}
+
+.negText {
+  color: var(--color-teal-strong);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+
+  .divergingTrack {
+    grid-column: 1 / -1;
+  }
+}

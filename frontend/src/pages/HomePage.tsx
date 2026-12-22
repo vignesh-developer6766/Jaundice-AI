@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  BarChart3,
   ClipboardPlus,
   Cpu,
   Database,
   FileCheck2,
   FlaskConical,
+  Globe2,
   LayoutDashboard,
   ShieldCheck,
 } from 'lucide-react';
@@ -19,16 +21,20 @@ export function HomePage() {
         <div className={styles.heroContent}>
           <span className={styles.badge}>
             <FlaskConical size={16} aria-hidden="true" />
-            Experimental ML Research Application
+            Clinical Intelligence &amp; Research Platform
           </span>
           <h1 id="page-title" tabIndex={-1}>
-            Jaundice AI — ILPD Liver Disease Classification Interface
+            Jaundice AI — ILPD Risk, Explainable AI &amp; Global Mortality Analytics
           </h1>
           <p className={styles.lead}>
-            An educational and research web interface built around the Indian Liver Patient Dataset
-            (ILPD) and a scikit-learn Random Forest classification pipeline. Enter 10 standard
-            laboratory parameters to evaluate experimental Selector 1 / Selector 2 outputs once the
-            FastAPI inference service is connected.
+            An educational healthcare AI research platform built around the study{' '}
+            <em>
+              &ldquo;An AI-Driven Framework for Jaundice Severity and Patient Mortality Risk
+              Estimation&rdquo;
+            </em>
+            . Combines a hybrid soft-voting ML ensemble on the Indian Liver Patient Dataset (ILPD),
+            ExactExplainer SHAP attributions, and WHO Global Health Observatory liver mortality
+            analytics.
           </p>
           <div className={styles.ctaRow}>
             <Link to="/assessment" className="btn btn-primary">
@@ -36,9 +42,13 @@ export function HomePage() {
               Start Patient Assessment
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link to="/dashboard" className="btn btn-secondary">
+            <Link to="/analytics" className="btn btn-secondary">
+              <Globe2 size={18} aria-hidden="true" />
+              Explore Global Analytics
+            </Link>
+            <Link to="/dashboard" className="btn btn-subtle">
               <LayoutDashboard size={18} aria-hidden="true" />
-              Open Research Dashboard
+              Open Dashboard
             </Link>
           </div>
         </div>
@@ -46,48 +56,61 @@ export function HomePage() {
 
       <DisclaimerBanner />
 
-      <section aria-labelledby="workflow-heading" className={styles.section}>
-        <h2 id="workflow-heading">Application Workflow</h2>
+      <section aria-labelledby="modules-heading" className={styles.section}>
+        <h2 id="modules-heading">Three Core Platform Modules</h2>
         <div className={styles.gridThree}>
           <article className={`card ${styles.stepCard}`}>
-            <span className={styles.stepNumber}>Step 1</span>
-            <h3>Structured Lab Input</h3>
+            <span className={styles.stepNumber}>Module A</span>
+            <h3>Patient Risk Assessment</h3>
             <p>
-              Enter the 10 verified ILPD features (Age, Gender, TB, DB, Alkphos, Sgpt, Sgot, TP,
-              ALB, and A/G Ratio) with client-side numeric and range validation.
+              Enter 10 verified ILPD laboratory inputs and evaluate Logistic Regression, Random
+              Forest, XGBoost, or the CV ROC-AUC weighted Hybrid Soft-Voting Ensemble (experimental
+              Selector 1 / Selector 2 output).
             </p>
           </article>
 
           <article className={`card ${styles.stepCard}`}>
-            <span className={styles.stepNumber}>Step 2</span>
-            <h3>Pipeline Preprocessing</h3>
+            <span className={styles.stepNumber}>Module B</span>
+            <h3>Explainable AI (SHAP)</h3>
             <p>
-              The backend scikit-learn pipeline applies median numeric imputation, standard scaling,
-              and Gender one-hot encoding before running the trained Random Forest classifier.
+              Inspect ExactExplainer Shapley values in Selector-1 probability space showing how each
+              laboratory parameter shifted an individual prediction relative to the training
+              background baseline.
             </p>
           </article>
 
           <article className={`card ${styles.stepCard}`}>
-            <span className={styles.stepNumber}>Step 3</span>
-            <h3>Classification Output</h3>
+            <span className={styles.stepNumber}>Module C</span>
+            <h3>WHO Global Mortality Analytics</h3>
             <p>
-              Displays the exact ILPD class returned by FastAPI—Selector 1 (Liver Disease Class) or
-              Selector 2 (Non-Liver-Disease Class)—alongside the mandatory medical disclaimer.
+              Explore real WHO Global Health Observatory cirrhosis and chronic viral hepatitis
+              mortality rates across 180 countries, years (2000–2024), sex, and available age
+              brackets—strictly separate from patient inference.
             </p>
           </article>
         </div>
       </section>
 
       <section aria-labelledby="explore-heading" className={styles.section}>
-        <h2 id="explore-heading">Explore Project Documentation</h2>
+        <h2 id="explore-heading">Navigate Platform Sections</h2>
         <div className={styles.gridTwo}>
+          <Link to="/explainability" className={`card ${styles.navCard}`}>
+            <span className={styles.navCardIcon} aria-hidden="true">
+              <BarChart3 size={20} />
+            </span>
+            <div>
+              <h3>Explainable AI (SHAP)</h3>
+              <p>Review global feature rankings across 114 test cases and individual waterfalls.</p>
+            </div>
+          </Link>
+
           <Link to="/model" className={`card ${styles.navCard}`}>
             <span className={styles.navCardIcon} aria-hidden="true">
               <Cpu size={20} />
             </span>
             <div>
-              <h3>About the ML Model</h3>
-              <p>Review preprocessing steps, pipeline architecture, and observed notebook metrics.</p>
+              <h3>Model Performance &amp; Audit</h3>
+              <p>Inspect CV and test benchmarks alongside our paper confusion-matrix verification.</p>
             </div>
           </Link>
 
@@ -96,8 +119,8 @@ export function HomePage() {
               <Database size={20} />
             </span>
             <div>
-              <h3>Dataset &amp; Project Info</h3>
-              <p>Inspect UCI ILPD record counts, duplicate removal, and all 10 feature definitions.</p>
+              <h3>Dataset Provenance</h3>
+              <p>Inspect UCI ILPD preprocessing (583 → 570 rows) and WHO GHO data terms.</p>
             </div>
           </Link>
 
@@ -107,7 +130,7 @@ export function HomePage() {
             </span>
             <div>
               <h3>Prediction Results</h3>
-              <p>Inspect your active session classification output and submitted feature summary.</p>
+              <p>View current session Selector classification, probability note, and SHAP drivers.</p>
             </div>
           </Link>
 
@@ -117,7 +140,7 @@ export function HomePage() {
             </span>
             <div>
               <h3>Disclaimer &amp; Privacy</h3>
-              <p>Read scientific limitations, zero-storage guarantees, and data handling rules.</p>
+              <p>Scientific boundaries, ILPD vs severity limits, and zero-storage policy.</p>
             </div>
           </Link>
         </div>

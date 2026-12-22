@@ -1,6 +1,17 @@
 scikit-learn==1.6.1
+imbalanced-learn==0.14.2
+xgboost-cpu==3.4.1
+shap==0.54.1
+matplotlib==3.11.2
 pandas==2.2.3
 numpy==2.4.6
 joblib==1.6.0
 fastapi
 uvicorn[standard]
+sqlalchemy>=2.0
+alembic
+psycopg2-binary
+pyjwt
+reportlab
+pillow
+python-multipart

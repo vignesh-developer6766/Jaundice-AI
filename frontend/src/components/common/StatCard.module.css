@@ -33,6 +33,7 @@
   font-weight: 700;
   color: var(--color-navy-heading);
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .detail {

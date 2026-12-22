@@ -98,6 +98,35 @@ export function DatasetPage() {
           </table>
         </div>
       </section>
+
+      <article className={`card ${styles.cardBlock}`}>
+        <h2>Module C Public-Health Datasets (WHO GHO)</h2>
+        <p className={styles.bodyText}>
+          Global mortality dashboards are powered strictly by open World Health Organization Global
+          Health Observatory (<strong>WHO Open Data / CC BY 4.0 IGO</strong>) tables stored in{' '}
+          <code>data/public_health/processed/</code> and completely separated from ILPD patient
+          classification:
+        </p>
+        <ul className={styles.list}>
+          <li>
+            <strong>SA_0000001457 (2019 Cirrhosis):</strong> Age-standardized liver cirrhosis death
+            rates per 100,000 across 180 countries, 3 sexes, and 2 age groups (<code>15+ years</code>
+            , <code>All ages</code>).
+          </li>
+          <li>
+            <strong>SA_0000001457_ARCHIVED (2000–2005, 2012):</strong> Archived 15+ cirrhosis trend
+            series across 107 countries (35 missing numeric entries dropped transparently).
+          </li>
+          <li>
+            <strong>HEPATITIS_DEATHS_RATE (2015–2024):</strong> Chronic hepatitis B and C death
+            rates per 100,000 across Global, WHO Regions, and reporting countries.
+          </li>
+          <li>
+            <strong>HEPATITIS_HBV_DEATHS_NUM (2022):</strong> Absolute chronic HBV deaths across
+            159 reporting countries.
+          </li>
+        </ul>
+      </article>
     </div>
   );
 }
