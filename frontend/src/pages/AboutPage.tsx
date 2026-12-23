@@ -33,8 +33,7 @@ export function AboutPage() {
           <ul className={styles.list}>
             <li>
               <strong>Module A (ML Classification):</strong> Logistic Regression, Random Forest,
-              XGBoost, and a CV ROC-AUC weighted Soft-Voting Ensemble trained cleanly with
-              leakage-free fold-wise SMOTE.
+              XGBoost, stacking, and a CV ROC-AUC weighted Soft-Voting Ensemble trained with              leakage-free fold-wise SMOTE.
             </li>
             <li>
               <strong>Module B (Explainable AI):</strong> ExactExplainer Shapley values in

@@ -70,7 +70,7 @@ export function DashboardPage() {
     return () => controller.abort();
   }, []);
 
-  const activeVersion = v1Health?.model_version ?? metrics?.model_version ?? '2.0.0-hybrid-research';
+  const activeVersion = v1Health?.model_version ?? metrics?.model_version ?? 'Unknown — artifacts unavailable';
   const loadedResearchCount = v1Health
     ? Object.values(v1Health.research_models_loaded).filter(Boolean).length
     : 0;
@@ -78,7 +78,7 @@ export function DashboardPage() {
   const healthHeading = isCheckingHealth
     ? 'Checking FastAPI Backend...'
     : v1Health?.status === 'Healthy'
-      ? `Healthy — ${loadedResearchCount}/4 Models + SHAP + WHO Ready`
+      ? `Healthy — ${loadedResearchCount}/5 Models + SHAP + WHO Ready`
       : backendHealth.state === 'healthy'
         ? 'Legacy Baseline API Ready'
         : backendHealth.state === 'model-unavailable'
@@ -140,7 +140,7 @@ export function DashboardPage() {
                 ? `${whoOverview.total_cirrhosis_countries_2019}`
                 : isLoadingExtras
                   ? '...'
-                  : '180'
+                  : '—'
             }
             detail={
               whoOverview

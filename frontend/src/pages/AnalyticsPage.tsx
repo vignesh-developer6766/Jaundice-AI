@@ -39,6 +39,7 @@ export function AnalyticsPage() {
     'hepatitis'
   );
   const [trendScope, setTrendScope] = useState<'GLOBAL' | 'REGION'>('REGION');
+  const [trendYear, setTrendYear] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [loading, setLoading] = useState<boolean>(isApiConfigured());
@@ -66,8 +67,14 @@ export function AnalyticsPage() {
           {
             indicator: trendIndicator,
             spatial_type: trendScope,
+            spatial_code:
+              /^[A-Za-z]{3}$/.test(searchQuery.trim())
+                ? searchQuery.trim().toUpperCase()
+                : undefined,
             region: regionFilter || undefined,
             sex: sexFilter,
+            start_year: trendYear ? Number(trendYear) : undefined,
+            end_year: trendYear ? Number(trendYear) : undefined,
           },
           signal
         ),
@@ -76,7 +83,7 @@ export function AnalyticsPage() {
       ]);
       return { ov, co, tr, ag, ge };
     },
-    [regionFilter, sexFilter, ageFilter, searchQuery, trendIndicator, trendScope]
+    [regionFilter, sexFilter, ageFilter, searchQuery, trendIndicator, trendScope, trendYear]
   );
 
   const loadAnalytics = useCallback(async () => {
@@ -257,12 +264,34 @@ export function AnalyticsPage() {
               id="ph-trend-ind"
               className={styles.controlInput}
               value={trendIndicator}
-              onChange={(e) =>
-                setTrendIndicator(e.target.value as 'hepatitis' | 'cirrhosis_archive')
-              }
+              onChange={(e) => {
+                setTrendIndicator(e.target.value as 'hepatitis' | 'cirrhosis_archive');
+                setTrendYear('');
+              }}
             >
               <option value="hepatitis">Chronic Hepatitis Rate (2015–2024)</option>
               <option value="cirrhosis_archive">Archived Cirrhosis Rate (2000–2012)</option>
+            </select>
+          </div>
+
+          <div className={styles.filterField}>
+            <label htmlFor="ph-trend-year" className={styles.filterLabel}>
+              Trend Year
+            </label>
+            <select
+              id="ph-trend-year"
+              className={styles.controlInput}
+              value={trendYear}
+              onChange={(e) => setTrendYear(e.target.value)}
+            >
+              <option value="">All Available Years</option>
+              {trendIndicator === 'hepatitis'
+                ? Array.from({ length: 10 }, (_, index) => 2015 + index).map((year) => (
+                    <option key={year} value={year}>{year}</option>
+                  ))
+                : [2000, 2001, 2002, 2003, 2004, 2005, 2012].map((year) => (
+                    <option key={year} value={year}>{year}</option>
+                  ))}
             </select>
           </div>
 

@@ -15,6 +15,7 @@ class V1HealthResponse(BaseModel):
     api_version: str
     baseline_model_loaded: bool
     research_models_loaded: dict[str, bool]
+    selected_model_key: str | None = None
     model_version: str
     shap_ready: bool
     analytics_data_available: bool
@@ -36,7 +37,7 @@ class V1PredictionResponse(BaseModel):
     probability_note: str
     experimental_risk_band: str = Field(
         ...,
-        description="Uncalibrated ILPD probability band (Low < 0.40, Moderate 0.40-0.69, High >= 0.70); NOT clinical severity.",
+        description="Training-only out-of-fold probability band; NOT clinical severity.",
     )
     band_methodology_note: str
     model_key: str

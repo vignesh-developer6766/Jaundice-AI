@@ -31,13 +31,20 @@ BAND_METHODOLOGY_NOTE = (
 )
 
 
-def classify_experimental_band(class_1_prob: float) -> str:
+def classify_experimental_band(
+    class_1_prob: float,
+    low_moderate: float = 0.4,
+    moderate_high: float = 0.7,
+) -> str:
     """Assign transparent experimental probability band without clinical severity claims."""
-    if class_1_prob < 0.40:
-        return "Low Experimental Probability Band (< 0.40)"
-    if class_1_prob < 0.70:
-        return "Moderate Experimental Probability Band (0.40–0.69)"
-    return "High Experimental Probability Band (>= 0.70)"
+    if class_1_prob < low_moderate:
+        return f"Low Experimental Probability Band (< {low_moderate:.3f})"
+    if class_1_prob < moderate_high:
+        return (
+            f"Moderate Experimental Probability Band "
+            f"({low_moderate:.3f}–<{moderate_high:.3f})"
+        )
+    return f"High Experimental Probability Band (>= {moderate_high:.3f})"
 
 
 class ModelUnavailableError(RuntimeError):
@@ -53,10 +60,11 @@ class PredictionService:
     def predict(
         self,
         patient: PatientInput,
-        model_key: ModelKey = "hybrid_ensemble",
+        model_key: ModelKey | None = None,
     ) -> V1PredictionResponse:
         """Run verified pipeline inference and return class, probability, and exact inputs."""
         started = time.perf_counter()
+        model_key = model_key or self.registry.selected_model_key
         pipeline = self.registry.get_model(model_key)
         if pipeline is None:
             monitoring_service.record_error()
@@ -65,13 +73,12 @@ class PredictionService:
             )
 
         patient_df = patient.to_ilpd_dataframe()
-        binary_pred = int(pipeline.predict(patient_df)[0])
-        if binary_pred not in (0, 1):
-            monitoring_service.record_error()
-            raise RuntimeError("Unexpected prediction class outside binary encoding.")
-
         class_1_idx = list(pipeline.classes_).index(1)
         class_1_prob = float(pipeline.predict_proba(patient_df)[0, class_1_idx])
+        thresholds = self.registry.get_thresholds(model_key)
+        binary_pred = int(class_1_prob >= thresholds["decision"])
+        low_cut = thresholds["low_moderate"]
+        high_cut = thresholds["moderate_high"]
 
         if binary_pred == 1:
             predicted_class = 1
@@ -89,8 +96,16 @@ class PredictionService:
             class_label=class_label,
             class_1_probability=round(class_1_prob, 4),
             probability_note=PROBABILITY_NOTE,
-            experimental_risk_band=classify_experimental_band(class_1_prob),
-            band_methodology_note=BAND_METHODOLOGY_NOTE,
+            experimental_risk_band=classify_experimental_band(
+                class_1_prob,
+                low_moderate=low_cut,
+                moderate_high=high_cut,
+            ),
+            band_methodology_note=(
+                f"{self.registry.threshold_method(model_key)} Current bands: Low < "
+                f"{low_cut:.3f}, Moderate {low_cut:.3f}–<{high_cut:.3f}, High >= "
+                f"{high_cut:.3f}. These are not clinical severity or mortality categories."
+            ),
             model_key=model_key,
             model_version=self.registry.model_version(),
             prediction_timestamp=datetime.now(timezone.utc).isoformat(),

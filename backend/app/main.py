@@ -11,6 +11,7 @@ from backend.app.api.admin import router as admin_router
 from backend.app.api.analytics import router as analytics_router
 from backend.app.api.assistant import router as assistant_router
 from backend.app.api.auth import router as auth_router
+from backend.app.api.compatibility import router as compatibility_router
 from backend.app.api.explainability import router as explainability_router
 from backend.app.api.eye_analysis import router as eye_router
 from backend.app.api.health import router as health_router
@@ -23,10 +24,13 @@ from backend.app.database.session import get_session_factory, init_db, seed_mode
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
+    from backend.app.services.model_loader import get_model_registry
+
+    registry = get_model_registry()
     init_db()
     factory = get_session_factory()
     with factory() as db:
-        seed_model_versions(db)
+        seed_model_versions(db, active_model_key=registry.selected_model_key)
     yield
 
 
@@ -52,6 +56,7 @@ def create_app() -> FastAPI:
     )
 
     application.include_router(health_router)
+    application.include_router(compatibility_router)
     application.include_router(auth_router)
     application.include_router(patients_router)
     application.include_router(prediction_router)

@@ -1,7 +1,7 @@
-"""Hybrid Soft-Voting Ensemble builder and 5-fold CV evaluator for Jaundice AI.
+"""Hybrid Soft-Voting Ensemble builder and repeated-CV evaluator for Jaundice AI.
 
 Combines Logistic Regression, Random Forest, and XGBoost using weights proportional
-to their 5-fold CV ROC-AUC scores computed strictly on the 80% training split.
+to repeated-CV ROC-AUC scores computed strictly on the 80% training split.
 """
 
 import json
@@ -12,7 +12,6 @@ from typing import Any
 import joblib
 from sklearn.ensemble import RandomForestClassifier, VotingClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold, cross_validate
 from xgboost import XGBClassifier
 
 from ml.src.preprocessing import (
@@ -25,6 +24,15 @@ from ml.src.preprocessing import (
     split_ilpd_train_test,
 )
 from ml.src.train_models import ARTIFACTS_METRICS_DIR, ARTIFACTS_MODELS_DIR, ROOT_DIR
+from ml.src.validation import (
+    BOOTSTRAP_RESAMPLES,
+    bootstrap_confidence_intervals,
+    calibration_bins,
+    probability_metrics,
+    repeated_oof_validation,
+    select_balanced_accuracy_threshold,
+    select_probability_band_cut_points,
+)
 
 PAPER_REPORTED_WEIGHTS = {
     "logistic_regression": 0.34,
@@ -79,7 +87,7 @@ def compute_cv_roc_auc_weights(
 def build_and_train_hybrid_ensemble(
     random_state: int = RANDOM_STATE,
 ) -> dict[str, Any]:
-    """Build, 5-fold CV evaluate, and fit the Hybrid Soft-Voting Ensemble on X_train."""
+    """Repeated-CV evaluate and fit the Hybrid Soft-Voting Ensemble on X_train."""
     weight_info = compute_cv_roc_auc_weights()
     params = weight_info["best_params"]
     weights_list = [
@@ -118,34 +126,26 @@ def build_and_train_hybrid_ensemble(
     X_train, _, y_train, _ = split_ilpd_train_test(clean_df, random_state=random_state)
     y_train_bin = encode_binary_target(y_train)
 
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
-    scoring = {
-        "roc_auc": "roc_auc",
-        "accuracy": "accuracy",
-        "precision": "precision",
-        "recall": "recall",
-        "f1": "f1",
-    }
-
     t0 = time.perf_counter()
-    cv_scores = cross_validate(
+    repeated_cv = repeated_oof_validation(
         ensemble_pipeline,
         X_train,
-        y_train_bin,
-        cv=cv,
-        scoring=scoring,
-        n_jobs=-1,
+        y_train_bin.to_numpy(),
+        random_state=random_state,
     )
     ensemble_pipeline.fit(X_train, y_train_bin)
     elapsed_seconds = round(time.perf_counter() - t0, 4)
-
-    cv_summary = {
-        metric: {
-            "mean": round(float(cv_scores[f"test_{metric}"].mean()), 4),
-            "std": round(float(cv_scores[f"test_{metric}"].std()), 4),
-        }
-        for metric in scoring
-    }
+    oof_probability = repeated_cv["oof_probabilities"]
+    decision_threshold = select_balanced_accuracy_threshold(y_train_bin.to_numpy(), oof_probability)
+    band_cut_points = select_probability_band_cut_points(oof_probability)
+    oof_metrics = probability_metrics(y_train_bin.to_numpy(), oof_probability, decision_threshold)
+    oof_metrics["confidence_intervals_95"] = bootstrap_confidence_intervals(
+        y_train_bin.to_numpy(),
+        oof_probability,
+        decision_threshold,
+        n_resamples=BOOTSTRAP_RESAMPLES,
+        random_state=random_state,
+    )
 
     ARTIFACTS_MODELS_DIR.mkdir(parents=True, exist_ok=True)
     ARTIFACTS_METRICS_DIR.mkdir(parents=True, exist_ok=True)
@@ -162,14 +162,32 @@ def build_and_train_hybrid_ensemble(
         "cv_folds": 5,
         "use_smote_in_folds": True,
         "random_state": random_state,
-        "weights_method": "Normalized 5-fold CV ROC-AUC proportional weights",
+        "weights_method": "Normalized repeated stratified CV mean ROC-AUC proportional weights",
         "weights_used": weight_info["exact_weights"],
         "rounded_2dp_weights": weight_info["rounded_2dp_weights"],
         "paper_reported_weights": weight_info["paper_reported_weights"],
         "matches_paper_rounded_2dp": weight_info["matches_paper_rounded_2dp"],
         "component_cv_roc_auc": weight_info["cv_roc_auc_scores"],
         "training_and_cv_seconds": elapsed_seconds,
-        "cv_metrics": cv_summary,
+        "repeated_cv": {
+            "method": "RepeatedStratifiedKFold",
+            "n_splits": repeated_cv["n_splits"],
+            "n_repeats": repeated_cv["n_repeats"],
+            "fold_count": repeated_cv["fold_count"],
+            "metrics_at_default_threshold_0_5": repeated_cv["fold_metrics"],
+        },
+        "cv_metrics": repeated_cv["fold_metrics"],
+        "oof_metrics": oof_metrics,
+        "thresholds": {
+            "decision": decision_threshold,
+            "decision_selection": "Maximum balanced accuracy on repeated out-of-fold training probabilities",
+            "probability_bands": band_cut_points,
+            "probability_band_selection": (
+                "Empirical one-third and two-third quantile boundaries from repeated "
+                "out-of-fold training probabilities; experimental, not clinical cutoffs"
+            ),
+        },
+        "calibration_bins": calibration_bins(y_train_bin.to_numpy(), oof_probability),
         "artifact_path": str(model_path.relative_to(ROOT_DIR)).replace("\\", "/"),
     }
 

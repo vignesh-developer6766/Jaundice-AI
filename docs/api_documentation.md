@@ -1,16 +1,19 @@
 # Jaundice AI — Backend API Documentation
 
-> **Unified Service Entrypoints:** Both `uvicorn app.main:app` (used by Render deployment and legacy clients) and `uvicorn backend.app.main:app` mount all `v1` modules (`health`, `auth`, `patients`, `predict`, `explain`, `analytics`, `reports`, `eye-analysis`, `assistant`, `admin`). Legacy `/`, `/health`, and prediction-only `/predict` routes remain preserved on [app/main.py](file:///d:/Jaundice-AI/app/main.py).
+> **Unified Service Entrypoints:** Both `uvicorn app.main:app` (used by Render deployment) and `uvicorn backend.app.main:app` mount the same FastAPI routers. The unversioned `/health`, `/model-info`, `/predict`, `/countries`, and `/mortality` routes provide the compact blueprint API; `/api/v1/*` remains available for the full application.
 
 ---
 
-## 1. Legacy ILPD Routes ([app/main.py](file:///d:/Jaundice-AI/app/main.py))
+## 1. Unversioned Blueprint Routes
 
 | Method | Path | Purpose | Notes |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/` | Welcome & version banner | Returns service metadata (`Jaundice AI`) |
-| `GET` | `/health` | Legacy readiness check | Checks baseline `models/liver_disease_pipeline.pkl` |
-| `POST` | `/predict` | Prediction-only ILPD endpoint | Preserved unchanged (`prediction`, `result`, `message`) |
+| `GET` | `/health` | Deployment readiness check | Reports selected model and WHO analytics availability |
+| `GET` | `/model-info` | Selected model provenance | Returns the CV-selected key, thresholds, available CV/test metrics, and limitations |
+| `POST` | `/predict` | Individual screening estimate | Validates 10 ILPD features, uses the selected model and decision threshold, and returns a disclaimer |
+| `GET` | `/countries` | 2019 cirrhosis country ranking | Supports country, year, age-group, and sex filters; other ranking years return `422` |
+| `GET` | `/mortality` | Source-separated mortality observations | Supports year, ISO-3 country, age-group, and sex filters; does not combine incompatible indicators |
 
 ---
 
@@ -18,8 +21,8 @@
 
 | Method | Path | Purpose | Key Behavior |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/health` | Unified readiness check | Reports `Healthy`/`Degraded`, baseline + 4 research models, SHAP & WHO GHO data status |
-| `POST` | `/api/v1/predict` | Experimental ILPD classification (`model_key` query param) | Accepts 10 ILPD features (`PatientInput`), returns `predicted_class`, `class_label`, `class_1_probability`, `experimental_probability_band` (`Low`/`Moderate`/`High`), exact `submitted_inputs`, and scientific disclaimer |
+| `GET` | `/api/v1/health` | Unified readiness check | Reports `Healthy`/`Degraded`, baseline and research model statuses, selected model key, SHAP & WHO GHO data status |
+| `POST` | `/api/v1/predict` | Experimental ILPD classification | Accepts 10 ILPD features (`PatientInput`); `model_key` is an optional override, otherwise the CV-selected model is used |
 | `GET` | `/api/v1/models/metrics` | Verified CV & test metrics + paper audit | Serves verified `model_metadata.json` metrics, ensemble weights, and confusion-matrix audit |
 | `GET` | `/api/v1/models/status` | Live monitoring telemetry | Reports loaded pipelines, active model version, prediction count, error count, avg latency, DB connection status, and honest drift status |
 | `POST` | `/api/v1/explain` | Individual patient SHAP waterfall | Computes `ExactExplainer` values in Selector-1 probability space summed to the 10 raw ILPD features |

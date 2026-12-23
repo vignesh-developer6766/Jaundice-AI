@@ -1,10 +1,9 @@
-ucimlrepo
+ucimlrepo==0.0.7
 scikit-learn==1.6.1
-xgboost
-shap
-imbalanced-learn
+imbalanced-learn==0.14.2
+xgboost-cpu==3.4.1
+shap==0.54.1
 pandas==2.2.3
 numpy==2.4.6
 joblib==1.6.0
-matplotlib
-seaborn
+matplotlib==3.11.2

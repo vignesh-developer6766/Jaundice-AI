@@ -27,6 +27,8 @@ from backend.app.schemas.analytics_schema import (
     CountryComparisonRow,
     GenderAggregate,
     GenderAnalyticsResponse,
+    MortalityRecord,
+    MortalityResponse,
     MortalityTrendsResponse,
     TrendPoint,
 )
@@ -320,6 +322,149 @@ class PublicHealthAnalyticsService:
 
         raise AnalyticsValidationError(
             f"Unsupported indicator '{indicator}'. Expected 'hepatitis' or 'cirrhosis_archive'."
+        )
+
+    def get_mortality_records(
+        self,
+        *,
+        country: str | None = None,
+        year: int,
+        age_group: str = "All ages",
+        sex: str = "Both Sexes",
+    ) -> MortalityResponse:
+        """Return distinct source observations without combining incompatible indicators."""
+        data = self._data()
+        if sex not in {"Both Sexes", "Male", "Female"}:
+            raise AnalyticsValidationError("sex must be Both Sexes, Male, or Female.")
+        if age_group not in {"All ages", "15+ years"}:
+            raise AnalyticsValidationError("age_group must be All ages or 15+ years.")
+        country_code = country.upper() if country else None
+        if country_code and (len(country_code) != 3 or not country_code.isalpha()):
+            raise AnalyticsValidationError("country must be a three-letter ISO-3 code.")
+
+        records: list[MortalityRecord] = []
+        unavailable: list[str] = []
+        c19_meta = data.metadata["datasets"]["cirrhosis_2019"]
+        archive_meta = data.metadata["datasets"]["cirrhosis_historical_archive"]
+        hepatitis_meta = data.metadata["datasets"]["hepatitis_mortality_trends"]
+        hbv_meta = data.metadata["datasets"]["hbv_deaths_2022"]
+
+        if year == 2019:
+            subset = data.cirrhosis_2019[
+                (data.cirrhosis_2019["year"] == year)
+                & (data.cirrhosis_2019["sex"] == sex)
+                & (data.cirrhosis_2019["age_group"] == age_group)
+            ]
+            if country_code:
+                subset = subset[subset["country_code"] == country_code]
+            records.extend(
+                MortalityRecord(
+                    indicator_code=c19_meta["indicator_code"],
+                    indicator_title=c19_meta["title"],
+                    country_code=str(row["country_code"]),
+                    country_name=str(row["country_name"]),
+                    region=str(row["region"]),
+                    year=year,
+                    sex=sex,
+                    age_group=age_group,
+                    value=float(row["rate_per_100k"]),
+                    unit=c19_meta["unit"],
+                )
+                for _, row in subset.iterrows()
+            )
+        elif year in set(archive_meta["years"]):
+            subset = data.cirrhosis_archive[
+                (data.cirrhosis_archive["year"] == year)
+                & (data.cirrhosis_archive["sex"] == sex)
+            ]
+            if country_code:
+                subset = subset[subset["country_code"] == country_code]
+            records.extend(
+                MortalityRecord(
+                    indicator_code=archive_meta["indicator_code"],
+                    indicator_title=archive_meta["title"],
+                    country_code=str(row["country_code"]),
+                    country_name=str(row["country_name"]),
+                    region=str(row["region"]),
+                    year=year,
+                    sex=sex,
+                    value=float(row["rate_per_100k"]),
+                    unit=archive_meta["unit"],
+                )
+                for _, row in subset.iterrows()
+                if pd.notna(row["rate_per_100k"])
+            )
+            unavailable.append(
+                "The archived cirrhosis series does not publish age-group breakdowns."
+            )
+        elif year not in hepatitis_meta["years"]:
+            unavailable.append(f"No selected WHO mortality dataset covers year {year}.")
+
+        if year in hepatitis_meta["years"]:
+            if sex == "Both Sexes" and age_group == "All ages":
+                subset = data.hepatitis_trends[
+                    (data.hepatitis_trends["year"] == year)
+                    & (data.hepatitis_trends["spatial_type"] == "COUNTRY")
+                ]
+                if country_code:
+                    subset = subset[subset["spatial_code"] == country_code]
+                records.extend(
+                    MortalityRecord(
+                        indicator_code=hepatitis_meta["indicator_code"],
+                        indicator_title=hepatitis_meta["title"],
+                        country_code=str(row["spatial_code"]),
+                        country_name=str(row["spatial_name"]),
+                        region="",
+                        year=year,
+                        value=float(row["rate_per_100k"]),
+                        unit=hepatitis_meta["unit"],
+                    )
+                    for _, row in subset.iterrows()
+                )
+            else:
+                unavailable.append(
+                    "The hepatitis mortality-rate indicator is not stratified by sex or age group."
+                )
+
+        if year == 2022:
+            if sex == "Both Sexes" and age_group == "All ages":
+                subset = data.hbv_2022.copy()
+                if country_code:
+                    subset = subset[subset["country_code"] == country_code]
+                records.extend(
+                    MortalityRecord(
+                        indicator_code=hbv_meta["indicator_code"],
+                        indicator_title=hbv_meta["title"],
+                        country_code=str(row["country_code"]),
+                        country_name=str(row["country_name"]),
+                        region=str(row["region"]),
+                        year=year,
+                        value=float(row["deaths"]),
+                        unit=hbv_meta["unit"],
+                    )
+                    for _, row in subset.iterrows()
+                )
+            else:
+                unavailable.append(
+                    "Absolute HBV death counts are not stratified by sex or age group."
+                )
+
+        if country_code and records and not any(
+            item.country_code == country_code for item in records
+        ):
+            raise AnalyticsNotFoundError(f"No mortality observations found for country '{country_code}'.")
+        records.sort(key=lambda item: (item.country_code, item.indicator_code))
+        return MortalityResponse(
+            source=data.metadata.get("source", SOURCE_ATTRIBUTION),
+            requested_filters={
+                "country": country_code,
+                "year": year,
+                "age_group": age_group,
+                "sex": sex,
+            },
+            available_indicators=sorted({item.indicator_code for item in records}),
+            unavailable_note=" ".join(unavailable),
+            records=records,
         )
 
     def _hepatitis_trends(

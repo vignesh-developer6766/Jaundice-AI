@@ -1,6 +1,24 @@
 # Model Documentation — Jaundice AI
 
-> **Scientific Scope:** Models predict experimental ILPD binary classes (`Selector 1` = Liver patient, `Selector 2` = Non-liver patient). Held-out test metrics are withheld until Phase 7 final evaluation so model selection relies strictly on 5-fold cross-validation over the 456 training rows.
+> **Scientific Scope:** Models predict experimental ILPD binary classes (`Selector 1` = Liver patient, `Selector 2` = Non-liver patient). Model and threshold selection use repeated stratified cross-validation over the 456 training rows; held-out test metrics are generated only after selection.
+
+> **Phase 2 methodology update:** Training code now evaluates tuned candidates with repeated stratified 5-fold CV (3 repeats), selects the decision threshold and experimental probability-band boundaries from repeated out-of-fold training probabilities, reports the requested classification/probability metrics with stratified bootstrap 95% CIs, and compares an always-positive baseline and stacking model. The checked-in model/metrics/SHAP artifacts predate this update; they are legacy results and must not be presented as outputs of the current code. Regenerate artifacts in Linux before deployment or quoting current model results.
+
+### Phase 2 training and evaluation sequence
+
+Run in Codespaces or another supported Linux environment after installing the pinned ML requirements:
+
+```bash
+python -m ml.src.train_models --model logistic_regression
+python -m ml.src.train_models --model random_forest
+python -m ml.src.train_models --model xgboost
+python -m ml.src.ensemble
+python -m ml.src.stacking
+python -m ml.src.evaluate
+python -m ml.src.explain
+```
+
+The test split is used only by the evaluation and final SHAP-artifact steps. `selected_model.json` records which trained candidate won by repeated-CV mean ROC-AUC and its OOF-derived thresholds; it does not select on test performance. Per-model `*_cv.json` files record repeated-CV summaries, and `metrics.json` plus `evaluation_results.json` record the final comparison.
 
 ---
 

@@ -55,7 +55,11 @@ class MonitoringService:
                 else 0.0
             )
             return {
-                "status": "Operational" if registry.get_model("hybrid_ensemble") is not None else "Degraded",
+                "status": (
+                    "Operational"
+                    if registry.get_model(registry.selected_model_key) is not None
+                    else "Degraded"
+                ),
                 "active_model_version": registry.model_version(),
                 "loaded_models": registry.research_model_status(),
                 "baseline_model_loaded": registry.baseline_model is not None,

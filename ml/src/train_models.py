@@ -12,7 +12,6 @@ import time
 from typing import Any
 
 import joblib
-import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
@@ -26,6 +25,15 @@ from ml.src.preprocessing import (
     encode_binary_target,
     load_raw_ilpd,
     split_ilpd_train_test,
+)
+from ml.src.validation import (
+    BOOTSTRAP_RESAMPLES,
+    bootstrap_confidence_intervals,
+    calibration_bins,
+    probability_metrics,
+    repeated_oof_validation,
+    select_balanced_accuracy_threshold,
+    select_probability_band_cut_points,
 )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -116,17 +124,24 @@ def train_and_tune_model(
 
     start_time = time.perf_counter()
     search.fit(X_train, y_train_bin)
+    repeated_cv = repeated_oof_validation(
+        search.best_estimator_,
+        X_train,
+        y_train_bin.to_numpy(),
+        random_state=random_state,
+    )
+    oof_probability = repeated_cv["oof_probabilities"]
+    decision_threshold = select_balanced_accuracy_threshold(y_train_bin.to_numpy(), oof_probability)
+    band_cut_points = select_probability_band_cut_points(oof_probability)
+    oof_metrics = probability_metrics(y_train_bin.to_numpy(), oof_probability, decision_threshold)
+    oof_metrics["confidence_intervals_95"] = bootstrap_confidence_intervals(
+        y_train_bin.to_numpy(),
+        oof_probability,
+        decision_threshold,
+        n_resamples=BOOTSTRAP_RESAMPLES,
+        random_state=random_state,
+    )
     elapsed_seconds = round(time.perf_counter() - start_time, 4)
-
-    best_idx = int(search.best_index_)
-    cv_results = search.cv_results_
-    cv_summary = {
-        metric: {
-            "mean": round(float(cv_results[f"mean_test_{metric}"][best_idx]), 4),
-            "std": round(float(cv_results[f"std_test_{metric}"][best_idx]), 4),
-        }
-        for metric in scoring
-    }
 
     ARTIFACTS_MODELS_DIR.mkdir(parents=True, exist_ok=True)
     ARTIFACTS_METRICS_DIR.mkdir(parents=True, exist_ok=True)
@@ -144,8 +159,31 @@ def train_and_tune_model(
         "use_smote_in_folds": bool(spec["use_smote"]),
         "random_state": random_state,
         "best_params": search.best_params_,
+        "hyperparameter_search": {
+            "method": "5-fold StratifiedKFold GridSearchCV",
+            "selection_metric": "roc_auc",
+            "best_mean_roc_auc": round(float(search.best_score_), 6),
+        },
+        "repeated_cv": {
+            "method": "RepeatedStratifiedKFold",
+            "n_splits": repeated_cv["n_splits"],
+            "n_repeats": repeated_cv["n_repeats"],
+            "fold_count": repeated_cv["fold_count"],
+            "metrics_at_default_threshold_0_5": repeated_cv["fold_metrics"],
+        },
         "training_seconds": elapsed_seconds,
-        "cv_metrics": cv_summary,
+        "cv_metrics": repeated_cv["fold_metrics"],
+        "oof_metrics": oof_metrics,
+        "thresholds": {
+            "decision": decision_threshold,
+            "decision_selection": "Maximum balanced accuracy on repeated out-of-fold training probabilities",
+            "probability_bands": band_cut_points,
+            "probability_band_selection": (
+                "Empirical one-third and two-third quantile boundaries from repeated "
+                "out-of-fold training probabilities; experimental, not clinical cutoffs"
+            ),
+        },
+        "calibration_bins": calibration_bins(y_train_bin.to_numpy(), oof_probability),
         "artifact_path": str(model_path.relative_to(ROOT_DIR)).replace("\\", "/"),
     }
 

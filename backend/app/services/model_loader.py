@@ -20,6 +20,7 @@ RESEARCH_MODEL_FILES = {
     "logistic_regression": "logistic_regression_pipeline.pkl",
     "random_forest": "random_forest_pipeline.pkl",
     "xgboost": "xgboost_pipeline.pkl",
+    "stacking": "stacking_pipeline.pkl",
 }
 
 
@@ -48,6 +49,29 @@ class ModelRegistry:
         self.model_metadata: dict[str, Any] | None = self._safe_load_json(
             self.ml_artifacts_dir / "metadata" / "model_metadata.json"
         )
+        self.selected_model_metadata: dict[str, Any] | None = self._safe_load_json(
+            self.ml_artifacts_dir / "metadata" / "selected_model.json"
+        )
+        if self.selected_model_metadata is None and self.model_metadata:
+            selected = self.model_metadata.get("selected_model")
+            if isinstance(selected, dict):
+                self.selected_model_metadata = selected
+        requested_model = (
+            self.selected_model_metadata.get("model_key")
+            if self.selected_model_metadata
+            else None
+        )
+        self.selected_model_key = (
+            requested_model
+            if requested_model in self.research_models
+            else "hybrid_ensemble"
+        )
+        self.model_cv_reports = {
+            key: self._safe_load_json(
+                self.ml_artifacts_dir / "metrics" / f"{key}_cv.json"
+            )
+            for key in RESEARCH_MODEL_FILES
+        }
         self.evaluation_results: dict[str, Any] | None = self._safe_load_json(
             self.ml_artifacts_dir / "metrics" / "evaluation_results.json"
         )
@@ -91,9 +115,39 @@ class ModelRegistry:
             logger.exception("Failed to read numpy background artifact.")
             return None
 
-    def get_model(self, model_key: str = "hybrid_ensemble") -> Any | None:
+    def get_model(self, model_key: str | None = None) -> Any | None:
         """Return loaded research pipeline for model_key, or None if unavailable."""
-        return self.research_models.get(model_key)
+        return self.research_models.get(model_key or self.selected_model_key)
+
+    def get_thresholds(self, model_key: str | None = None) -> dict[str, float]:
+        """Return OOF-derived thresholds or documented legacy defaults."""
+        key = model_key or self.selected_model_key
+        report = self.model_cv_reports.get(key) or {}
+        thresholds = report.get("thresholds", {})
+        if not thresholds and key == self.selected_model_key:
+            thresholds = (self.selected_model_metadata or {}).get("thresholds", {})
+        bands = thresholds.get("probability_bands", {})
+        return {
+            "decision": float(thresholds.get("decision", 0.5)),
+            "low_moderate": float(bands.get("low_moderate", 0.4)),
+            "moderate_high": float(bands.get("moderate_high", 0.7)),
+        }
+
+    def threshold_method(self, model_key: str | None = None) -> str:
+        """Describe whether thresholds came from OOF reports or legacy defaults."""
+        key = model_key or self.selected_model_key
+        report = self.model_cv_reports.get(key) or {}
+        thresholds = report.get("thresholds")
+        if not thresholds and key == self.selected_model_key:
+            thresholds = (self.selected_model_metadata or {}).get("thresholds")
+        if thresholds:
+            return str(
+                thresholds.get(
+                    "probability_band_selection",
+                    "Training-only repeated out-of-fold probability thresholds.",
+                )
+            )
+        return "Legacy fixed experimental bands; retrain the Phase 2 pipeline to replace them."
 
     def research_model_status(self) -> dict[str, bool]:
         """Boolean load status map for every research model."""
@@ -106,9 +160,9 @@ class ModelRegistry:
         return "2.0.0-hybrid-research"
 
     def shap_ready(self) -> bool:
-        """Return True when both hybrid ensemble and SHAP background matrix are loaded."""
+        """Return True when the selected pipeline and SHAP background are loaded."""
         return (
-            self.research_models.get("hybrid_ensemble") is not None
+            self.research_models.get(self.selected_model_key) is not None
             and self.shap_background is not None
         )
 

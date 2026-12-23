@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.database.session import Base
@@ -149,6 +149,43 @@ class GeneratedReport(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
     assessment: Mapped["Assessment"] = relationship(back_populates="reports")
+
+
+class MortalityStatistic(Base):
+    """Source-attributed population mortality observation imported into PostgreSQL."""
+
+    __tablename__ = "mortality_statistics"
+    __table_args__ = (
+        UniqueConstraint(
+            "indicator_code",
+            "country_code",
+            "year",
+            "sex",
+            "age_group",
+            "spatial_type",
+            "spatial_code",
+            name="uq_mortality_observation",
+        ),
+        Index("ix_mortality_lookup", "indicator_code", "country_code", "year", "sex", "age_group"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    indicator_code: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    indicator_title: Mapped[str] = mapped_column(String(255), nullable=False)
+    unit: Mapped[str] = mapped_column(String(160), nullable=False)
+    source: Mapped[str] = mapped_column(String(255), nullable=False)
+    download_date: Mapped[str] = mapped_column(String(32), nullable=False)
+    country_code: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    country_name: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    region: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    spatial_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    spatial_code: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    spatial_name: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    year: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
+    sex: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    age_group: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    value: Mapped[float] = mapped_column(Float, nullable=False)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
 
 class AuditLog(Base):

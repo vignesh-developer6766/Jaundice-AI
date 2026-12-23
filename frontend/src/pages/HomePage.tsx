@@ -63,9 +63,9 @@ export function HomePage() {
             <span className={styles.stepNumber}>Module A</span>
             <h3>Patient Risk Assessment</h3>
             <p>
-              Enter 10 verified ILPD laboratory inputs and evaluate Logistic Regression, Random
-              Forest, XGBoost, or the CV ROC-AUC weighted Hybrid Soft-Voting Ensemble (experimental
-              Selector 1 / Selector 2 output).
+              Enter 10 validated ILPD laboratory inputs and evaluate Logistic Regression, Random
+              Forest, XGBoost, stacking, or the CV ROC-AUC weighted Hybrid Soft-Voting Ensemble
+              (experimental Selector 1 / Selector 2 output).
             </p>
           </article>
 

@@ -36,6 +36,7 @@ EXPECTED_TABLES = {
     "predictions",
     "generated_reports",
     "audit_logs",
+    "mortality_statistics",
 }
 
 

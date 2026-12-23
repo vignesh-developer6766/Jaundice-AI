@@ -40,7 +40,7 @@ def test_patient_input_maps_all_10_ilpd_columns_without_shift():
     assert float(row["A/G Ratio"]) == 1.0
 
 
-def test_v1_predict_matches_direct_hybrid_ensemble_pipeline():
+def test_v1_predict_matches_direct_selected_pipeline():
     client = TestClient(root_app)
     res = client.post("/api/v1/predict", json=DISTINCT_SENTINEL_INPUT)
     assert res.status_code == 200
@@ -62,14 +62,14 @@ def test_v1_predict_matches_direct_hybrid_ensemble_pipeline():
     }
 
     registry = get_model_registry()
-    pipe = registry.get_model("hybrid_ensemble")
+    pipe = registry.get_model()
     assert pipe is not None
 
     df = PatientInput(**DISTINCT_SENTINEL_INPUT).to_ilpd_dataframe()
-    direct_bin = int(pipe.predict(df)[0])
-    expected_selector = 1 if direct_bin == 1 else 2
     class_1_idx = list(pipe.classes_).index(1)
     expected_prob = round(float(pipe.predict_proba(df)[0, class_1_idx]), 4)
+    threshold = registry.get_thresholds()["decision"]
+    expected_selector = 1 if expected_prob >= threshold else 2
 
     assert body["predicted_class"] == expected_selector
     assert body["class_1_probability"] == expected_prob

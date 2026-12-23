@@ -4,7 +4,8 @@ export type ModelKey =
   | 'hybrid_ensemble'
   | 'logistic_regression'
   | 'random_forest'
-  | 'xgboost';
+  | 'xgboost'
+  | 'stacking';
 
 export const MODEL_OPTIONS: ReadonlyArray<{
   key: ModelKey;
@@ -13,7 +14,7 @@ export const MODEL_OPTIONS: ReadonlyArray<{
 }> = [
   {
     key: 'hybrid_ensemble',
-    label: 'Hybrid Soft-Voting Ensemble (Default)',
+    label: 'Hybrid Soft-Voting Ensemble',
     subtitle: 'CV ROC-AUC weighted (LR 0.34, RF 0.33, XGB 0.33)',
   },
   {
@@ -31,6 +32,11 @@ export const MODEL_OPTIONS: ReadonlyArray<{
     label: 'XGBoost',
     subtitle: 'Gradient boosted trees classifier (learning_rate=0.03)',
   },
+  {
+    key: 'stacking',
+    label: 'Stacking',
+    subtitle: 'Stacked classifier comparison model',
+  },
 ];
 
 export interface V1HealthResponse {
@@ -39,6 +45,7 @@ export interface V1HealthResponse {
   api_version: string;
   baseline_model_loaded: boolean;
   research_models_loaded: Record<string, boolean>;
+  selected_model_key?: ModelKey;
   model_version: string;
   shap_ready: boolean;
   analytics_data_available: boolean;

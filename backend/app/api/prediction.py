@@ -27,9 +27,9 @@ router = APIRouter(prefix="/api/v1", tags=["Prediction & Models"])
 @router.post("/predict", response_model=V1PredictionResponse)
 def v1_predict(
     patient: PatientInput,
-    model_key: ModelKey = Query(
-        default="hybrid_ensemble",
-        description="Verified model pipeline: hybrid_ensemble, logistic_regression, random_forest, or xgboost.",
+    model_key: ModelKey | None = Query(
+        default=None,
+        description="Optional model override; defaults to the model selected by repeated CV.",
     ),
     registry: ModelRegistry = Depends(get_model_registry),
 ) -> V1PredictionResponse:

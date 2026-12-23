@@ -32,9 +32,9 @@ class ShapExplainabilityService:
 
     def explain_patient(self, patient: PatientInput) -> V1ExplainResponse:
         """Compute ExactExplainer SHAP contributions for a validated 10-feature input."""
-        hybrid_model = self.registry.get_model("hybrid_ensemble")
+        selected_model = self.registry.get_model()
         background = self.registry.shap_background
-        if hybrid_model is None or background is None:
+        if selected_model is None or background is None:
             raise ModelUnavailableError(
                 "SHAP explainer resources are currently unavailable."
             )
@@ -42,11 +42,16 @@ class ShapExplainabilityService:
         patient_df = patient.to_ilpd_dataframe()
         raw = explain_single_patient(
             patient_df,
-            pipeline=hybrid_model,
+            pipeline=selected_model,
             background_transformed=background,
         )
 
-        pred_selector = int(raw["predicted_selector"])
+        decision_threshold = self.registry.get_thresholds()["decision"]
+        pred_selector = (
+            1
+            if float(raw["predicted_class_1_probability"]) >= decision_threshold
+            else 2
+        )
         class_label = (
             "Liver Disease Class (Selector 1)"
             if pred_selector == 1

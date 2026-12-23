@@ -88,6 +88,31 @@ class MortalityTrendsResponse(BaseModel):
     series: list[TrendPoint]
 
 
+class MortalityRecord(BaseModel):
+    """One mortality statistic with its source indicator and dimensional coverage."""
+
+    indicator_code: str
+    indicator_title: str
+    country_code: str
+    country_name: str
+    region: str
+    year: int
+    sex: str | None = None
+    age_group: str | None = None
+    value: float
+    unit: str
+
+
+class MortalityResponse(BaseModel):
+    """Distinct WHO mortality observations matching requested filters."""
+
+    source: str
+    requested_filters: dict[str, str | int | None]
+    available_indicators: list[str]
+    unavailable_note: str
+    records: list[MortalityRecord]
+
+
 class AgeGroupAggregate(BaseModel):
     """Summary rate statistics across available WHO cirrhosis age groups."""
 

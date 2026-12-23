@@ -11,8 +11,8 @@ Jaundice AI is an end-to-end full-stack Machine Learning, Explainable AI (SHAP),
 Clinical liver function tests (`TB`, `DB`, `Alkphos`, `Sgpt`, `Sgot`, `TP`, `ALB`, `A/G Ratio`) alongside `Age` and `Gender` support evaluation of suspected hepatobiliary dysfunction. However, the public **Indian Liver Patient Dataset (ILPD)** provides binary group labels (`Selector 1` vs `Selector 2`) without jaundice severity grades or individual mortality outcomes.
 
 This application enforces strict scientific transparency across all implemented modules:
-1. **Patient LFT Risk Assessment (`Modules 1–3`):** Leakage-free preprocessing + fold-wise SMOTE across **Logistic Regression**, **Random Forest**, **XGBoost**, and a **CV ROC-AUC weighted Hybrid Soft-Voting Ensemble** (`hybrid_ensemble`), returning Selector class predictions alongside clearly labeled experimental non-diagnostic probability bands (`Low < 0.40`, `Moderate 0.40–0.69`, `High >= 0.70`).
-2. **Explainable AI (`Module 4`):** Exact Shapley attributions (`shap.ExactExplainer`) in Selector-1 probability space showing how each of the 10 raw markers contributes relative to the training baseline.
+1. **Patient LFT Risk Assessment (`Modules 1–3`):** Leakage-free preprocessing + fold-wise SMOTE across **Logistic Regression**, **Random Forest**, **XGBoost**, weighted soft voting, and a stacking comparison. The serving candidate is selected by repeated-CV ROC-AUC, with a constant-positive dummy baseline and out-of-fold-derived experimental probability bands.
+2. **Explainable AI (`Module 4`):** Model-agnostic exact Shapley attributions (`shap.ExactExplainer`) for the selected pipeline in Selector-1 probability space, showing how the 10 raw markers contribute relative to the training baseline.
 3. **Global Public-Health Mortality Analytics (`Module 5`):** Population-level cirrhosis and chronic viral hepatitis analytics sourced from official **World Health Organization Global Health Observatory (WHO GHO)** datasets—completely separate from individual patient predictions.
 4. **Experimental Eye Image (Sclera) Analysis (`Module 6`):** Validates uploaded eye image format, resolution, brightness, sharpness, and bright sclera ROI exclusion of the dark iris—explicitly reporting `trained_model_available: false` with zero fabricated CV diagnoses until a licensed clinical sclera dataset is curated ([ACQUISITION_AND_ANNOTATION_PLAN.md](file:///d:/Jaundice-AI/computer_vision/datasets/ACQUISITION_AND_ANNOTATION_PLAN.md)).
 5. **Authenticated Longitudinal Patient History (`Module 7`):** Optional researcher/clinician registration & JWT-protected RBAC coded-subject persistence (`SQLAlchemy` + `Alembic` over PostgreSQL/SQLite) with longitudinal trend charts and formula-injection-safe CSV export. Anonymous memory-only assessment remains supported without sign-in.
@@ -62,7 +62,7 @@ This application enforces strict scientific transparency across all implemented 
 ```text
 Jaundice-AI/
 ├── app/
-│   └── main.py                         # Primary FastAPI entrypoint (preserves /, /health, /predict + mounts backend app)
+│   └── main.py                         # Primary FastAPI entrypoint (mounts unversioned and /api/v1 routers)
 ├── backend/
 │   ├── alembic.ini                     # Alembic configuration & migration scripts (alembic/versions/)
 │   ├── app/
@@ -104,7 +104,7 @@ Jaundice-AI/
 ## 5. Datasets, ML Pipeline & Paper Audit
 
 - **UCI ILPD (`583 × 11`):** Dropped `13` exact duplicates → `570 × 11` (`406` Selector 1 / `164` Selector 2); `4` missing values in `A/G Ratio`. Stratified `80/20` split (`456` train / `114` untouched test, `random_state=42`) with leak-free `ColumnTransformer` + fold-wise `SMOTE`. See [`docs/dataset_documentation.md`](file:///d:/Jaundice-AI/docs/dataset_documentation.md).
-- **CV ROC-AUC Soft-Voting Ensemble (`0.3360 LR / 0.3325 RF / 0.3315 XGB`, ≈ `0.34 / 0.33 / 0.33`):**
+- **Legacy pre-Phase-2 model results:** The following table describes checked-in artifacts produced by the previous 5-fold workflow. They are not results from the current repeated-CV pipeline; retrain and regenerate artifacts before using or publishing model metrics.
 
 | Model | CV ROC-AUC | Test Accuracy | Precision | Recall | F1 Score | Test ROC-AUC | Test PR-AUC | TP / TN / FP / FN |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -119,26 +119,19 @@ Jaundice-AI/
 
 ---
 
-## 6. Local Setup & Windows Environment Policy
+## 6. Development Environment
 
-- **Windows Restrictions:** On Windows hosts where Application Control blocks native Python `.pyd` extensions (e.g. `scikit-learn` murmurhash), **do not disable Windows security**. Edit code and run Node/React commands natively on Windows, train ML models in Google Colab (`ml/notebooks/*`), and run Python backend + `pytest` in **WSL2 Ubuntu Linux** or **Render Linux**. See [`docs/WINDOWS_ENVIRONMENT_ISSUES.md`](file:///d:/Jaundice-AI/docs/WINDOWS_ENVIRONMENT_ISSUES.md).
-- **Git TLS:** If Windows Git fails with `schannel: SEC_E_UNTRUSTED_ROOT`, use `git -c http.sslBackend=openssl ...`—never set `http.sslVerify false`.
+Use **GitHub Codespaces** for Linux-based development and **Google Colab** for model training. The repository includes a Codespaces dev container with Python 3.12, Node.js 24, and forwarded frontend/API ports. Its first setup installs the existing Python development requirements and runs `npm ci` from `frontend/`.
 
-### Local Commands
-```powershell
-# Frontend (Windows PowerShell / Node 24)
-cd frontend
-npm install
-Copy-Item .env.example .env
-npm run dev
-```
+1. Open the repository in a Codespace and wait for container setup to finish.
+2. Use `.env.example` and `frontend/.env.example` as references for required settings. Never commit `.env` files or real credentials.
+3. In the Codespace terminal, start the API with `ALLOWED_ORIGINS="https://${CODESPACE_NAME}-5173.app.github.dev" uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`.
+4. In a second terminal, start the frontend with `VITE_API_BASE_URL="https://${CODESPACE_NAME}-8000.app.github.dev" npm --prefix frontend run dev -- --host 0.0.0.0`.
+5. Open the forwarded frontend port (5173); the API is available on the forwarded port 8000.
 
-```bash
-# Backend + Database Migrations (WSL2 Ubuntu / Linux Python 3.12)
-pip install -r requirements-dev.txt
-alembic -c backend/alembic.ini upgrade head
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
+Train models in Google Colab using the notebooks in `ml/notebooks/`, then transfer reviewed artifacts through the repository workflow. Do not run training or backend Python locally on a managed Windows machine if its application-control policy blocks Python binaries or native extensions. Do not disable Defender, Application Control, or Git SSL verification. For Windows Git certificate errors, use Codespaces or ask the network administrator to resolve the certificate chain.
+
+The existing [Render blueprint](render.yaml) defines the deployment services. Keep deployment secrets in Render's environment settings, not in the repository.
 
 ---
 

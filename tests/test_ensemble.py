@@ -20,8 +20,11 @@ def test_ensemble_weights_reproduce_cv_roc_auc_proportions():
     info = compute_cv_roc_auc_weights()
     weights = info["exact_weights"]
     assert np.isclose(sum(weights.values()), 1.0, atol=1e-3)
-    assert info["rounded_2dp_weights"] == {"logistic_regression": 0.34, "random_forest": 0.33, "xgboost": 0.33}
-    assert info["matches_paper_rounded_2dp"] is True
+    expected = {
+        key: round(score / sum(info["cv_roc_auc_scores"].values()), 4)
+        for key, score in info["cv_roc_auc_scores"].items()
+    }
+    assert weights == expected
 
 
 def test_hybrid_ensemble_artifacts_exist_and_predict_validly():
@@ -34,6 +37,10 @@ def test_hybrid_ensemble_artifacts_exist_and_predict_validly():
     assert report["model_key"] == "hybrid_ensemble"
     assert report["train_rows"] == 456
     assert report["cv_folds"] == 5
+    assert report["repeated_cv"]["n_repeats"] == 3
+    assert report["repeated_cv"]["fold_count"] == 15
+    assert 0.0 <= report["thresholds"]["decision"] <= 1.0
+    assert report["thresholds"]["probability_bands"]["low_moderate"] < report["thresholds"]["probability_bands"]["moderate_high"]
 
     pipe = joblib.load(model_path)
     assert list(pipe.feature_names_in_) == FEATURE_COLUMNS

@@ -134,7 +134,13 @@ test('analyticsApi serializes filters and handles 404/422 errors cleanly', async
         'https://api.example.com'
       );
       await fetchMortalityTrends(
-        { indicator: 'hepatitis', spatial_type: 'REGION' },
+        {
+          indicator: 'hepatitis',
+          spatial_type: 'COUNTRY',
+          spatial_code: 'IND',
+          start_year: 2022,
+          end_year: 2022,
+        },
         undefined,
         'https://api.example.com'
       );
@@ -150,6 +156,9 @@ test('analyticsApi serializes filters and handles 404/422 errors cleanly', async
   assert.ok(urls[2].includes('region=South-East+Asia'));
   assert.ok(urls[2].includes('sex=Male'));
   assert.ok(urls[3].includes('indicator=hepatitis'));
+  assert.ok(urls[3].includes('spatial_code=IND'));
+  assert.ok(urls[3].includes('start_year=2022'));
+  assert.ok(urls[3].includes('end_year=2022'));
   assert.ok(urls[4].includes('countries=ZZZ'));
 });
 

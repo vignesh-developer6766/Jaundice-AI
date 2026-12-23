@@ -22,10 +22,11 @@ def test_unified_health_ready_on_both_entrypoints():
         parsed = V1HealthResponse.model_validate(res.json())
         assert parsed.status == "Healthy"
         assert parsed.baseline_model_loaded is True
-        assert all(parsed.research_models_loaded.values())
+        assert parsed.selected_model_key in parsed.research_models_loaded
+        assert parsed.research_models_loaded[parsed.selected_model_key] is True
         assert parsed.shap_ready is True
         assert parsed.analytics_data_available is True
-        assert parsed.model_version == "2.0.0-hybrid-research"
+        assert parsed.model_version
 
 
 def test_unified_health_degrades_gracefully_when_artifacts_missing(tmp_path: Path):

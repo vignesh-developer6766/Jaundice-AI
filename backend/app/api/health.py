@@ -23,7 +23,7 @@ def v1_health_check(
     research_status = registry.research_model_status()
     analytics_status = analytics.data_status()
     is_healthy = (
-        research_status.get("hybrid_ensemble", False)
+        research_status.get(registry.selected_model_key, False)
         and bool(analytics_status.get("available"))
     )
 
@@ -33,6 +33,7 @@ def v1_health_check(
         api_version=settings.app_version,
         baseline_model_loaded=registry.baseline_model is not None,
         research_models_loaded=research_status,
+        selected_model_key=registry.selected_model_key,
         model_version=registry.model_version(),
         shap_ready=registry.shap_ready(),
         analytics_data_available=bool(analytics_status.get("available")),

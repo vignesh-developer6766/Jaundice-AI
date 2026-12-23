@@ -1,9 +1,7 @@
-"""SHAP explainability for the Jaundice AI Hybrid Soft-Voting Ensemble.
+"""Model-agnostic SHAP explainability for the CV-selected Jaundice AI pipeline.
 
-Uses shap.ExactExplainer in class-1 probability space (Selector 1: Liver Disease
-Class) over the fitted ColumnTransformer preprocessor and Soft-Voting Ensemble,
-preserving exact Shapley additivity:
-    base_value + sum(shap_values) == hybrid_ensemble.predict_proba(X)[:, 1]
+Uses shap.ExactExplainer in Selector-1 probability space, preserving additivity:
+    base_value + sum(shap_values) == selected_pipeline.predict_proba(X)[:, 1]
 """
 
 import json
@@ -31,8 +29,27 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 SHAP_BACKGROUND_PATH = ARTIFACTS_METADATA_DIR / "shap_background.npy"
+SHAP_RAW_BACKGROUND_PATH = ARTIFACTS_METADATA_DIR / "shap_background_raw.csv"
 SHAP_GLOBAL_PATH = ARTIFACTS_METADATA_DIR / "shap_global_summary.json"
+SELECTED_MODEL_METADATA_PATH = ARTIFACTS_METADATA_DIR / "selected_model.json"
 HYBRID_MODEL_PATH = ARTIFACTS_MODELS_DIR / "hybrid_ensemble_pipeline.pkl"
+
+
+def load_selected_pipeline() -> Any:
+    """Load the selected model artifact declared by evaluation metadata."""
+    if not SELECTED_MODEL_METADATA_PATH.is_file():
+        raise FileNotFoundError(
+            f"Selected-model metadata is missing: {SELECTED_MODEL_METADATA_PATH}; "
+            "run ml.src.evaluate after training first."
+        )
+    metadata = json.loads(SELECTED_MODEL_METADATA_PATH.read_text(encoding="utf-8"))
+    artifact_path = metadata.get("artifact_path")
+    if not isinstance(artifact_path, str) or not artifact_path:
+        raise ValueError(f"Selected-model artifact path is invalid in {SELECTED_MODEL_METADATA_PATH}.")
+    pipeline_path = ARTIFACTS_MODELS_DIR.parent.parent.parent / artifact_path
+    if not pipeline_path.is_file():
+        raise FileNotFoundError(f"Selected model artifact not found: {pipeline_path}")
+    return joblib.load(pipeline_path)
 
 
 def clean_transformed_feature_names(raw_names: list[str]) -> list[str]:
@@ -63,10 +80,13 @@ def aggregate_to_ilpd_features(
 
     for col in FEATURE_COLUMNS:
         if col == "Gender":
-            shap_val = float(
-                value_by_name.get("Gender_Female", 0.0)
-                + value_by_name.get("Gender_Male", 0.0)
-            )
+            if "Gender_Female" in value_by_name or "Gender_Male" in value_by_name:
+                shap_val = float(
+                    value_by_name.get("Gender_Female", 0.0)
+                    + value_by_name.get("Gender_Male", 0.0)
+                )
+            else:
+                shap_val = float(value_by_name[col])
             raw_val: Any = str(raw_row[col])
         else:
             shap_val = float(value_by_name[col])
@@ -105,26 +125,53 @@ def build_exact_ensemble_explainer(
     return shap.ExactExplainer(predict_class_1_prob, masker)
 
 
+def build_raw_feature_explainer(
+    pipeline: Any,
+    background: pd.DataFrame,
+) -> shap.ExactExplainer:
+    """Explain a raw-feature estimator (the stacking model) in probability space."""
+    class_1_idx = list(pipeline.classes_).index(1)
+
+    def predict_class_1_prob(values: np.ndarray) -> np.ndarray:
+        rows = pd.DataFrame(values, columns=FEATURE_COLUMNS)
+        return pipeline.predict_proba(rows)[:, class_1_idx]
+
+    masker = shap.maskers.Independent(background.to_numpy(), max_samples=len(background))
+    return shap.ExactExplainer(predict_class_1_prob, masker)
+
+
 def explain_single_patient(
     patient_df: pd.DataFrame,
     pipeline: Any | None = None,
-    background_transformed: np.ndarray | None = None,
+    background_transformed: np.ndarray | pd.DataFrame | None = None,
 ) -> dict[str, Any]:
     """Compute individual SHAP explanation for a 1-row ILPD DataFrame."""
-    pipe = pipeline if pipeline is not None else joblib.load(HYBRID_MODEL_PATH)
-    bg = (
-        background_transformed
-        if background_transformed is not None
-        else np.load(SHAP_BACKGROUND_PATH)
-    )
-
-    preprocessor = pipe.named_steps["preprocessor"]
-    raw_names = list(preprocessor.get_feature_names_out())
-    clean_names = clean_transformed_feature_names(raw_names)
-
-    x_t = preprocessor.transform(patient_df[FEATURE_COLUMNS])
-    explainer = build_exact_ensemble_explainer(pipe, bg)
-    explanation = explainer(x_t)
+    pipe = pipeline if pipeline is not None else load_selected_pipeline()
+    if hasattr(pipe, "named_steps") and "preprocessor" in pipe.named_steps:
+        bg = (
+            np.asarray(background_transformed)
+            if background_transformed is not None
+            else np.load(SHAP_BACKGROUND_PATH)
+        )
+        preprocessor = pipe.named_steps["preprocessor"]
+        raw_names = list(preprocessor.get_feature_names_out())
+        clean_names = clean_transformed_feature_names(raw_names)
+        x = preprocessor.transform(patient_df[FEATURE_COLUMNS])
+        explainer = build_exact_ensemble_explainer(pipe, bg)
+    else:
+        if isinstance(background_transformed, pd.DataFrame):
+            raw_background = background_transformed[FEATURE_COLUMNS]
+        elif SHAP_RAW_BACKGROUND_PATH.is_file():
+            raw_background = pd.read_csv(SHAP_RAW_BACKGROUND_PATH)[FEATURE_COLUMNS]
+        else:
+            raise FileNotFoundError(
+                f"Raw SHAP background is missing: {SHAP_RAW_BACKGROUND_PATH}; "
+                "run ml.src.explain after model evaluation."
+            )
+        clean_names = list(FEATURE_COLUMNS)
+        x = patient_df[FEATURE_COLUMNS]
+        explainer = build_raw_feature_explainer(pipe, raw_background)
+    explanation = explainer(x)
 
     shap_row = np.asarray(explanation.values[0], dtype=float)
     base_value = float(explanation.base_values[0])
@@ -144,7 +191,7 @@ def explain_single_patient(
     negative_contributions = [c for c in contributions if c["shap_value"] < 0]
 
     return {
-        "explainer_method": "ExactExplainer on Hybrid Soft-Voting Ensemble (class-1 probability space)",
+        "explainer_method": "ExactExplainer on fitted model pipeline (Selector-1 probability space)",
         "target_class_explained": 1,
         "target_class_label": "Liver Disease Class (Selector 1)",
         "predicted_selector": predicted_selector,
@@ -165,28 +212,41 @@ def explain_single_patient(
 
 def generate_global_shap_artifacts(random_state: int = RANDOM_STATE) -> dict[str, Any]:
     """Generate deterministic background, global SHAP rankings, and summary/bar plots."""
-    pipe = joblib.load(HYBRID_MODEL_PATH)
+    pipe = load_selected_pipeline()
+    selected_metadata = json.loads(SELECTED_MODEL_METADATA_PATH.read_text(encoding="utf-8"))
     clean_df, _ = deduplicate_ilpd(load_raw_ilpd(RAW_ILPD_PATH))
     X_train, X_test, _, _ = split_ilpd_train_test(clean_df, random_state=random_state)
 
-    preprocessor = pipe.named_steps["preprocessor"]
-    X_train_t = preprocessor.transform(X_train)
-    X_test_t = preprocessor.transform(X_test)
-    clean_names = clean_transformed_feature_names(list(preprocessor.get_feature_names_out()))
-
     rng = np.random.default_rng(random_state)
-    bg_indices = rng.choice(len(X_train_t), size=min(50, len(X_train_t)), replace=False)
-    bg_sample = X_train_t[bg_indices]
-
     ARTIFACTS_METADATA_DIR.mkdir(parents=True, exist_ok=True)
     ARTIFACTS_PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-    np.save(SHAP_BACKGROUND_PATH, bg_sample)
+    if hasattr(pipe, "named_steps") and "preprocessor" in pipe.named_steps:
+        preprocessor = pipe.named_steps["preprocessor"]
+        X_train_t = preprocessor.transform(X_train)
+        X_test_t = preprocessor.transform(X_test)
+        clean_names = clean_transformed_feature_names(list(preprocessor.get_feature_names_out()))
+        bg_indices = rng.choice(len(X_train_t), size=min(50, len(X_train_t)), replace=False)
+        bg_sample = X_train_t[bg_indices]
+        np.save(SHAP_BACKGROUND_PATH, bg_sample)
+        explainer = build_exact_ensemble_explainer(pipe, bg_sample)
+        explanation = explainer(X_test_t)
+        plot_features = X_test_t
+        class_1_idx = list(pipe.classes_).index(1)
+        probs = pipe.predict_proba(X_test)[:, class_1_idx]
+    else:
+        bg_indices = rng.choice(len(X_train), size=min(50, len(X_train)), replace=False)
+        raw_background = X_train.iloc[bg_indices][FEATURE_COLUMNS].copy()
+        raw_background.to_csv(SHAP_RAW_BACKGROUND_PATH, index=False)
+        base_pipeline = pipe.named_estimators_["lr"]
+        base_preprocessor = base_pipeline.named_steps["preprocessor"]
+        np.save(SHAP_BACKGROUND_PATH, base_preprocessor.transform(raw_background))
+        clean_names = list(FEATURE_COLUMNS)
+        explainer = build_raw_feature_explainer(pipe, raw_background)
+        explanation = explainer(X_test[FEATURE_COLUMNS])
+        plot_features = None
+        class_1_idx = list(pipe.classes_).index(1)
+        probs = pipe.predict_proba(X_test[FEATURE_COLUMNS])[:, class_1_idx]
 
-    explainer = build_exact_ensemble_explainer(pipe, bg_sample)
-    explanation = explainer(X_test_t)
-
-    class_1_idx = list(pipe.classes_).index(1)
-    probs = pipe.predict_proba(X_test)[:, class_1_idx]
     recon = explanation.base_values + explanation.values.sum(axis=1)
     max_additivity_error = float(np.max(np.abs(probs - recon)))
 
@@ -194,7 +254,9 @@ def generate_global_shap_artifacts(random_state: int = RANDOM_STATE) -> dict[str
     idx_by_name = {name: i for i, name in enumerate(clean_names)}
     global_rows: list[dict[str, Any]] = []
     for col in FEATURE_COLUMNS:
-        if col == "Gender":
+        if col == "Gender" and (
+            "Gender_Female" in idx_by_name or "Gender_Male" in idx_by_name
+        ):
             col_vals = (
                 explanation.values[:, idx_by_name["Gender_Female"]]
                 + explanation.values[:, idx_by_name["Gender_Male"]]
@@ -217,13 +279,9 @@ def generate_global_shap_artifacts(random_state: int = RANDOM_STATE) -> dict[str
 
     # Save SHAP beeswarm summary plot (transformed features)
     plt.figure(figsize=(8.5, 5.5))
-    shap.summary_plot(
-        explanation.values,
-        X_test_t,
-        feature_names=clean_names,
-        show=False,
-    )
-    plt.title("SHAP Summary Plot — Hybrid Ensemble (Selector 1 Probability)")
+    shap.summary_plot(explanation.values, plot_features, feature_names=clean_names, show=False)
+    model_key = str(selected_metadata["model_key"])
+    plt.title(f"SHAP Summary Plot — {model_key} (Selector 1 Probability)")
     plt.tight_layout()
     plt.savefig(ARTIFACTS_PLOTS_DIR / "shap_summary.png", dpi=150)
     plt.close("all")
@@ -232,16 +290,17 @@ def generate_global_shap_artifacts(random_state: int = RANDOM_STATE) -> dict[str
     bar_df = pd.DataFrame(global_rows).sort_values("mean_abs_shap", ascending=True)
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.barh(bar_df["feature"], bar_df["mean_abs_shap"], color="#0f766e")
-    ax.set_title("Global Mean |SHAP| Feature Importance — Hybrid Ensemble")
+    ax.set_title(f"Global Mean |SHAP| Feature Importance — {model_key}")
     ax.set_xlabel("Mean |SHAP value| (Impact on Selector 1 Probability)")
     plt.tight_layout()
     fig.savefig(ARTIFACTS_PLOTS_DIR / "shap_bar.png", dpi=150)
     plt.close(fig)
 
     summary = {
-        "explainer_method": "ExactExplainer on Hybrid Soft-Voting Ensemble (class-1 probability)",
+        "model_key": model_key,
+        "explainer_method": f"ExactExplainer on selected model {model_key} (class-1 probability)",
         "background_samples": int(len(bg_sample)),
-        "evaluated_samples": int(len(X_test_t)),
+        "evaluated_samples": int(len(X_test)),
         "base_value": round(float(np.mean(explanation.base_values)), 6),
         "max_additivity_error": float(f"{max_additivity_error:.2e}"),
         "global_feature_importance": global_rows,

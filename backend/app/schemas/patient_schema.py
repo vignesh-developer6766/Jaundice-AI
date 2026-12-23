@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Literal
 
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 ILPD_COLUMN_ORDER = [
     "Age",
@@ -25,6 +25,7 @@ ModelKey = Literal[
     "logistic_regression",
     "random_forest",
     "xgboost",
+    "stacking",
 ]
 
 
@@ -36,22 +37,22 @@ class PatientInput(BaseModel):
     age: int = Field(..., gt=0, le=120, description="Patient age in years (1-120).")
     gender: str = Field(..., description="Patient sex category: Male or Female.")
     total_bilirubin: float = Field(
-        ..., ge=0, allow_inf_nan=False, description="Total Bilirubin (TB) in mg/dL."
+        ..., ge=0, le=100, allow_inf_nan=False, description="Total Bilirubin (TB) in mg/dL (0-100)."
     )
     direct_bilirubin: float = Field(
-        ..., ge=0, allow_inf_nan=False, description="Direct Bilirubin (DB) in mg/dL."
+        ..., ge=0, le=100, allow_inf_nan=False, description="Direct Bilirubin (DB) in mg/dL (0-100)."
     )
     alkaline_phosphotase: float = Field(
-        ..., ge=0, allow_inf_nan=False, description="Alkaline Phosphatase (Alkphos) in IU/L."
+        ..., ge=0, le=10000, allow_inf_nan=False, description="Alkaline Phosphatase (Alkphos) in IU/L (0-10,000)."
     )
-    sgpt: float = Field(..., ge=0, allow_inf_nan=False, description="ALT / SGPT in IU/L.")
-    sgot: float = Field(..., ge=0, allow_inf_nan=False, description="AST / SGOT in IU/L.")
+    sgpt: float = Field(..., ge=0, le=10000, allow_inf_nan=False, description="ALT / SGPT in IU/L (0-10,000).")
+    sgot: float = Field(..., ge=0, le=10000, allow_inf_nan=False, description="AST / SGOT in IU/L (0-10,000).")
     total_proteins: float = Field(
-        ..., ge=0, allow_inf_nan=False, description="Total Proteins (TP) in g/dL."
+        ..., ge=0, le=20, allow_inf_nan=False, description="Total Proteins (TP) in g/dL (0-20)."
     )
-    albumin: float = Field(..., ge=0, allow_inf_nan=False, description="Albumin (ALB) in g/dL.")
+    albumin: float = Field(..., ge=0, le=10, allow_inf_nan=False, description="Albumin (ALB) in g/dL (0-10).")
     ag_ratio: float = Field(
-        ..., ge=0, allow_inf_nan=False, description="Albumin and Globulin Ratio (A/G Ratio)."
+        ..., ge=0, le=10, allow_inf_nan=False, description="Albumin and Globulin Ratio (A/G Ratio) (0-10)."
     )
 
     @field_validator("gender")
@@ -61,6 +62,12 @@ class PatientInput(BaseModel):
         if normalized not in ("Male", "Female"):
             raise ValueError("Gender must be Male or Female.")
         return normalized
+
+    @model_validator(mode="after")
+    def direct_bilirubin_does_not_exceed_total(self) -> "PatientInput":
+        if self.direct_bilirubin > self.total_bilirubin:
+            raise ValueError("Direct bilirubin cannot exceed total bilirubin.")
+        return self
 
     def to_ilpd_dict(self) -> dict[str, int | float | str]:
         """Map validated API fields to the exact 10 ILPD training column names in order."""

@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_PY = ROOT / "app" / "main.py"
+PATIENT_SCHEMA_PY = ROOT / "backend" / "app" / "schemas" / "patient_schema.py"
+COMPAT_API_PY = ROOT / "backend" / "app" / "api" / "compatibility.py"
 MODEL_PKL = ROOT / "models" / "liver_disease_pipeline.pkl"
 FRONTEND_TYPES = ROOT / "frontend" / "src" / "types" / "assessment.ts"
 FRONTEND_ILPD = ROOT / "frontend" / "src" / "constants" / "ilpd.ts"
@@ -49,28 +51,35 @@ class StaticContractTests(unittest.TestCase):
     def test_app_main_syntax_and_schema(self):
         source = MAIN_PY.read_text(encoding="utf-8")
         tree = ast.parse(source)
-
-        patient_fields = []
         route_names = []
         for node in ast.walk(tree):
-            if isinstance(node, ast.ClassDef) and node.name == "PatientData":
-                for stmt in node.body:
-                    if isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name):
-                        patient_fields.append(stmt.target.id)
-            elif isinstance(node, ast.FunctionDef):
+            if isinstance(node, ast.FunctionDef):
                 route_names.append(node.name)
 
-        self.assertEqual(patient_fields, EXPECTED_API_FIELDS)
         self.assertIn("home", route_names)
-        self.assertIn("health_check", route_names)
-        self.assertIn("predict", route_names)
-
+        schema_text = PATIENT_SCHEMA_PY.read_text(encoding="utf-8")
+        for field in EXPECTED_API_FIELDS:
+            self.assertIn(f"    {field}:", schema_text)
         for col in EXPECTED_ILPD_COLUMNS:
-            self.assertIn(f'"{col}"', source)
+            self.assertIn(f'"{col}"', schema_text)
 
         self.assertIn("CORSMiddleware", source)
-        self.assertNotIn('allow_origins=["*"]', source)
-        self.assertNotIn("predict_proba", source)
+        self.assertNotIn('allow_origins=["*"]', source + schema_text)
+        compat_text = COMPAT_API_PY.read_text(encoding="utf-8")
+        for route in ('"/health"', '"/predict"', '"/model-info"', '"/countries"', '"/mortality"'):
+            self.assertIn(route, compat_text)
+
+    def test_database_and_mortality_import_contracts_exist(self):
+        migration = ROOT / "backend" / "alembic" / "versions" / "0002_mortality_statistics.py"
+        importer = ROOT / "ml" / "src" / "import_mortality.py"
+        import_test = ROOT / "backend" / "tests" / "test_mortality_import.py"
+        self.assertTrue(migration.is_file())
+        self.assertTrue(importer.is_file())
+        self.assertTrue(import_test.is_file())
+        migration_text = migration.read_text(encoding="utf-8")
+        importer_text = importer.read_text(encoding="utf-8")
+        self.assertIn("mortality_statistics", migration_text)
+        self.assertIn("import_mortality_csvs", importer_text)
 
     def test_frontend_matches_backend_fields_and_ilpd_columns(self):
         types_text = FRONTEND_TYPES.read_text(encoding="utf-8")

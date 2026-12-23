@@ -62,7 +62,12 @@ def init_db(database_url: str | None = None) -> None:
     Base.metadata.create_all(bind=engine)
 
 
-def seed_model_versions(db: Session, metadata_path: Path | None = None) -> int:
+def seed_model_versions(
+    db: Session,
+    metadata_path: Path | None = None,
+    *,
+    active_model_key: str | None = None,
+) -> int:
     """Idempotently populate ModelVersion registry rows from Phase 7 model_metadata.json."""
     from backend.app.models.entities import ModelVersion
 
@@ -71,14 +76,29 @@ def seed_model_versions(db: Session, metadata_path: Path | None = None) -> int:
         return 0
 
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    if active_model_key is None:
+        selected_file = meta_file.parent / "selected_model.json"
+        selected_metadata = (
+            json.loads(selected_file.read_text(encoding="utf-8"))
+            if selected_file.is_file()
+            else meta.get("selected_model", {})
+        )
+        active_model_key = str(
+            selected_metadata.get("model_key", "hybrid_ensemble")
+        )
     version = str(meta.get("model_version", "2.0.0-hybrid-research"))
     dataset = str(meta.get("dataset", "Indian Liver Patient Dataset (UCI ID: 225)"))
 
     inserted = 0
+    changed = False
     for row in meta.get("test_comparison", []):
         model_key = str(row["model_key"])
         existing = db.query(ModelVersion).filter(ModelVersion.model_key == model_key).first()
         if existing is not None:
+            is_active = model_key == active_model_key
+            if existing.is_active != is_active:
+                existing.is_active = is_active
+                changed = True
             continue
         db.add(
             ModelVersion(
@@ -88,12 +108,12 @@ def seed_model_versions(db: Session, metadata_path: Path | None = None) -> int:
                 dataset_version=dataset,
                 artifact_path=f"ml/artifacts/models/{model_key}_pipeline.pkl",
                 metrics_json=json.dumps(row),
-                is_active=(model_key == "hybrid_ensemble"),
+                is_active=(model_key == active_model_key),
             )
         )
         inserted += 1
 
-    if inserted > 0:
+    if inserted > 0 or changed:
         db.commit()
     return inserted
 

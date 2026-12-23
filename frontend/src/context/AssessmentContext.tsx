@@ -72,6 +72,9 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
       .then(({ legacyStatus, unifiedStatus }) => {
         setBackendHealth(legacyStatus);
         setV1Health(unifiedStatus);
+        if (unifiedStatus?.selected_model_key) {
+          setSelectedModelKey(unifiedStatus.selected_model_key);
+        }
         setIsCheckingHealth(false);
       })
       .catch((err) => {
